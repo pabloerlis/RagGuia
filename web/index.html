@@ -1,29 +1,23 @@
-<!doctype html><html lang="pt-BR"><head><meta name="ragguia-content" content="1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#10171c"><meta name="description" content="Guia de evolução no Nidhogg: pontos de atributo e habilidade, equipamentos e mapas para Noviça e Monja de Esferas."><title>RagGuia · Ragnarok Online LATAM</title>
+<!doctype html><html lang="pt-BR"><head><meta name="ragguia-content" content="1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"><meta name="theme-color" content="#10171c"><meta name="description" content="Guia de evolução no Nidhogg: pontos de atributo e habilidade, equipamentos e mapas para Noviça e Monja de Esferas."><title>RagGuia · Ragnarok Online LATAM</title>
 <style>
-:root{color-scheme:dark;--bg:#10171c;--card:#18232a;--surface:#202e34;--line:#34454c;--ink:#f2f6f1;--muted:#b2c2c5;--mint:#b9f3d3;--amber:#f9d796;font-family:system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% 0,#233c3c 0,transparent 50%),var(--bg);color:var(--ink);font-size:1rem}button,select,input{font:inherit;color:inherit}button,select,input{border:1px solid var(--line);background:#17242a;border-radius:10px}button,select{cursor:pointer}button{min-height:40px;padding:6px 10px}button:disabled{opacity:.45;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--amber);outline-offset:2px}a{color:var(--mint)}#app{max-width:690px;margin:auto;padding:14px max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));display:grid;gap:10px}.eyebrow{color:var(--mint);font-size:.76rem;font-weight:750;letter-spacing:.14em;text-transform:uppercase}header{display:flex;align-items:center;gap:12px}header svg{width:42px;height:42px;flex:none;border-radius:11px;background:#29413d;padding:7px;color:var(--mint)}h1,h2,p{margin:0}h1{font-size:1.5rem;line-height:1.15;letter-spacing:-.035em}h2{font-size:1.34rem;line-height:1.18;letter-spacing:-.025em}.controls,.panel{border:1px solid var(--line);background:var(--card);border-radius:15px;padding:12px}.controls{display:grid;gap:8px}.controls label,.label{font-size:.88rem;color:var(--muted)}select{width:100%;min-height:40px;padding:0 30px 0 10px;appearance:none;background:#17242a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23b9f3d3' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 8px center}.levels{display:grid;grid-template-columns:1fr 1fr;gap:8px}.steppers{display:grid;grid-template-columns:40px minmax(32px,1fr) 40px;gap:4px}.steppers input,.edit input{width:100%;min-height:40px;text-align:center;font-weight:750;font-variant-numeric:tabular-nums;appearance:textfield}.steppers input::-webkit-inner-spin-button,.edit input::-webkit-inner-spin-button{appearance:none}.steppers button{font-size:1.15rem;padding:0;color:var(--mint)}nav{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;border:1px solid var(--line);border-radius:13px;background:#151f24}nav button{border-color:transparent;background:none;font-size:.86rem;padding:4px;white-space:nowrap}nav [aria-selected=true]{background:var(--mint);color:#10271f;font-weight:800}.panel{min-width:0;display:grid;gap:8px}.panel[hidden]{display:none}.row{display:flex;align-items:center;justify-content:space-between;gap:8px}.block{border-left:3px solid var(--mint);border-radius:8px;background:var(--surface);padding:8px 10px;display:grid;gap:3px}.block.skills{border-left-color:var(--amber)}.muted{color:var(--muted);font-size:.87rem;line-height:1.32}.line{font-size:1rem;line-height:1.25}.badge{color:var(--mint);border-radius:8px;background:#243a36;padding:4px 7px;font-size:.78rem;font-weight:700;white-space:nowrap}.grid,.edit{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.tile{background:var(--surface);border-radius:8px;text-align:center;padding:5px 0;font-weight:800;font-size:1.17rem}.tile span,.edit label{display:block;font-size:.79rem;color:var(--muted);font-weight:600}.skillrow{display:grid;grid-template-columns:1fr auto;gap:5px;min-height:34px;align-items:center;border-bottom:1px solid var(--line);font-size:.94rem}.skillrow b{color:var(--amber);white-space:nowrap}.skillrow.current{color:var(--mint);font-weight:750}.paging button,.secondary{font-size:.86rem}.paging{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px}.notice{color:var(--amber)}.track{height:4px;background:#31434a;border-radius:8px;margin-top:2px}.track>i{height:4px;display:block;background:var(--mint);border-radius:8px}.credits{font-size:.84rem;line-height:1.45}footer{text-align:center;color:var(--muted);font-size:.75rem} @media(max-height:670px){#app{gap:6px;padding-top:7px}header svg{width:35px;height:35px}h1{font-size:1.27rem}.controls,.panel{padding:8px;gap:5px}.block{padding:6px 8px}.tile{padding:3px 0}footer{display:none}}@media(max-width:370px){.steppers{grid-template-columns:34px minmax(28px,1fr) 34px}nav button{font-size:.82rem}}@media(min-width:620px){#app{padding-top:24px;gap:13px}.panel,.controls{padding:16px}}
-/* Dashboard */
-:root{--bg:#10141d;--card:#181f2b;--surface:#212d3a;--line:#344355;--ink:#f5f6fa;--muted:#b9c6d5;--mint:#91e5c5;--amber:#ffd29a}
-body{background:radial-gradient(ellipse at 18% 0,#244641 0,transparent 48%),radial-gradient(ellipse at 100% 34%,#292943 0,transparent 65%),var(--bg)}
-#app{max-width:1000px;padding:22px max(14px,env(safe-area-inset-right)) 26px max(14px,env(safe-area-inset-left));gap:14px}
-header{border-radius:22px;border:1px solid #446760;background:linear-gradient(120deg,#233b3a,#202b3b 70%,#2a2b44);padding:22px 18px}
-header svg{width:49px;height:49px;border:1px solid #528674;padding:8px}h1{font-size:clamp(1.6rem,5vw,2.45rem)}.subtitle{font-size:.9rem;color:var(--muted);margin-top:5px;line-height:1.35}
-.controls,.panel{padding:16px;border-radius:18px}.panel{gap:13px}.controls{gap:12px}.levels{gap:12px}.block{padding:12px 13px;gap:4px}.label,.muted{font-size:.875rem}.line{line-height:1.45}
-nav{gap:5px}nav button{min-height:44px}.steppers input,.steppers button,select{min-height:44px}
-.deck{display:grid;gap:9px}.deck article{min-width:0}.focus-card{background:linear-gradient(135deg,#233b38,#202d3a);padding:13px 15px;border:1px solid #40635b;border-radius:13px}
-.focus-card p{margin-top:4px;line-height:1.4}.peek{display:grid;gap:0}.forecast{border:1px solid var(--line);border-radius:12px;padding:10px 12px}.forecast summary{cursor:pointer;font-weight:700;color:var(--mint);padding:4px 0}.forecast li{margin:.45rem 0}.forecast ol{padding-left:1.35rem}.tile{border:1px solid var(--line);padding:8px 3px}.tile span{font-size:.875rem}.outlook{margin:0;border-top:1px solid var(--line);padding-top:8px}.quick{justify-self:start;color:var(--mint);min-height:40px}
-@media(min-width:680px){#app{padding-top:30px}.deck{grid-template-columns:1fr 1fr}.grid{grid-template-columns:repeat(6,1fr)}.controls .levels{gap:14px}.lookahead{display:grid;grid-template-columns:1fr 1fr;gap:9px}}
-@media(max-width:380px){#app{padding-inline:10px}.controls,.panel{padding:12px}.steppers{grid-template-columns:31px minmax(29px,1fr) 31px}nav button{font-size:.82rem}}
-
-#library{display:grid;gap:15px;max-width:1000px;margin:auto;padding:22px 14px}#library[hidden],#app[hidden]{display:none}
-.library-item{display:grid;gap:8px;padding:17px;border-radius:15px;border:1px solid var(--line);background:var(--card)}
-.library-item a,.library-back{font-weight:700;color:var(--mint);width:fit-content;min-height:44px;display:inline-flex;align-items:center}
-.library-item h2{font-size:1.3rem}.library-item p{line-height:1.4;color:var(--muted)}.library-back{margin-bottom:-10px}
-</style></head>
-<body><section id="library"><header><div><div class="eyebrow">Ragnarok Online LATAM</div><h1>RagGuia</h1><p class="subtitle">Biblioteca de guias, builds e progressão.</p></div></header><div id="guide-list"></div></section>
-<main id="app" hidden><a class="library-back" href="#biblioteca">Biblioteca de guias</a><header><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="18" cy="18" r="11"/><path d="M18 3v8m0 14v8M3 18h8m14 0h8M18 13l5 5-5 5-5-5z"/></svg><div><div class="eyebrow">Ragnarok LATAM · Nidhogg</div><h1>Rota do Nidhogg</h1><p class="subtitle">Atributos, habilidades e equipamentos em cada nível.</p></div></header>
-<section class="controls" aria-label="Seu personagem"><div class="levels"><div><label for="phase">Classe atual</label><select id="phase"></select></div><div><label for="focus">Foco do up</label><select id="focus"><option value="esferas">Esferas</option><option value="combo">Combo</option></select></div></div><div class="levels"><div><label for="base">Nível base</label><div class="steppers"><button data-step="base,-1" aria-label="Diminuir nível base">−</button><input id="base" type="number" inputmode="numeric" min="1" max="99"><button data-step="base,1" aria-label="Aumentar nível base">+</button></div></div><div><label for="job">Nível de classe</label><div class="steppers"><button data-step="job,-1" aria-label="Diminuir nível de classe">−</button><input id="job" type="number" inputmode="numeric" min="1" max="10"><button data-step="job,1" aria-label="Aumentar nível de classe">+</button></div></div></div><div class="track" role="presentation"><i id="progress"></i></div><button class="quick" data-act="start35">Configurar Noviça · base 35</button></section>
-<nav role="tablist" aria-label="Seções"><button id="t-hoje" role="tab" aria-controls="hoje" data-tab="hoje" aria-selected="true">Agora</button><button id="t-atributos" role="tab" aria-controls="atributos" data-tab="atributos" aria-selected="false">Atributos</button><button id="t-skills" role="tab" aria-controls="skills" data-tab="skills" aria-selected="false">Habilidades</button><button id="t-rota" role="tab" aria-controls="rota" data-tab="rota" aria-selected="false">Rota</button></nav>
-<section class="panel" role="tabpanel" aria-labelledby="t-hoje" id="hoje" aria-live="polite"></section><section class="panel" role="tabpanel" aria-labelledby="t-atributos" id="atributos" hidden></section><section class="panel" role="tabpanel" aria-labelledby="t-skills" id="skills" hidden></section><section class="panel" role="tabpanel" aria-labelledby="t-rota" id="rota" hidden></section><footer id="saved">Progresso salvo neste navegador.</footer></main>
+:root{color-scheme:dark;--bg:#10161d;--panel:#19242e;--tile:#202e39;--line:#344756;--ink:#eef5f8;--muted:#bcccd5;--mint:#a6eccd;--amber:#ffd49c;font:100%/1.35 system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}body{background:radial-gradient(ellipse at top left,#244843,transparent 55%),var(--bg);color:var(--ink)}[hidden]{display:none!important}#shell{width:min(100%,760px);height:100dvh;max-height:100%;margin:0 auto;display:flex;flex-direction:column;gap:8px;padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+h1,h2,h3,p{margin:0}small,.label,.muted{font-size:.875rem;color:var(--muted)}h1{font-size:1.45rem;line-height:1.16;letter-spacing:-.025em}h2{font-size:1.2rem;line-height:1.2}h3{font-size:1rem}a{color:var(--mint)}button{cursor:pointer}button,input,select{font:inherit;color:inherit;min-width:0;min-height:44px;border:1px solid var(--line);border-radius:9px;background:#202e37}button{padding:5px 10px}button:disabled{opacity:.35;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--amber);outline-offset:-2px}
+.top{flex:none;display:flex;align-items:center;justify-content:space-between;gap:7px;border:1px solid #45685e;background:linear-gradient(120deg,#25423c,#1f2c39);padding:7px 9px;border-radius:13px;min-height:53px}.brand{display:flex;align-items:center;gap:8px;min-width:0}.rune{display:grid;place-items:center;width:35px;height:35px;border:1px solid #588373;border-radius:9px;color:var(--mint);font-weight:800}.eyebrow{font-size:.75rem;line-height:1.14;letter-spacing:.1em;text-transform:uppercase;color:var(--mint);font-weight:750}.tools{display:flex;gap:4px;align-items:center}.tools button{min-width:45px}.levels-button{display:flex;flex-direction:column;justify-content:center;line-height:1.08;padding:3px 8px}.levels-button span{font-size:.75rem}.levels-button b{font-size:.88rem}.nav{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;border-radius:11px;background:#151e27;padding:3px;border:1px solid var(--line)}.nav button{font-size:.83rem;padding:4px 1px;background:none;border-color:transparent}.nav [aria-selected=true]{background:var(--mint);color:#122d24;font-weight:800}
+#screen{flex:1;min-width:0;min-height:0;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:9px;display:grid;grid-template-rows:auto minmax(0,1fr);gap:7px}
+.screen-head{display:flex;justify-content:space-between;align-items:center;gap:5px;min-width:0}.screen-head button{white-space:nowrap;font-size:.82rem}.screen-head:empty{display:none}.badge{flex:none;font-size:.76rem;color:var(--mint);background:#243e3a;padding:4px 7px;border-radius:7px}
+#viewport{min-height:0;overflow:hidden;position:relative}#flow,.measure{display:flex;flex-direction:column;gap:6px;overflow-wrap:anywhere;width:100%}.measure{position:absolute;top:0;left:0;visibility:hidden;pointer-events:none}.card{flex:none;background:var(--tile);border:1px solid var(--line);border-radius:9px;padding:8px 9px;font-size:.94rem;line-height:1.32}.card h3{color:var(--mint);margin-bottom:3px}.card.skills h3{color:var(--amber)}.card p+p{margin-top:4px}.card code{color:var(--mint)}.card button{margin-top:4px}.card.row,.skill-row{display:flex;align-items:center;justify-content:space-between;gap:6px}.skill-row b{color:var(--amber);flex:none}.stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.stat-grid span{display:block;text-align:center;border-radius:6px;background:#17242e;padding:4px}.stat-grid small{display:block}.stat-grid b{font-size:1.1rem}.controls{display:grid;grid-template-columns:1fr 1fr;gap:5px 9px}.controls label{min-width:0;display:grid;gap:3px}.controls input,.controls select{width:100%;padding:4px 5px}.steps{display:grid;grid-template-columns:36px minmax(28px,1fr) 36px;gap:3px}.steps button{padding:0}.steps input{text-align:center}.edit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 6px}.edit input{width:100%;text-align:center}.edit label{display:grid;gap:2px}.paging{flex:none;display:grid;grid-template-columns:1fr minmax(45px,auto) 1fr;align-items:center;gap:7px}.paging span{text-align:center;font-size:.875rem;color:var(--muted)}.paging button{background:#21383a;color:var(--mint);font-size:.88rem}.paging button:last-child{justify-self:stretch}.warn{color:var(--amber)}.library-title{font-size:1.16rem!important}.library-link{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:750;margin-top:4px}
+@media(max-width:350px){#shell{padding-inline:6px;gap:5px}.top{padding-inline:6px}.nav button{font-size:.77rem}.tools button{padding-inline:6px}.rune{display:none}#screen{padding:7px}}
+@media(max-height:490px){#shell{gap:4px;padding-block:4px}.top{min-height:44px;padding:3px 7px}.eyebrow{display:none}.rune{height:27px;width:27px}.screen-head{gap:4px}.card{padding:5px 7px}.top h1{font-size:1.22rem}}
+@media(max-height:330px){.keyboard .top,.keyboard .nav,.keyboard .screen-head,.keyboard .paging{display:none!important}.keyboard #screen{grid-template-rows:minmax(0,1fr)}}
+@media(min-width:560px){.stat-grid,.edit{grid-template-columns:repeat(6,minmax(0,1fr))}}
+</style></head><body>
+<main id="shell">
+<header class="top"><div class="brand"><span class="rune" aria-hidden="true">R</span><div><div class="eyebrow">Ragnarok Online LATAM</div><h1>RagGuia</h1></div></div><div class="tools" id="tools" hidden><button id="library-home" type="button" aria-label="Voltar à biblioteca">Guias</button><button id="open-levels" class="levels-button" type="button" aria-label="Alterar classe, nível base e job"><span>Base / Job</span><b id="level-pill"></b></button></div></header>
+<nav class="nav" id="navigation" aria-label="Seções do guia" role="tablist" hidden><button data-view="now" role="tab" aria-controls="screen">Agora</button><button data-view="stats" role="tab" aria-controls="screen">Atributos</button><button data-view="skills" role="tab" aria-controls="screen">Habilidades</button><button data-view="route" role="tab" aria-controls="screen">Rota</button></nav>
+<section id="screen" aria-labelledby="screen-title"><div class="screen-head" id="screen-head"></div><div id="viewport"><div id="flow"></div></div></section>
+<footer class="paging" id="paging" aria-label="Paginação"><button id="previous" type="button">Anterior</button><span id="counter" aria-live="polite">1 / 1</span><button id="next" type="button">Próxima</button></footer>
+</main>
 <script id="model">
 const ATTR=['FOR','AGI','VIT','INT','DES','SOR'];
 const C=[[ 'Aprendiz',10],['Noviço',50],['Monge',50],['Aprendiz T.',10],['Noviço T.',50],['Mestre',70]];
@@ -58,80 +52,135 @@ function upcoming(p,j,style,count=5){return activeSeq(style,p).slice(j-1,j-1+cou
 function diff(from,to){return ATTR.flatMap((name,i)=>to[i]>from[i]?[{name,i,from:from[i],to:to[i]}]:[])}
 function skillRanks(p,job,style="combo"){const m={};for(const s of activeSeq(style,p).slice(0,job-1))m[s.name]=s.rank;return m}
 </script>
-<script>
-const $=id=>document.getElementById(id), key='ragguia-progress-novica-monja-v1', cl=(n,lo,hi)=>Math.max(lo,Math.min(hi,Math.trunc(Number(n)||lo)));
-let s={phase:0,style:"esferas",bases:[1,1],jobs:[1,1,1,1,1,1],actual:[null,null], afterReset:null}, saveOK=true;
-try{const old=JSON.parse(localStorage.getItem(key));if(old&&Array.isArray(old.bases)&&old.bases.length===2&&Array.isArray(old.jobs)&&old.jobs.length===6&&Array.isArray(old.actual)&&old.actual.length===2)s={...s,...old}}catch{}
-s.phase=cl(s.phase,0,5);s.style=s.style==="combo"?"combo":"esferas";s.bases=s.bases.map(n=>cl(n,1,99));s.jobs=s.jobs.map((n,i)=>cl(n,1,C[i][1]));s.actual=s.actual.map(a=>Array.isArray(a)&&a.length===6?a.map(n=>cl(n,1,99)):null);s.afterReset=Array.isArray(s.afterReset)&&s.afterReset.length===6?s.afterReset.map(n=>cl(n,1,99)):null;
-let tab='hoje', page=0, route=0, editing=false;
-const descriptions=['Aprendiz: suba Habilidades Básicas até 9. Ao chegar no job 10, mude para Noviço.','Noviço: use ataques básicos com Bênção e Aumentar Agilidade. Espere o job 50 para aproveitar todos os pontos.','Monge: ataque normalmente para disparar Combo Triplo. Acione Quádruplo logo depois e emende O Último Dragão.','Aprendiz T.: o renascimento reinicia base e classe; o painel já usa a nova reserva de 100 pontos.','Noviço T.: repita os buffs e espere o job 50 antes de virar Mestre.','Mestre: faça a corrente clássica, use Zen para repor esferas e pegue Passo Etéreo. Mestre 99/70 fecha esta rota.'];
-const sphereDescriptions=['Ainda Aprendiz: use ataques básicos. O Disparo só fica disponível depois que você virar Monge.','Use Bênção para acertar e Aumentar Agilidade para esquivar. Vá até job 50 para fechar os requisitos de Monge.','No job 12, o Disparo já está disponível. No 16, chega ao 5; no 17, você pega Absorver Esferas para recuperar SP de monstros comuns.','Após renascer, base e classe voltam ao 1. O painel calcula os 100 pontos da fase transcendental à parte.','Feche o job 50 para virar Mestre. Bênção e Aumentar Agilidade continuam ajudando antes do Disparo.','Disparo 5 no job 16 e Zen no 23. Use Zen para repor cinco esferas de uma vez; o combo clássico e Passo Etéreo entram depois.'];
-const stages=['Primeiro ciclo','Primeiro ciclo','Primeiro ciclo','Após renascer','Após renascer','Após renascer'];
-$('phase').innerHTML=C.map(([n],i)=>`<option value="${i}">${n}</option>`).join('');
-function persist(){try{localStorage.setItem(key,JSON.stringify(s));saveOK=true}catch{saveOK=false}}
-function actualFor(p,style){return p===2&&style==='esferas'?s.afterReset:s.actual[+(p>=3)]}
-function setActual(a){if(s.phase===2&&s.style==='esferas')s.afterReset=a;else s.actual[+(s.phase>=3)]=a}
-function views(){const p=s.phase,t=p>=3,g=+t,b=s.bases[g],j=s.jobs[p],style=s.style,priority=phaseOrder(p,style),plan=allocate(b,t,ZERO(),style,priority),prev=b>1?allocate(b-1,t,ZERO(),style,priority).a:ZERO(),actual=actualFor(p,style),use=actual?allocate(b,t,actual,style,priority):plan;return {p,t,g,b,j,style,plan,prev,actual,use,steps:diff(actual||prev,use.a),one:activeSeq(style,p)[j-2]}}
-const navtext=(name,cmd)=>`<strong>${name}</strong><br><code>${cmd}</code>`;
-function fieldGuide(v){let {b,p,j,style}=v;
- const zone=b<27?'Siga os pedidos de caça do Éden assim que puder.':b<35?navtext('Caverna de Payon','/navi pay_arche 36/131'):b<40?navtext('Vila dos Orcs · teste Guerreiros um por vez','/navi gef_fild10 137/286')+'<br>Se pesar no SP, volte aos Esqueletos Soldados em Payon (pay_dun01).':b<=55?navtext('Vila ou Caverna dos Orcs · 1º andar','/navi orcsdun01 32/170')+'<br>Pegue Família Orc no Éden a partir da base 40.': 'Escolha alvos que você mate rápido e aproveite os quadros do Éden da sua faixa.';
- let gear=b<45?'Maça do Grupo do Éden. Ela ganha +25 ATQ adicionais automaticamente na base 45.':p!==2&&p!==5?'Mantenha a Maça do Grupo do Éden: os +25 ATQ adicionais da base 45 já estão ativos. A Garra só equipa após mudar de classe.':style==='esferas'?'Garra de Esferas do Éden. Pegue com o Administrador Michael. A Garra ganha bônus a distância na base 60 e bônus de Disparo nas bases 75 e 90.':'Confira a arma do Éden voltada à sua classe com o Administrador Michael.';
- let transition=p===1?(j<50?`Faltam ${50-j} níveis de classe até o job 50. Resete os atributos em Izlude antes de virar Monja.`:'Job 50: fique com peso zero, resete atributos em Izlude e só depois vire Monja.'):(p===2&&style==='esferas'?'Disparo 1 no job 12, Disparo 5 no 16, Absorver Esferas no 17. Zen só na fase de Mestre.':(style==='esferas'?sphereDescriptions:descriptions)[p]);
- return {zone,gear,transition};
+<script id="dashboard">
+const $=id=>document.getElementById(id),K='ragguia-progress-novica-monja-v1';
+const clamp=(n,min,max)=>Math.max(min,Math.min(max,Math.trunc(Number(n)||min)));
+const clean=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const CNAME=['Aprendiz','Noviça','Monja','Aprendiz T.','Noviça T.','Mestre'];
+const GUIDES=[{id:'novica-monja',server:'Nidhogg',title:'Noviça → Monja',detail:'Esferas e Combo · atributos, habilidades e equipamentos até o 99.'}];
+let state={phase:0,style:'esferas',bases:[1,1],jobs:[1,1,1,1,1,1],actual:[null,null],afterReset:null};
+try{const old=JSON.parse(localStorage.getItem(K));if(old&&old.bases?.length===2&&old.jobs?.length===6&&old.actual?.length===2)state={...state,...old}}catch{}
+function cleanActual(a){return Array.isArray(a)&&a.length===6?a.map(x=>clamp(x,1,99)):null}
+state.phase=clamp(state.phase,0,5);state.style=state.style==='combo'?'combo':'esferas';state.bases=state.bases.map(x=>clamp(x,1,99));state.jobs=state.jobs.map((x,i)=>clamp(x,1,C[i][1]));state.actual=state.actual.map(cleanActual);state.afterReset=cleanActual(state.afterReset);
+let view='now',page=0,pages=[],draft=null,previousView='now',fitPending=0,saveOk=true;
+function persist(){try{localStorage.setItem(K,JSON.stringify(state));saveOk=true}catch{saveOk=false}}
+function actual(){return state.phase===2&&state.style==='esferas'?state.afterReset:state.actual[+(state.phase>=3)]}
+function setActual(a){if(state.phase===2&&state.style==='esferas')state.afterReset=a;else state.actual[+(state.phase>=3)]=a}
+function snapshot(){
+ const p=state.phase,t=p>=3,b=state.bases[+t],j=state.jobs[p],style=state.style,act=actual(),priority=phaseOrder(p,style);
+ const r=allocate(b,t,act||ZERO(),style,priority),prev=act|| (b>1?allocate(b-1,t,ZERO(),style,priority).a:ZERO());
+ return {p,t,b,j,style,act,r,prev,steps:diff(prev,r.a),one:activeSeq(style,p)[j-2]};
 }
-const rowSkills=a=>a.map(x=>`<div class="skillrow"><span>Job ${x.job} · ${x.name}</span><b>Nv. ${x.rank}</b></div>`).join('');
-function forecasts(v){
- const aa=v.use.remaining<0?[]:projected(v.p,v.b,v.actual,v.style);
- const ss=upcoming(v.p,v.j,v.style);
- return `<div class="lookahead"><details class="forecast"><summary>Próximos níveis base</summary>${aa.length?`<ol>${aa.map(x=>`<li><strong>Base ${x.n}:</strong> ${x.delta.map(d=>d.name+' '+d.from+' → '+d.to).join(' · ')||'Guarde os pontos'}</li>`).join('')}</ol>`:'<p class="muted">Sem previsão para os valores atuais.</p>'}</details><details class="forecast"><summary>Próximos pontos de habilidade</summary>${ss.length?rowSkills(ss):'<p class="muted">Você chegou ao job máximo desta etapa.</p>'}</details></div>`;
+const card=(title,body,cls='')=>`<article class="card ${cls}">${title?`<h3>${title}</h3>`:''}${body}</article>`;
+const prose=(title,body,cls='')=>card(title,`<p>${body}</p>`,cls);
+const row=(name,rank)=>card('',`<span>${name}</span><b>${rank}</b>`,'skill-row');
+const shortSkill=x=>x?clean(x.name)+' '+x.rank:'Nenhum ponto neste job.';
+const stepLine=steps=>steps.map(d=>`${d.name} ${d.from} → ${d.to}`).join(' · ');
+function statLine(v){return v.r.remaining<0?'Os atributos informados passam do orçamento. Confira os valores sem bônus.':v.steps.length?stepLine(v.steps):v.r.next?`Guarde pontos. Próximo aumento: ${ATTR[v.r.next.i]} (${v.r.next.cost} pts).`:'Meta de atributos concluída.'}
+function zone(v){
+ if(v.b<27)return 'Siga os pedidos de caça do Éden quando estiver disponível no seu nível.';
+ if(v.b<35)return 'Caverna de Payon: <code>/navi pay_arche 36/131</code>.';
+ if(v.b<40)return 'Vila dos Orcs (gef_fild10), um Guerreiro por vez. Se estiver pesado, volte aos Esqueletos Soldados em Payon (pay_dun01).';
+ if(v.b<=55)return 'Vila dos Orcs ou Orc Dungeon 1. Pegue Família Orc no Éden. Entrada: <code>/navi orcsdun01 32/170</code>.';
+ return 'Junte as missões do Éden da sua faixa e priorize os monstros que você consegue derrotar rapidamente.';
 }
-const statGrid=a=>`<div class="grid">${a.map((v,i)=>`<div class="tile"><span>${ATTR[i]}</span>${v}</div>`).join('')}</div>`;
-function points(v){return v===1?'1 ponto':v+' pontos'}
-function spentNow(v){return spend(v.use.a)-spend(v.actual||v.prev)}
-function statText(v){if(v.use.remaining<0)return '<strong class="notice">Os valores informados excedem os pontos deste nível. Confira os valores sem os bônus.</strong>';if(v.steps.length)return v.steps.map(d=>`<strong>${d.name} ${d.from} → ${d.to}</strong>`).join(' · ');return v.use.next?`Guarde os pontos. O próximo aumento de <strong>${ATTR[v.use.next.i]}</strong> custa ${points(v.use.next.cost)}.`:'Meta de atributos concluída.'}
-function render(){
- const v=views(),{p,t,g,b,j,style,plan,use,actual,one}=v;const sphere=style==="esferas";const guide=fieldGuide(v);
- $('phase').value=p;$('focus').value=style;$('base').value=b;$('job').max=C[p][1];$('job').value=j;$('progress').style.width=b/99*100+'%';
- document.querySelectorAll('[data-step]').forEach(el=>{const [id,d]=el.dataset.step.split(',');const val=id==='base'?b:j;el.disabled=+d<0?val<=1:val>=(id==='base'?99:C[p][1])});
- for(const id of ['hoje','atributos','skills','rota']){$(id).hidden=id!==tab;$('t-'+id).setAttribute('aria-selected',id===tab?'true':'false')}
- $('saved').textContent=saveOK?'Progresso salvo neste navegador.':'Salvamento indisponível neste navegador.';
- if(tab==='hoje'){
-  const tip=sphere?(p!==2&&p!==5?'Priorize DES para acertar e AGI para esquivar. O Disparo vem na próxima classe.':j<12?'Prepare os requisitos: Disparo 1 no job 12 e Disparo 5 no 16.':j<16?'Use o menor nível de Disparo que matar em um golpe. No job 16 você fecha Disparo 5.':p===5&&j>=23?'Use Zen para repor as esferas. Se o Disparo 3 já matar em um golpe, economize 8 SP.':'Mire em matar com um disparo. Use Absorver Esferas em monstros comuns quando o SP baixar.'):(p===2||p===5?(j<17?'Prepare os requisitos para liberar Combo Triplo no job 17.':j<25?'Quádruplo libera no job 22. O Último Dragão, no 25.':'Ataque normal até sair Triplo; emende Quádruplo e O Último Dragão.'):'Confira a meta acumulada nas abas se você pulou níveis.');
-  const milestone=p===2&&j===50&&b===99?'Pronto para renascer. Selecione Aprendiz T. depois da mudança.':p===5&&j===70&&b===99?'Rota concluída: Mestre 99/70.':j===C[p][1]&&p!==2&&p!==5?'Depois da troca, selecione sua nova classe no painel.':'';
-  $('hoje').innerHTML=`<div class="row"><h2>Onde investir agora</h2><span class="badge">${b}/${j}</span></div><div class="block"><span class="label">Atributos · ${actual?'seus valores':b===1?'pontos iniciais':'ganho deste nível'}</span><p class="line">${statText(v)}</p><span class="muted">${use.remaining>=0?(spentNow(v)?points(spentNow(v))+' para aplicar · ':'')+points(use.remaining)+' em reserva': 'Revise na aba Atributos'}</span></div><div class="block skills"><span class="label">Habilidade · job ${j}</span><p class="line">${one?`<strong>${one.name} ${one.rank}</strong> <span class="muted">· 1 ponto</span>`:'Job 1 não dá ponto de habilidade.'}</p></div><p class="muted">${p===1&&sphere?guide.transition:milestone||tip}</p><div class="deck"><article class="focus-card"><span class="label">Onde upar agora</span><p>${guide.zone}</p></article><article class="focus-card"><span class="label">Próximo upgrade</span><p>${guide.gear}</p></article></div>${forecasts(v)}`;
- }
- if(tab==='atributos'){
-  if(editing){$('atributos').innerHTML=`<div class="row"><h2>Seus atributos</h2><span class="badge">Sem bônus</span></div><p class="muted">Digite os valores à esquerda do “+” na janela do jogo.</p><form id="actual-form"><div class="edit">${(actual||ZERO()).map((n,i)=>`<label>${ATTR[i]}<input aria-label="${ATTR[i]} base" name="a${i}" type="number" inputmode="numeric" min="1" max="99" required value="${n}"></label>`).join('')}</div><div class="row" style="margin-top:8px"><button type="button" data-act="ideal">Usar guia ideal</button><button type="submit">Calcular</button></div></form>`}
-  else $('atributos').innerHTML=`<div class="row"><h2>Meta no nível ${b}</h2><button data-act="edit" class="secondary">Meus valores</button></div>${statGrid(use.a)}<div class="block"><p class="line">${statText(v)}</p><p class="muted">${use.remaining>=0?`${use.max-use.remaining}/${use.max} gastos · ${use.remaining} em reserva`:'Orçamento do nível: '+use.max}</p></div><p class="muted">Meta no 99 (guia): ${(p===1&&sphere?allocate(99,false,ZERO(),style,noviceOrder).a:final(t,style)).map((n,i)=>ATTR[i]+' '+n).join(' · ')}.</p>`;
- }
- if(tab==='skills'){
-  const ranks=skillRanks(p,j,style), list=Object.entries(ranks), last=Math.max(0,Math.ceil(list.length/4)-1);page=cl(page,0,last);
-  $('skills').innerHTML=`<div class="row"><h2>Habilidades</h2><span class="badge">${j-1}/${C[p][1]-1} pts</span></div><div class="block skills"><span class="label">Invista no job ${j}</span><p class="line"><strong>${one?one.name+' '+one.rank:'Nenhum ponto ainda'}</strong></p></div><div aria-label="Níveis já planejados">${list.length?list.slice(page*4,page*4+4).map(([name,n])=>`<div class="skillrow ${one?.name===name?'current':''}"><span>${name}</span><b>Nv. ${n}</b></div>`).join(''):'<p class="muted">A lista começa no job 2.</p>'}</div>${last?`<div class="paging"><button data-act="prev" ${page===0?'disabled':''}>Anterior</button><span class="muted">${page+1}/${last+1}</span><button data-act="next" ${page===last?'disabled':''}>Próxima</button></div>`:''}<p class="muted">Lista acumulada do plano. Se gastou pontos fora dele, não aplique a ordem no automático.</p>`;
- }
- if(tab==='rota'){
-  const sources=['<a href="https://ragnaplace.com/pt/ro/wiki/browiki/Atributos">Tabela de atributos</a>','<a href="https://latamro.com/habilidades/novico/">Noviço</a>','<a href="https://latamro.com/habilidades/monge/">Monge</a>','<a href="https://latamro.com/habilidades/mestre/">Mestre</a>','<a href="https://ragnaplace.com/pt/ro/wiki/browiki/Renascimento">Renascimento</a>'];
-  const tips=sphere?[sphereDescriptions[p],
-   'Troque para a <a href="https://latamro.com/item/560023/">Garra de Esferas do Éden</a> a partir do nível base 45. Use o menor nível que der um abate: Disparo 1 = 12 SP, 3 = 20 SP e 5 = 28 SP. Se o 3 exigir dois disparos e o 5 só um, use o 5.',
-   'Para repor SP, use <a href="https://ragnaplace.com/pt/ro/latam/skill/262/absorver-esferas-espirituais">Absorver Esferas</a> em monstro comum. Como Mestre, Zen repõe cinco esferas por 20 SP. DES e AGI sobem cedo; FOR e INT ganham peso depois. <span class="credits">'+sources[0]+' · '+sources[4]+'</span>'
-  ]:[descriptions[p],p===2||p===5?'Dispare o Quádruplo assim que o Triplo sair no ataque básico. Deixe O Último Dragão na tecla ao lado. Depois de renascer, você pode fechar a corrente com Punho do Tigre e Combo Esmagador.':'Até virar Monge, o up é no ataque básico e nos buffs. O primeiro Combo Triplo chega no job 17 de Monge; a corrente com O Último Dragão chega no job 25.',`Guia de up solo e combo clássico: FOR para dano, AGI para mais ataques, DES para acertar e VIT/INT para sustentar. Não é uma distribuição de Shura. <span class="credits">${sources.join(' · ')}</span>`];
-  $('rota').innerHTML=`<div class="row"><h2>${(sphere?['Sua próxima etapa','Equipamento e disparo','Como poupar SP']:['Sua próxima etapa','Como fazer o combo','Como o guia calcula'])[route]}</h2></div><div class="block"><span class="label">${stages[p]}</span><p class="line">${tips[route]}</p></div><div class="deck"><article class="focus-card"><span class="label">Checkpoint · Noviça → Monja</span><p>Chegue ao job 50, vá com peso zero à Hipnotizadora (<code>/navi izlude 127/175</code>) e resete os atributos antes da troca. A aba Atributos calcula a rota de Monja separadamente.</p></article><article class="focus-card"><span class="label">Éden · arma por nível base</span><p>Maça: +25 ATQ adicionais no 45, mesmo sendo Noviça. Garra de Esferas: base 45 e classe Monja; Administrador Michael (<code>/navi moc_para01 110/83</code>).</p></article></div><div class="paging"><button data-act="routeprev" ${route===0?'disabled':''}>Anterior</button><span class="muted">${route+1}/3</span><button data-act="routenext" ${route===2?'disabled':''}>Próxima</button></div>`;
- }
+function gear(v){
+ if(v.p!==2&&v.p!==5)return v.b<45?'Use a Maça do Grupo do Éden. Ela ganha mais 25 ATQ na base 45, sem trocar a arma.':'A Maça do Grupo do Éden já tem o bônus da base 45. A Garra só equipa a partir de Monja.';
+ if(v.style==='combo')return 'Confira com o Administrador Michael a arma de classe 2 compatível com seu Combo.';
+ if(v.b<45)return 'Na base 45, pegue a Garra de Esferas com o Administrador Michael.';
+ return 'Garra de Esferas do Éden. Administrador Michael: <code>/navi moc_para01 110/83</code>.';
 }
-function setLevel(id,val){const p=s.phase,g=+(p>=3);if(id==='base')s.bases[g]=cl(val,1,99);else{s.jobs[p]=cl(val,1,C[p][1]);page=0}persist();render()}
-$('focus').addEventListener('change',e=>{s.style=e.target.value==='combo'?'combo':'esferas';page=0;editing=false;persist();render()});
-$('phase').addEventListener('change',e=>{s.phase=cl(e.target.value,0,5);page=0;editing=false;persist();render()});
-for(const id of ['base','job']){const el=$(id);el.addEventListener('input',()=>{const val=Number(el.value);if(el.value&&Number.isInteger(val)&&val>=1&&val<=Number(el.max))setLevel(id,val)});el.addEventListener('change',()=> el.value?setLevel(id,el.value):render());el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();el.blur()}})}
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.step){const [id,d]=b.dataset.step.split(',');const v=views();setLevel(id,(id==='base'?v.b:v.j)+Number(d));return}if(b.dataset.tab){tab=b.dataset.tab;render();return}const act=b.dataset.act;if(!act)return;
- if(act==='start35'){s.phase=1;s.style='esferas';s.bases[0]=35;tab='hoje';page=0;editing=false;persist()}if(act==='edit')editing=true;if(act==='ideal'){setActual(null);editing=false;persist()}if(act==='prev')page--;if(act==='next')page++;if(act==='routeprev')route--;if(act==='routenext')route++;render();
+function transition(v){
+ if(v.p===0||v.p===3)return 'Complete Habilidades Básicas 9 e mude de classe no job 10.';
+ if(v.p===1)return v.j===50?'Job 50: vá com peso zero à Hipnotizadora de Izlude, resete atributos e depois vire Monja.':`Faltam ${50-v.j} jobs para o 50. Resete os atributos em Izlude antes de virar Monja.`;
+ if(v.p===4)return 'Complete o job 50 antes de virar Mestre.';
+ if(v.p===5)return v.style==='esferas'?'Disparo 5 no job 16; Zen no job 23.':'Combo Triplo no 17, Quádruplo no 22 e Último Dragão no 25.';
+ return v.style==='esferas'?'Disparo 1 no job 12, Disparo 5 no 16 e Absorver Esferas no 17.':'Combo Triplo no 17, Quádruplo no 22 e Último Dragão no 25.';
+}
+function statGrid(a){return `<div class="stat-grid">${a.map((x,i)=>`<span><small>${ATTR[i]}</small><b>${x}</b></span>`).join('')}</div>`}
+function links(){return prose('Fontes do guia','<a href="https://latamro.com/habilidades/monge/">Habilidades LATAM</a> · <a href="https://latamro.com/item/560023/">Garra de Esferas</a> · <a href="https://www.youtube.com/watch?v=YTzXMZ9xrV4">Hipnotizadora oficial</a>');}
+function stepsInput(id,value,max,label){return `<label><span class="label">${label}</span><span class="steps"><button type="button" data-step="${id}:-1" aria-label="Diminuir ${label}" ${value<=1?'disabled':''}>−</button><input id="${id}" data-number="${id}" aria-label="${label}" type="number" min="1" max="${max}" value="${value}" inputmode="numeric"><button type="button" data-step="${id}:1" aria-label="Aumentar ${label}" ${value>=max?'disabled':''}>+</button></span></label>`}
+function content(){
+ const active=GUIDES.find(g=>'#'+g.id===location.hash);
+ const v=snapshot(); let label='',tag='',body=[],extra='';
+ $('tools').hidden=!active;$('navigation').hidden=!active;
+ $('level-pill').textContent=v.b+' / '+v.j;
+ document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-selected',b.dataset.view===view?'true':'false'));
+ if(!active){
+  label='Biblioteca';tag=GUIDES.length+' guia'+(GUIDES.length===1?'':'s');
+  body=GUIDES.map(g=>card( clean(g.title),`<p>${clean(g.detail)}</p><p class="muted">${clean(g.server)} · LATAM</p><a class="library-link" href="#${g.id}">Abrir guia</a>`));
+ }else if(view==='character'){
+  label='Seu personagem';tag='LATAM';
+  body=[card('',`<div class="controls"><label><span class="label">Classe</span><select id="phase">${CNAME.map((n,i)=>`<option value="${i}" ${v.p===i?'selected':''}>${n}</option>`).join('')}</select></label><label><span class="label">Foco</span><select id="focus"><option value="esferas" ${v.style==='esferas'?'selected':''}>Esferas</option><option value="combo" ${v.style==='combo'?'selected':''}>Combo</option></select></label></div>`),
+  card('',`<div class="controls">${stepsInput('base',v.b,99,'Nível base')}${stepsInput('job',v.j,C[v.p][1],'Job')}</div>`),
+  prose('Progresso',saveOk?'Os níveis são salvos neste aparelho.':'O aparelho não permitiu salvar.'),
+  card('',`<button data-act="start35">Exemplo: Noviça base 35</button>`)];
+ }else if(view==='stats'&&draft){
+  label='Meus atributos';tag='Sem bônus';
+  extra='<button type="button" data-act="save-edit">Salvar</button>';
+  body=[card('',`<div class="edit">${draft.map((x,i)=>`<label><span class="label">${ATTR[i]}</span><input data-attr="${i}" type="number" min="1" max="99" inputmode="numeric" value="${x}" aria-label="${ATTR[i]} base"></label>`).join('')}</div>`),prose('Use os valores base','Copie os números à esquerda do sinal de + na janela do jogo.'),card('',`<button data-act="ideal">Usar guia ideal</button> <button data-act="cancel-edit">Voltar</button>`)];
+ }else if(view==='stats'){
+  label='Atributos';tag='Base '+v.b;extra='<button type="button" data-act="edit">Meus valores</button>';
+  body=[card('Meta neste nível',statGrid(v.r.a)),prose('Onde investir',statLine(v),v.r.remaining<0?'warn':''),prose('Reserva de pontos',v.r.remaining<0?'Revise os atributos informados.':v.r.remaining+' pontos restantes após a meta.')];
+  if(v.r.remaining>=0)body.push(...projected(v.p,v.b,v.act,v.style).map(n=>prose('Base '+n.n,stepLine(n.delta)||'Guarde os pontos.')));
+ }else if(view==='skills'){
+  label='Habilidades';tag='Job '+v.j;
+  const sequence=activeSeq(v.style,v.p);
+  body=[prose('Ponto deste job',shortSkill(v.one),'skills'),...upcoming(v.p,v.j,v.style).map(x=>row('Job '+x.job+' · '+clean(x.name),'Nv. '+x.rank))];
+  if(v.j>1)body.push(prose('Distribuição acumulada','Distribuição sugerida até o job '+v.j+'.'),...Object.entries(skillRanks(v.p,v.j,v.style)).map(([name,n])=>row(clean(name),'Nv. '+n)));
+  if(v.j>=sequence.length+1)body.push(prose('Etapa concluída','Você chegou ao job máximo desta classe.'));
+ }else if(view==='route'){
+  label='Rota e equipamentos';tag=CNAME[v.p];
+  body=[prose('Onde upar',zone(v)),prose('Próxima arma',gear(v)),prose('Checkpoint da classe',transition(v)),prose('Hipnotizadora · Izlude','Noviça comum: resete os atributos antes de virar Monja. Vá de peso zero: <code>/navi izlude 127/175</code>.'),prose('Garra de Esferas · melhorias','Base 60: bônus a distância. Bases 75 e 90: bônus de Disparo.'),prose('Economize SP','Disparo 1 custa 12 SP; Disparo 3, 20; Disparo 5, 28. Use o menor que der um abate.'),links()];
+ }else{
+  label='Onde investir agora';tag=CNAME[v.p];
+  body=[prose('Atributos · base '+v.b,statLine(v)),prose('Habilidade · job '+v.j,shortSkill(v.one),'skills'),prose('Próximo checkpoint',transition(v)),prose('Onde upar',zone(v)),prose('Próximo upgrade',gear(v))];
+ }
+ $('screen-head').innerHTML=`<h2 id="screen-title">${label}</h2>${extra||`<span class="badge">${tag}</span>`}`;
+ return body;
+}
+// Fit semantic cards into the actual viewport; fixed controls don't consume the reading area.
+function partition(items,limit,measure){
+ if(!items.length)return [[]];if(limit<=0)return [items];
+ const output=[];let group=[];
+ for(const item of items){const trial=[...group,item];if(group.length&&measure(trial)>limit){output.push(group);group=[item]}else group=trial}
+ if(group.length)output.push(group);return output;
+}
+function showPage(){
+ page=clamp(page,0,pages.length-1);
+ $('flow').innerHTML=(pages[page]||[]).join('');
+ $('counter').textContent=(page+1)+' / '+pages.length;
+ $('previous').disabled=page===0;$('next').disabled=page>=pages.length-1;
+}
+function render(reset=false){
+ if(reset)page=0;
+ const vp=$('viewport');const items=content(),m=document.createElement('div');m.className='measure';m.setAttribute('aria-hidden','true');m.inert=true;vp.append(m);
+ pages=partition(items,vp.clientHeight,x=>{m.innerHTML=x.join('');return m.offsetHeight});
+ m.remove();showPage();
+}
+function changeView(v){if(view==='character'&&v==='character')v=previousView;else if(v==='character')previousView=view;view=v;draft=null;render(true)}
+function step(id,n){
+ let p=state.phase,t=+(p>=3);if(id==='base')state.bases[t]=clamp(n,1,99);
+ else state.jobs[p]=clamp(n,1,C[p][1]);persist();
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.id==='next'||b.id==='previous'){page+=b.id==='next'?1:-1;showPage();return}
+ if(b.id==='library-home'){location.hash='biblioteca';return}
+ if(b.id==='open-levels'){changeView('character');return}
+ if(b.dataset.view){changeView(b.dataset.view);return}
+ if(b.dataset.step){const [id,d]=b.dataset.step.split(':');const v=snapshot();step(id,(id==='base'?v.b:v.j)+Number(d));render();return}
+ if(b.dataset.act==='edit'){draft=[...(actual()||ZERO())];render(true)}
+ if(b.dataset.act==='save-edit'){setActual(draft);draft=null;persist();render(true)}
+ if(b.dataset.act==='ideal'){setActual(null);draft=null;persist();render(true)}
+ if(b.dataset.act==='cancel-edit'){draft=null;render(true)}
+ if(b.dataset.act==='start35'){state.phase=1;state.style='esferas';state.bases[0]=35;persist();changeView('now')}
 });
-document.addEventListener('submit',e=>{if(e.target.id!=='actual-form')return;e.preventDefault();const f=new FormData(e.target);setActual(ATTR.map((_,i)=>cl(f.get('a'+i),1,99)));editing=false;persist();render()});render();
-</script><script id="library-model">
-const GUIDES=[{id:'novica-monja', title:'Noviça → Monja · Esferas e Combo', server:'Nidhogg', summary:'Do início ao nível 99: atributos, habilidades, mapas e upgrades do Éden.'}];
-function showLibraryRoute(){
- const id=location.hash.slice(1);
- const route=GUIDES.find(x=>x.id===id);
- $('library').hidden=!!route;$('app').hidden=!route;
-}
-$('guide-list').innerHTML=GUIDES.map(g=>`<article class="library-item"><div class="eyebrow">${g.server}</div><h2>${g.title}</h2><p>${g.summary}</p><a href="#${g.id}">Abrir guia</a></article>`).join('');
-window.addEventListener('hashchange',showLibraryRoute);showLibraryRoute();
+document.addEventListener('input',e=>{const n=e.target;if(n.dataset.attr!==undefined&&draft&&n.value)draft[+n.dataset.attr]=clamp(n.value,1,99);if(n.dataset.number&&n.value)step(n.dataset.number,n.value)});
+document.addEventListener('change',e=>{const n=e.target;if(n.id==='phase')state.phase=clamp(n.value,0,5);else if(n.id==='focus')state.style=n.value==='combo'?'combo':'esferas';else if(n.dataset.number){if(n.value)step(n.dataset.number,n.value)}else return;persist();render()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input'))e.target.blur()});
+function resized(){cancelAnimationFrame(fitPending);fitPending=requestAnimationFrame(()=>{const focus=document.activeElement,typing=!!focus?.matches?.('input');$('shell').classList.toggle('keyboard',typing&&(window.visualViewport?.height??innerHeight)<330);if(!focus?.matches?.('input,select'))render()})}
+document.addEventListener('focusout',()=>setTimeout(resized,0));window.addEventListener('resize',resized);window.visualViewport?.addEventListener('resize',resized);
+window.addEventListener('hashchange',()=>{view='now';draft=null;render(true)});
+render(true);
 </script></body></html>
