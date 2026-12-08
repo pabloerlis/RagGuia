@@ -181,14 +181,7 @@ const prose=(title,body,cls='')=>card(title,`<p>${body}</p>`,cls);
 const row=(name,rank)=>card('',`<span>${name}</span><b>${rank}</b>`,'skill-row');
 function stepsInput(id,value,max,label,min=1){return `<label><span class="label">${label}</span><span class="steps"><button type="button" data-step="${id}:-1" aria-label="Diminuir ${label}" ${value<=min?'disabled':''}>−</button><input id="${id}" data-number="${id}" aria-label="${label}" type="number" min="${min}" max="${max}" value="${value}" inputmode="numeric"><button type="button" data-step="${id}:1" aria-label="Aumentar ${label}" ${value>=max?'disabled':''}>+</button></span></label>`}
 const srcLink=(url,title)=>prose('Fonte',`<a href="${url}">${title}</a>`,'source');
-const rinaLabels={
- topo:'Topo',meio:'Meio',baixo:'Baixo',armadura:'Armadura',arma:'Arma',escudo:'Escudo',capa:'Capa',sapatos:'Calçado',
- acessorio_direito:'Acessório direito',acessorio_esquerdo:'Acessório esquerdo',
- visual_topo:'Visual topo',visual_meio:'Visual meio',visual_baixo:'Visual baixo',visual_capa:'Visual capa',
- sombrio_malha:'Malha sombria',sombrio_manopla:'Manopla sombria',sombrio_escudo:'Escudo sombrio',
- sombrio_greva:'Greva sombria',sombrio_brinco:'Brinco sombrio',sombrio_colar:'Colar sombrio'
-};
-let rinaMonk='monkSpheres',rinaNovice='noviceBeginner',rinaShuraStat='main',rinaSection='progression',rinaSet='',rinaSlot='',rinaBoosterCol=1;
+let rinaMonk='monkSpheres',rinaNovice='noviceBeginner',rinaShuraStat='main';
 const rinaSource=()=>srcLink(RINA.source,'A Inquisição · guia original de RinaQuests');
 const rinaPicker=(id,label,choices,selected)=>card('',`<div class="controls"><label style="grid-column:1/-1"><span class="label">${label}</span><select id="${id}">${choices.map(([id,text])=>`<option value="${clean(id)}" ${id===selected?'selected':''}>${clean(text)}</option>`).join('')}</select></label></div>`);
 const rinaMonkSelect=()=>rinaPicker('rina-monk','Abordagem do Monge',[['monkSpheres','Disparo de Esferas'],['monkCombo','Combo']],rinaMonk);
@@ -280,53 +273,55 @@ function rinaProgress(v,short=false){
   !short?prose('Escopo da rota','Esta é a progressão descrita no original. Onde o Rina não define mapas ou pontos por nível, o app não completa com outra rota.'):null,
   rinaSource()].filter(Boolean);
 }
-function rinaGearRows(slot,entries){
- return entries.flatMap((item,i)=>[
-  prose(clean(rinaLabels[slot])+(i?' · alternativa '+i:''),clean([item.refine,item.name,item.grade].filter(Boolean).join(' ')),i?'':'priority'),
-  ...(item.cards?.map(x=>prose('Carta',clean(x)))||[]),
-  ...(item.enchants?.map(x=>prose('Encanto',clean(x)))||[])
- ]);
+// Apresentação linear. Os valores e exemplos da fonte permanecem em RINA.
+const rinaStartSteps=[
+ [100,'Base 100 · Caixa Inicial','Abra Conquistas. Troque o Cupom Inicial em Prontera pela Soqueira Inicial.'],
+ [110,'Base 110 · Arma +7','Abra a segunda Caixa Inicial e use o Refinador Inicial +7 na soqueira.'],
+ [120,'Base 120 · Sombrios iniciais','Abra a terceira Caixa Inicial. O Rina usa as seis peças sombrias no +4.']
+];
+function simpleNormalGear(base){
+ const visible=rinaStartSteps.filter(([level])=>level>=base);
+ const nobre=prose('Set Nobre · Banquete Real','Faça o episódio 16.1 e troque Marcas de Honra: <code>/navi prt_cas 165/260</code>.');
+ const gracil=prose('Set Grácil · Ilusión','No caminho do Rina, pule o Ilustre. Troque Chips Misteriosos em <code>/navi sp_cor 136/156</code>.');
+ const illusion=prose('Depois · Combo Ilusional','No exemplo F2P do Rina: Combo Ilusional +7 e Sobrepeliz Ilusional +7.');
+ if(base<=120)return [...visible.map(([_,title,detail])=>prose(title,detail)),nobre,gracil,illusion];
+ if(base<150)return [nobre,gracil,illusion];
+ return [gracil,illusion];
 }
-function rinaGear(v){
- if(v.p<6)return [
-  prose('Primeiro set F2P','Faça as quests do Éden; pegue a missão da Vila dos Porings nas placas da Liga dos Desbravadores antes de entrar.','priority'),
-  prose('Equipamentos de início','Chapéu do Éden I · Cenourinha · Uniforme do Éden II · Maça do Éden I · Capa do Éden I · Botas do Éden II.'),
-  prose('Alternativa com Cash','No caminho mostrado pelo Rina: Maça Aprimorável +7; Ferramentas Agrícolas como opção de sustento. O original também descreve as alternativas de Impacto Explosivo, EXP e Bolas de Fogo.'),
-  prose('Na segunda classe','Reaproveite o Éden. Guarde os equipamentos iniciais para o segundo up, após renascer.'),
-  rinaSource()
- ];
- const set=RINA.sets.find(x=>x.id===rinaSet)||RINA.sets.find(x=>x.id===(v.p===7?'gsinqatual':'gsf2pinicial'));
- const slots=set.items.map(([id])=>[id,rinaLabels[id]]);
- const active=rinaSlot&&slots.some(([id])=>id===rinaSlot)?rinaSlot:slots[0][0];
+function simpleBoosterGear(base){
+ const col=base<130?1:2;
+ const item=key=>clean(RINA.booster.find(x=>x[0]===key)[col]);
  return [
-  rinaPicker('rina-set','Set do guia',RINA.sets.map(x=>[x.id,x.label]),set.id),
-  rinaPicker('rina-slot','Posição do equipamento',slots,active),
-  ...rinaGearRows(active,set.items.find(([id])=>id===active)[1]),
-  prose('F2P · caixas 100 / 110 / 120','Base 100: conjunto e cupom. Na 110: refinador da arma inicial +7. Na 120: sombrios iniciais; o autor usa +4 em cada peça.'),
-  prose('Nobre · Banquete Real','10 Marcas de Honra · <code>/navi prt_cas 165/260</code>.'),
-  prose('Ilustre · Terra Gloria','10 Brasões de Honra · <code>/navi rebel_in 99/51</code>. É uma etapa opcional no roteiro do autor.'),
-  prose('Grácil · Ilusión','20 Chips Misteriosos · <code>/navi sp_cor 136/156</code>.'),
-  rinaSource()
+  prose(base<130?'Booster F2P · até 129':'Booster F2P · 130+','Arma: '+item('Arma')+'.'),
+  prose('Peças do mesmo set','Armadura: '+item('Armadura')+'. Calçado: '+item('Calçado')+'.'),
+  ...(col===1?[prose('Na base 130','Passe para o Punho de Apoio Corporal +9 e o Colete Ilusión A +10 do exemplo F2P.')]:[]),
+  srcLink(RINA.sheet,'Planilha original do Rina')
  ];
 }
+const rinaEarlyRoute=[
+ ['Comece pela Academia Criatura','Faça as missões iniciais e vire Noviço na igreja de Prontera.','No Éden','Pegue o primeiro conjunto para o começo do up.'],
+ ['Chegue ao Job 50','O Rina recomenda o atalho de 4 Miau-Miau para virar Monge.','No Éden','Use a Maça do Éden I, o conjunto inicial do Éden e a Cenourinha da Vila dos Porings.'],
+ ['Priorize Disparo de Esferas 5','É o caminho de up que o Rina prefere para o Monge.','Até a base 99','Siga pelo Éden e pela Sociedade de Monstros. Guarde o set para reaproveitar após renascer.'],
+ ['Avance para Noviço T.','Refaça a fase inicial e reaproveite os equipamentos que guardou.','Depois','Treine até trocar para Mestre.'],
+ ['Chegue ao Job 50','Volte pelo caminho de Juno ao NPC de Mestre.','Depois','Comece a preparar Disparo de Esferas e Zen.'],
+ ['Feche Disparo de Esferas 5','Depois, pegue Zen e Passo Etéreo, nessa ordem de prioridade do guia.','Prepare o Shura','Use a árvore definitiva do Mestre. O exemplo do Rina fecha na base 99 e Job 70.']
+];
 function rinaRoute(v){
- const choose=rinaPicker('rina-section','Seção de A Inquisição',[
-  ['progression','Etapas e combos'],['equipment','Equipamentos e cartas'],['booster','Planilha Booster do Rina'],['extras','Extras e vídeos']
- ],rinaSection);
- if(rinaSection==='equipment')return [choose,...rinaGear(v)];
- if(rinaSection==='booster')return [choose,rinaPicker('rina-booster-col','Coluna da planilha',[
-  ['1','F2P até 129'],['2','F2P 130+'],['3','Baixo custo'],['4','Cartas iniciais'],['5','Cartas avançadas']
- ],String(rinaBoosterCol)),...RINA.booster.filter(x=>x[rinaBoosterCol]&&x[rinaBoosterCol]!=='-').map(x=>prose(clean(x[0]),clean(x[rinaBoosterCol]))),
-  srcLink(RINA.sheet,'Planilha original: Shura Booster')];
- if(rinaSection==='extras')return [choose,
-  prose('Precisão perfeita','O autor usa um set de troca: Cachecol Físico + Brasão de Schmidt FOR, Traje de Freeoni, Vembrassa Ilusional e Manto Branco Físico. Ele completa com Ovo de Patinho e Mantra da Energia.'),
-  srcLink('https://youtu.be/LfSKtI3tYKQ','Rina · início no LATAM'),
-  srcLink('https://www.youtube.com/watch?v=CSGO74kqIaY&t=534s','Rina · Shura, habilidades e combo (8:54)'),
-  srcLink('https://www.youtube.com/watch?v=j66_xzr_XZs&t=702s','Rina · Fogueira, atributos e talentos (11:42)'),
-  srcLink('https://www.youtube.com/watch?v=WPqfmnpPR5I&t=484s','Rina · Inquisidor custo-benefício, equipamentos (8:04)'),
-  srcLink('https://www.youtube.com/watch?v=xfPMVy-X2Yk','Rina · Inquisidor F2P em Amicitia'),
-  srcLink(RINA.mirror,'Índice, tabelas e visualização do MeuRag'),rinaSource()];
- return [choose,...rinaProgress(v)];
+ if(v.p<6){
+  const [title,body,next,detail]=rinaEarlyRoute[v.p];
+  return [prose('Agora · '+title,body,'priority'),prose(next,detail),rinaSource()];
+ }
+ if(v.p===6){
+  const start=v.j<=5?prose('Agora · Ruína 3','É a primeira meta de habilidade no Shura. Depois, o Rina prioriza Dragão Ascendente 10.','priority'):
+   prose('Agora · Garra de Tigre','Siga a ordem do Rina na aba Habilidades. O combo é Punho do Dragão → Ruína → Garra de Tigre.','priority');
+  return [start,...(state.booster?simpleBoosterGear(v.b):simpleNormalGear(v.b)),rinaSource()];
+ }
+ return [
+  prose('Agora · Prepare a Fogueira','Priorize Técnica da Mão Explosiva 1 para AP. Depois, Auréola das Chamas 5.','priority'),
+  prose('Depois · Monte o combo','Suba Estigma, Toque Intercessor e Fogueira Espiritual em paralelo. Use 15 esferas com Dragão Ascendente.'),
+  prose('Equipamentos F2P','Mantenha o set que montou no Shura enquanto evolui a Fogueira.'),
+  rinaSource()
+ ];
 }
 const classPalette=['#8999b8','#77c7ad','#81afda','#aa9be0','#76c8d4','#d8aa70','#e8866b','#dca3ec'];
 function portrait(p){
@@ -451,7 +446,7 @@ function content(){
  }else if(view==='skills'){
   label='Habilidades';tag=CNAME[v.p];body=rinaSkills(v);
  }else if(view==='route'){
-  label='Rota do Rina';tag=CNAME[v.p];body=rinaRoute(v);
+  label='Rota F2P';tag=CNAME[v.p];body=rinaRoute(v);
  }else{
   label='Seu próximo passo';tag=CNAME[v.p];body=rinaProgress(v,true);
  }
@@ -524,10 +519,6 @@ document.addEventListener('change',e=>{
  if(n.id==='rina-monk'){rinaMonk=n.value;render(true);return}
  if(n.id==='rina-novice'){rinaNovice=n.value;render(true);return}
  if(n.id==='rina-shura-stat'){rinaShuraStat=n.value;render(true);return}
- if(n.id==='rina-section'){rinaSection=n.value;render(true);return}
- if(n.id==='rina-set'){rinaSet=n.value;rinaSlot='';render(true);return}
- if(n.id==='rina-slot'){rinaSlot=n.value;render(true);return}
- if(n.id==='rina-booster-col'){rinaBoosterCol=Number(n.value);render(true);return}
  if(n.dataset.number==='boosterBase'){
   if(n.value)boosterLevel=clamp(n.value,1,250);
   n.value=boosterBase(snapshot());
@@ -538,7 +529,7 @@ document.addEventListener('change',e=>{
   return;
  }
  if(n.dataset.number){commitLevel(n);return}
- if(n.id==='phase'){state.phase=clamp(n.value,0,7);rinaSet='';rinaSlot='';}
+ if(n.id==='phase')state.phase=clamp(n.value,0,7);
  else if(n.id==='journey'){
   state.booster=n.value==='booster';
   if(state.booster&&state.phase===0&&state.jobs[0]===1&&state.bases[0]===1)state.phase=3;
