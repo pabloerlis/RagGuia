@@ -54,3 +54,13 @@ a.equal(BOOSTER.coins.length,16);a.equal(BOOSTER.gear.length,13);
 a.equal(BOOSTER.illusion.length,5);a.equal(BOOSTER.resets.at(-1),1000000);
 `,{a});
 console.log('OK: caixas, caçadas, custos e equipamentos da edição arquivada do Booster.');
+
+const cardinal=html.match(/const CARDINAL=(.*);\n/);
+a.ok(cardinal,'Cardeal presente na biblioteca');
+const stages=JSON.parse(cardinal[1]);
+a.equal(stages.length,8);
+a.deepEqual(stages.map(x=>x.values),[[1,40,1,75,30,1],[1,60,70,99,30,1],[1,60,70,117,30,1],[1,60,70,128,30,1],[1,106,70,130,30,1],[1,120,70,130,30,76],[1,120,108,130,30,80],[5,120,120,130,30,85]]);
+a.deepEqual(stages.filter(x=>x.budget).map(x=>{const b=x.budget,total=b.prev+b.boxes+b.missions;return [total,b.spend?total-b.spend.reduce((s,x)=>s+x[1],0):null]}),[[90,0],[40,0],[90,30],[80,20],[72,null]]);
+a.ok(html.includes("ragguia-cardeal-v1"));
+a.ok(html.includes("S7VOW0TEfns?t="));
+console.log('OK: marcos, atributos e balanços do Cardeal do Tezone Joga.');
