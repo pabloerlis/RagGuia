@@ -200,6 +200,24 @@ const rinaAttributeOrder=[
  ['VIT 120, depois FOR','Após as prioridades anteriores, complete a VIT antes de voltar à FOR.'],
  ['VIT 130','Meta final da configuração principal do autor.']
 ];
+// Explicações da seção "Sobre os Atributos" e dos exemplos de cada fase.
+function rinaAttributeRoles(p){
+ const late=p>=6;
+ const combo=p===2&&rinaMonk==='monkCombo';
+ return [
+  prose('FOR · Força',late?'Aumenta o dano físico e a capacidade de carga. Também ativa bônus de alguns equipamentos citados pelo Rina.':p>=2?'Aumenta o dano físico, incluindo o Disparo de Esferas, e a capacidade de carga.':'Aumenta o dano físico e a capacidade de carga para o começo do up.'),
+  prose('AGI · Agilidade',p===7?'Velocidade de ataque para usar Passo Etéreo em sequência e dar fluidez ao combo. Não é o que faz a Fogueira bater mais forte.':p===6?'Velocidade de ataque para deixar o combo mais fluido e repetir Passo Etéreo. Também aumenta a esquiva.':combo?'Velocidade de ataque é o foco do Monge de Combo. A AGI também ajuda na esquiva.':'Dá velocidade de ataque e esquiva. No up inicial e no Monge de Esferas, o Rina não prioriza AGI.'),
+  prose('VIT · Vitalidade',late?'HP máximo para aguentar os monstros e aumentar o dano de Garra de Tigre e Fogueira Espiritual.':p===5?'O Rina já investe em HP no Mestre porque a Garra de Tigre, no Shura, ganha dano com o HP máximo.':'Aumenta o HP máximo e a defesa. O Rina passa a investir mais em VIT no Mestre, mirando a Garra de Tigre.'),
+  prose('INT · Inteligência',late?'Mais SP máximo e regeneração para sustentar as habilidades. Também ajuda contra silêncio e reduz a conjuração variável.':p<=1||p===4?'Dá mais SP para buffs e Cura, além de ajudar na recuperação de SP.':'Dá mais SP para usar habilidades no up e ajuda a repor esse recurso.'),
+  prose('DES · Destreza',late?'É a primeira meta de precisão do Shura, para o combo não errar. Também reduz a conjuração variável.':'Ajuda a acertar os monstros e reduz a conjuração variável. Importante para o Disparo de Esferas.'),
+  prose('SOR · Sorte',late?'Dá um pouco de precisão, ataque e esquiva. Fica em 1 no exemplo principal; SOR 60 é só da variante de precisão do Shura.':'Dá um pouco de precisão, ataque e esquiva. O Rina deixa em 1 nesta fase para priorizar os outros atributos.')
+ ];
+}
+const rinaTalentRoles=()=>[
+ prose('POD · Poder','É o talento principal. Entra na fórmula da Fogueira Espiritual e aumenta o ataque físico.'),
+ prose('CON · Concentração','É o segundo talento: melhora a precisão e também dá ataque físico.'),
+ prose('Outros talentos','STA ajuda na resistência física e SAB na mágica. FEI é ofensivo mágico; CRV ajuda em cura e dano crítico. O Rina não investe neles nessa build.')
+];
 function rinaStats(v){
  const idx=rinaStatIndex(v.p);
  if(idx===undefined)return [prose('Sem tabela própria','O guia descreve as missões iniciais. O primeiro exemplo de atributos é o do Noviço, no base 60 e Job 50.'),rinaSource()];
@@ -216,7 +234,7 @@ function rinaStats(v){
  ]:v.p===5?[prose('Já mirando Garra de Tigre','O exemplo do Mestre leva VIT 83 antes da transição para Shura.')]:
  v.p===2?[prose('Duas alternativas do autor','Disparo é a opção preferida do Rina para up. O exemplo de Combo tem AGI 80. Use o seletor acima para comparar.')]:
  [prose('Alternativa com Bolas de Fogo','Para esse estilo de up, o Rina admite subir INT até cerca de 80.')];
- return [pick,card(clean(name),rinaGrid(ATTR,values),'priority'),prose('Referência do autor','O guia dá exemplos e prioridades por fase, não uma planilha de pontos para cada nível.'),...rest,rinaSource()].filter(Boolean);
+ return [pick,card(clean(name),rinaGrid(ATTR,values),'priority'),...rest,...rinaAttributeRoles(v.p),...(v.p===7?rinaTalentRoles():[]),prose('Referência do autor','O guia dá exemplos e prioridades por fase, não uma planilha de pontos para cada nível.'),rinaSource()].filter(Boolean);
 }
 function rinaTree(title,key,note){
  return [prose(title,note,'priority'),...RINA.trees[key].map(([n,l])=>row(n,'Nv. '+l))];

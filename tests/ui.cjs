@@ -86,9 +86,19 @@ const key='ragguia-progress-novica-monja-v1';
   await p.getByRole('tab',{name:'Agora'}).click();
   a.match(await p.locator('#flow').innerText(),/Absorção Espiritual/);
   for(const name of ['Agora','Atributos','Habilidades','Rota']){await p.getByRole('tab',{name,exact:true}).click();await verifyPages()}
+  const attrs=p.getByRole('tab',{name:'Atributos',exact:true});
+  await attrs.click();const shuraStats=await verifyPages();
+  for(const label of ['FOR · Força','AGI · Agilidade','VIT · Vitalidade','INT · Inteligência','DES · Destreza','SOR · Sorte'])a.ok(shuraStats.includes(label),label);
+  a.match(shuraStats,/AGI · Agilidade[^]*combo mais fluido/);
+  a.match(shuraStats,/VIT · Vitalidade[^]*dano de Garra de Tigre/);
+  a.match(shuraStats,/SOR 60 é só da variante/);
   await p.locator('#open-levels').click();await p.locator('#phase').selectOption('7');await edit('#job','10');
   await p.getByRole('tab',{name:'Agora'}).click();a.match(await p.locator('#flow').innerText(),/Inquisidor de Fogueira/);
   for(const name of ['Agora','Atributos','Habilidades','Rota']){await p.getByRole('tab',{name,exact:true}).click();await verifyPages()}
+  await attrs.click();const inqStats=await verifyPages();
+  a.match(inqStats,/POD · Poder[^]*fórmula da Fogueira Espiritual/);
+  a.match(inqStats,/CON · Concentração[^]*melhora a precisão/);
+  a.match(inqStats,/POD 100 e CON 97/);
   const skills=p.getByRole('tab',{name:'Habilidades',exact:true});
   await skills.click();const inq=await verifyPages();
   a.match(inq,/Técnica da Mão Explosiva\s*Nv. 1/);
