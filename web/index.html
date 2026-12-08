@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta name="ragguia-content" content="1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"><meta name="theme-color" content="#10171c"><meta name="description" content="Guia de evolução no Nidhogg: pontos de atributo e habilidade, equipamentos e mapas para Noviça e Monja de Esferas."><title>RagGuia · Ragnarok Online LATAM</title>
+<!doctype html><html lang="pt-BR"><head><meta name="ragguia-content" content="1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"><meta name="theme-color" content="#10171c"><meta name="description" content="Guia de evolução no Nidhogg: atributos, habilidades, mapas e equipamentos do Aprendiz ao Inquisidor."><title>RagGuia · Ragnarok Online LATAM</title>
 <style>
 :root{color-scheme:dark;--bg:#10161d;--panel:#19242e;--tile:#202e39;--line:#344756;--ink:#eef5f8;--muted:#bcccd5;--mint:#a6eccd;--amber:#ffd49c;font:100%/1.35 system-ui,sans-serif}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}body{background:radial-gradient(ellipse at top left,#244843,transparent 55%),var(--bg);color:var(--ink)}[hidden]{display:none!important}#shell{width:min(100%,760px);height:100dvh;max-height:100%;margin:0 auto;display:flex;flex-direction:column;gap:8px;padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
@@ -11,6 +11,17 @@ h1,h2,h3,p{margin:0}small,.label,.muted{font-size:.875rem;color:var(--muted)}h1{
 @media(max-height:490px){#shell{gap:4px;padding-block:4px}.top{min-height:44px;padding:3px 7px}.eyebrow{display:none}.rune{height:27px;width:27px}.screen-head{gap:4px}.card{padding:5px 7px}.top h1{font-size:1.22rem}}
 @media(max-height:330px){.keyboard .top,.keyboard .nav,.keyboard .screen-head,.keyboard .paging{display:none!important}.keyboard #screen{grid-template-rows:minmax(0,1fr)}}
 @media(min-width:560px){.stat-grid,.edit{grid-template-columns:repeat(6,minmax(0,1fr))}}
+
+.card.priority{border-color:#518478;background:linear-gradient(125deg,#24433d,#22333f);border-left:4px solid var(--mint)}
+.card.priority h3{font-size:1.08rem}.card.source a{font-weight:650}.heading-copy{min-width:0}
+.guide-meta{font-size:.77rem;color:var(--muted);margin-top:2px}
+[aria-current=step]{font-weight:700}.milestone{color:var(--mint);font-variant-numeric:tabular-nums}
+@media(max-height:410px){.card.priority h3{font-size:.99rem}.guide-meta{display:none}.controls{gap:2px 5px}}
+[data-native-update] .legacy-update,body:not([data-native-update]) .native-update{display:none!important}
+.library-utilities{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.avatar{width:46px;height:46px;flex:none;display:block}.screen-heading{display:flex;gap:8px;align-items:center;min-width:0}.screen-heading h2{overflow-wrap:anywhere}
+.backup-code{width:100%;padding:5px 8px}.compact-action{padding:4px 8px;font-size:.84rem}
+@media(max-height:490px){.avatar{width:32px;height:32px}}
 </style></head><body>
 <main id="shell">
 <header class="top"><div class="brand"><span class="rune" aria-hidden="true">R</span><div><div class="eyebrow">Ragnarok Online LATAM</div><h1>RagGuia</h1></div></div><div class="tools" id="tools" hidden><button id="library-home" type="button" aria-label="Voltar à biblioteca">Guias</button><button id="open-levels" class="levels-button" type="button" aria-label="Alterar classe, nível base e job"><span>Base / Job</span><b id="level-pill"></b></button></div></header>
@@ -51,23 +62,78 @@ function projected(p,b,actual,style,count=5){const t=p>=3, order=phaseOrder(p,st
 function upcoming(p,j,style,count=5){return activeSeq(style,p).slice(j-1,j-1+count).map((x,i)=>({...x,job:j+i+1}))}
 function diff(from,to){return ATTR.flatMap((name,i)=>to[i]>from[i]?[{name,i,from:from[i],to:to[i]}]:[])}
 function skillRanks(p,job,style="combo"){const m={};for(const s of activeSeq(style,p).slice(0,job-1))m[s.name]=s.rank;return m}
+const TL=[
+ [99,109,'Kobolds','Use Esferas até Garra de Tigre ficar pronta. No base 100, pegue a soqueira do Éden.'],
+ [110,119,'Ilusão da Lua','Some as diárias da Caverna do Vampiro; volte aos Kobolds se os abates ainda demorarem.'],
+ [120,129,'Ilusão do Gelo','Pegue as diárias. Tatachos em Manuka são uma alternativa se achar grupo.'],
+ [130,139,'Ninho do Dragão','Teste os Basiliscos no 2º andar. Continue nas diárias anteriores se estiver rendendo mais.'],
+ [140,149,'Ilusão do Mar','Faça as diárias; mantenha Basiliscos se matar mais rápido lá.'],
+ [150,159,'Ilusão da Tartaruga','Faça as diárias. Ilusão do Ursinho é outra opção disponível a partir do 150.'],
+ [160,169,'Ilusão das Gêmeas','Some as diárias à caça. Verus ou Ilusão de Luanda são alternativas.'],
+ [170,174,'Ilusão do Labirinto','Pegue as missões diárias e semanais antes de caçar.'],
+ [175,179,'Noggroad 3','Alterne as diárias com o Labirinto. Se Noggroad estiver pesado, não force a troca.'],
+ [180,189,'Odin Antigo ou Einbech 3','Teste o que você limpa mais rápido. Priorize as diárias que também dão XP de Job.'],
+ [190,200,'Lago do Abismo 4','Faça as diárias e complete base 200 e Job 70 antes da quest.'],
+];
+const LATE=[
+ {name:'Shura', min:99, max:200, job:70, key:'shura', seq:expandSkills([['Punho do Dragão',3],['Ruína',3],['Garra de Tigre',10]])},
+ {name:'Inquisidor', min:200, max:250, job:50, key:'inquisidor', seq:expandSkills([['Caminhos da Fé',3],['Oleum Sanctum',1],['Técnica da Mão Explosiva',5],['Caminhos da Fé',5],['Oleum Sanctum',3],['Punho Labareda',10]])},
+];
+const routeBand=b=>TL.find(([lo,hi])=>b>=lo&&b<=hi)||TL.at(-1);
+const LAYOUT_SOURCES={
+ early:'https://myroverse.com/ro-latam-guia-de-up-do-nivel-01-ao-99/',
+ mid:'https://myroverse.com/ro-latam-guia-de-up-do-nivel-99-ao-149/',
+ high:'https://myroverse.com/ro-latam-guia-de-up-do-nivel-149-ao-200/',
+ skill:'https://latamro.com/habilidades/shura/',
+ holy:'https://latamro.com/habilidades/inquisidor/',
+ patch:'https://ro.gnjoyamericas.com/pt/news/notice/446',
+ shura:'https://ragnaplace.com/pt/ro/wiki/browiki/Mudan%C3%A7a_de_Classe:_Shuras',
+ inquisidor:'https://ragnaplace.com/pt/ro/wiki/browiki/Mudan%C3%A7a_de_Classe:_Inquisidores',
+ booster:'https://ro.gnjoyamericas.com/pt/news/notice/281',
+};
+function priorityLate(p,b,j){
+ if(p===7)return j<10?['Use Garra enquanto libera a Técnica','Priorize Caminhos da Fé 3 → Oleum Sanctum 1 → Técnica da Mão Explosiva 5.']:['Use Técnica da Mão Explosiva','Ela cobre 11×11. Suba POD e preserve equipamentos úteis para dano físico e sustain.'];
+ if(b===200&&j===70)return ['Pronto para virar Inquisidor','Comece a quest em Prontera: <code>/navi prt_in 249/129</code>.'];
+ if(b===200)return ['Falta completar o Job','Você já tem base 200. Priorize XP de classe no Lago do Abismo 4.'];
+ if(j===70)return ['Falta completar o nível base','Você já tem Job 70. Siga a rota até a base 200.'];
+ if(j<13)return ['Monte sua habilidade de área','Use Disparo de Esferas enquanto sobe Punho do Dragão, Ruína e Garra. Garra 6, no Job 13, já cobre 7×7.'];
+ if(b<105)return ['Complete o primeiro upgrade','Na base 105 o Soco-Inglês Afiado do Éden melhora o dano e a recarga da Garra.'];
+ return ['Limpe grupos com Garra de Tigre','Use Ruína → Garra. Se demorar para matar ou tomar muito dano, reduza o tamanho do grupo ou volte um mapa.'];
+}
 </script>
 <script id="dashboard">
 const $=id=>document.getElementById(id),K='ragguia-progress-novica-monja-v1';
 const clamp=(n,min,max)=>Math.max(min,Math.min(max,Math.trunc(Number(n)||min)));
 const clean=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
-const CNAME=['Aprendiz','Noviça','Monja','Aprendiz T.','Noviça T.','Mestre'];
-const GUIDES=[{id:'novica-monja',server:'Nidhogg',title:'Noviça → Monja',detail:'Esferas e Combo · atributos, habilidades e equipamentos até o 99.'}];
-let state={phase:0,style:'esferas',bases:[1,1],jobs:[1,1,1,1,1,1],actual:[null,null],afterReset:null};
-try{const old=JSON.parse(localStorage.getItem(K));if(old&&old.bases?.length===2&&old.jobs?.length===6&&old.actual?.length===2)state={...state,...old}}catch{}
+const CNAME=['Aprendiz','Noviço','Monge','Aprendiz T.','Noviço T.','Mestre',...LATE.map(x=>x.name)];
+const GUIDES=[{id:'aprendiz-inquisidor',server:'Nidhogg',title:'Aprendiz → Inquisidor',detail:'Uma rota: Esferas no Mestre, Garra de Tigre no Shura e Técnica no Inquisidor.'}];
+const currentGuide=()=>location.hash==='#novica-monja'||location.hash==='#aprendiz-inquisidor';
+const stageRanges=p=>p>=6?LATE[p-6]:{min:1,max:99,job:C[p][1]};
+const stateSlot=p=>p>=6?p-4:+(p>=3);
+let state={phase:0,style:'esferas',bases:[1,1,99,200],jobs:[1,1,1,1,1,1,1,1],actual:[null,null],afterReset:null,booster:false};
+try{const old=JSON.parse(localStorage.getItem(K));if(isProgress(old))loadProgress(old)}catch{}
 function cleanActual(a){return Array.isArray(a)&&a.length===6?a.map(x=>clamp(x,1,99)):null}
-state.phase=clamp(state.phase,0,5);state.style=state.style==='combo'?'combo':'esferas';state.bases=state.bases.map(x=>clamp(x,1,99));state.jobs=state.jobs.map((x,i)=>clamp(x,1,C[i][1]));state.actual=state.actual.map(cleanActual);state.afterReset=cleanActual(state.afterReset);
-let view='now',page=0,pages=[],draft=null,previousView='now',fitPending=0,saveOk=true;
+function isProgress(x){return x&&[2,4].includes(x.bases?.length)&&Array.isArray(x.bases)&&[6,8].includes(x.jobs?.length)&&Array.isArray(x.jobs)&&Array.isArray(x.actual)&&x.actual.length===2}
+function loadProgress(x){
+ state={phase:clamp(x.phase,0,7),style:'esferas',booster:x.booster===true,
+ bases:[clamp(x.bases[0],1,99),clamp(x.bases[1],1,99),clamp(x.bases[2],99,200),clamp(x.bases[3],200,250)],
+ jobs:CNAME.map((_,i)=>clamp(x.jobs[i],1,stageRanges(i).job)),
+ actual:x.actual.map(cleanActual),afterReset:cleanActual(x.afterReset)};
+}
+function backupCode(){return 'RG1.'+btoa(JSON.stringify(state))}
+function restoreCode(raw){
+ const code=raw.trim();
+ if(!/^RG1\.[A-Za-z0-9+/=]{20,2048}$/.test(code))return false;
+ try{const v=JSON.parse(atob(code.slice(4)));if(!isProgress(v))return false;loadProgress(v);persist();return saveOk}catch{return false}
+}
+let view='now',page=0,pages=[],draft=null,previousView='now',fitPending=0,saveOk=true,backupMessage='';
 function persist(){try{localStorage.setItem(K,JSON.stringify(state));saveOk=true}catch{saveOk=false}}
 function actual(){return state.phase===2&&state.style==='esferas'?state.afterReset:state.actual[+(state.phase>=3)]}
 function setActual(a){if(state.phase===2&&state.style==='esferas')state.afterReset=a;else state.actual[+(state.phase>=3)]=a}
 function snapshot(){
- const p=state.phase,t=p>=3,b=state.bases[+t],j=state.jobs[p],style=state.style,act=actual(),priority=phaseOrder(p,style);
+ const p=state.phase,t=p>=3,b=state.bases[stateSlot(p)],j=state.jobs[p],style=state.style;
+ if(p>=6){const seq=LATE[p-6].seq;return {p,t,b,j,style,seq,one:seq[j-2]}}
+ const act=actual(),priority=phaseOrder(p,style);
  const r=allocate(b,t,act||ZERO(),style,priority),prev=act|| (b>1?allocate(b-1,t,ZERO(),style,priority).a:ZERO());
  return {p,t,b,j,style,act,r,prev,steps:diff(prev,r.a),one:activeSeq(style,p)[j-2]};
 }
@@ -78,11 +144,14 @@ const shortSkill=x=>x?clean(x.name)+' '+x.rank:'Nenhum ponto neste job.';
 const stepLine=steps=>steps.map(d=>`${d.name} ${d.from} → ${d.to}`).join(' · ');
 function statLine(v){return v.r.remaining<0?'Os atributos informados passam do orçamento. Confira os valores sem bônus.':v.steps.length?stepLine(v.steps):v.r.next?`Guarde pontos. Próximo aumento: ${ATTR[v.r.next.i]} (${v.r.next.cost} pts).`:'Meta de atributos concluída.'}
 function zone(v){
- if(v.b<27)return 'Siga os pedidos de caça do Éden quando estiver disponível no seu nível.';
+ if(v.b<13)return 'Faça o tutorial da Academia de Criaturas em Izlude. O primeiro marco é Job 10.';
+ if(v.b<27)return 'Use as caçadas do Éden e o primeiro andar da Caverna de Payon.';
  if(v.b<35)return 'Caverna de Payon: <code>/navi pay_arche 36/131</code>.';
  if(v.b<40)return 'Vila dos Orcs (gef_fild10), um Guerreiro por vez. Se estiver pesado, volte aos Esqueletos Soldados em Payon (pay_dun01).';
  if(v.b<=55)return 'Vila dos Orcs ou Orc Dungeon 1. Pegue Família Orc no Éden. Entrada: <code>/navi orcsdun01 32/170</code>.';
- return 'Junte as missões do Éden da sua faixa e priorize os monstros que você consegue derrotar rapidamente.';
+ if(v.b<80)return 'Faça as caçadas do Éden e confira grupos da sua faixa na Agência de Aventura. Não troque para um mapa onde leve vários golpes para matar.';
+ if(v.b<95)return 'Teste Estapos a partir do 85. Até lá, siga as caçadas da sua faixa no Éden.';
+ return 'Estapos no solo ou Kobolds em grupo. Se a base chegar a 99 primeiro, continue priorizando XP de Job.';
 }
 function gear(v){
  if(v.p!==2&&v.p!==5)return v.b<45?'Use a Maça do Grupo do Éden. Ela ganha mais 25 ATQ na base 45, sem trocar a arma.':'A Maça do Grupo do Éden já tem o bônus da base 45. A Garra só equipa a partir de Monja.';
@@ -92,29 +161,84 @@ function gear(v){
 }
 function transition(v){
  if(v.p===0||v.p===3)return 'Complete Habilidades Básicas 9 e mude de classe no job 10.';
- if(v.p===1)return v.j===50?'Job 50: vá com peso zero à Hipnotizadora de Izlude, resete atributos e depois vire Monja.':`Faltam ${50-v.j} jobs para o 50. Resete os atributos em Izlude antes de virar Monja.`;
+ if(v.p===1)return v.j===50?'Job 50: faça a mudança para Monge. Se precisar corrigir atributos, fale com a Hipnotizadora antes da mudança.':`Faltam ${50-v.j} Jobs para a meta de Noviço 50.`;
  if(v.p===4)return 'Complete o job 50 antes de virar Mestre.';
- if(v.p===5)return v.style==='esferas'?'Disparo 5 no job 16; Zen no job 23.':'Combo Triplo no 17, Quádruplo no 22 e Último Dragão no 25.';
+ if(v.p===5){
+  if(v.b===99&&v.j===70)return 'Shura disponível pela rota normal: <code>/navi ve_in 241/128</code>.';
+  if(v.j<16)return 'Disparo 5 no Job 16. Depois, Zen no Job 23 e Combo Triplo 5 como pré-requisito de Shura.';
+  return 'Objetivo: base 99 e Job 70. Confira a XP de Job, mesmo depois de chegar à base 99.';
+ }
+ if(v.p===2&&v.b===99&&v.j===50)return 'Hora de renascer em Juno. Depois, selecione Aprendiz T. em Base / Job.';
  return v.style==='esferas'?'Disparo 1 no job 12, Disparo 5 no 16 e Absorver Esferas no 17.':'Combo Triplo no 17, Quádruplo no 22 e Último Dragão no 25.';
 }
 function statGrid(a){return `<div class="stat-grid">${a.map((x,i)=>`<span><small>${ATTR[i]}</small><b>${x}</b></span>`).join('')}</div>`}
 function links(){return prose('Fontes do guia','<a href="https://latamro.com/habilidades/monge/">Habilidades LATAM</a> · <a href="https://latamro.com/item/560023/">Garra de Esferas</a> · <a href="https://www.youtube.com/watch?v=YTzXMZ9xrV4">Hipnotizadora oficial</a>');}
-function stepsInput(id,value,max,label){return `<label><span class="label">${label}</span><span class="steps"><button type="button" data-step="${id}:-1" aria-label="Diminuir ${label}" ${value<=1?'disabled':''}>−</button><input id="${id}" data-number="${id}" aria-label="${label}" type="number" min="1" max="${max}" value="${value}" inputmode="numeric"><button type="button" data-step="${id}:1" aria-label="Aumentar ${label}" ${value>=max?'disabled':''}>+</button></span></label>`}
+function stepsInput(id,value,max,label,min=1){return `<label><span class="label">${label}</span><span class="steps"><button type="button" data-step="${id}:-1" aria-label="Diminuir ${label}" ${value<=min?'disabled':''}>−</button><input id="${id}" data-number="${id}" aria-label="${label}" type="number" min="${min}" max="${max}" value="${value}" inputmode="numeric"><button type="button" data-step="${id}:1" aria-label="Aumentar ${label}" ${value>=max?'disabled':''}>+</button></span></label>`}
+const srcLink=(url,title)=>prose('Fonte',`<a href="${url}">${title}</a>`,'source');
+function lateGear(v){
+ if(v.p===7)return v.j<10?'Mantenha a arma de Garra na transição. Depois, compare o dano da Técnica antes de investir em uma nova arma.':'Prefira equipamentos que ajudem a Técnica, não só bônus exclusivos de Garra. Conserve seus itens de sustain se o abate continuar rápido.';
+ if(v.b<100)return 'Na base 100, pegue o Soco-Inglês Afiado do Éden.';
+ if(v.b<105)return 'Soco-Inglês Afiado do Éden equipado. Na base 105, ele dá +25% de dano e −1 s de recarga da Garra.';
+ if(v.b<115)return 'O bônus da Garra já está ativo. A arma ganha outros bônus nas bases 110 e 115.';
+ return 'Mantenha a soqueira enquanto mata grupos rápido. Troque pela melhora de dano ou recarga, não apenas porque liberou um mapa.';
+}
+function lateContent(v){
+ const shura=v.p===6, band=routeBand(v.b), tip=priorityLate(v.p,v.b,v.j);
+ if(view==='skills'){
+  const rows=v.seq.slice(v.j-1,v.j+4).map((x,i)=>row('Job '+(v.j+i+1)+' · '+x.name,'Nv. '+x.rank));
+  const ranks={};v.seq.slice(0,v.j-1).forEach(x=>ranks[x.name]=x.rank);
+  return [prose('Ponto deste Job',shortSkill(v.one),'skills'),...rows,
+   !rows.length?prose('Núcleo da build pronto','Os próximos pontos variam com o seu objetivo; esta rota não indica pontos sem um plano verificado.'):null,
+   shura?prose('Pré-requisito do Mestre','Reserve Combo Triplo 5. Garra 6 no Job 13; Garra 10 no Job 17.'):prose('Pré-requisito do Noviço','Aqua Benedicta 1 libera a rota de Oleum Sanctum. Técnica 5 no Job 10.'),
+   ...Object.entries(ranks).map(([name,n])=>row(name,'Nv. '+n)),
+   srcLink(shura?LAYOUT_SOURCES.skill:LAYOUT_SOURCES.holy,'Árvore de habilidades do LATAM')].filter(Boolean);
+ }
+ if(view==='stats')return shura?[
+   prose('VIT se o grupo te derruba','Suba VIT primeiro se morrer antes de dar o primeiro abate. HP máximo também ajuda a Garra.','priority'),
+   prose('FOR para acelerar o abate','Invista em FOR se você já aguenta o grupo e precisa de mais dano físico.'),
+   prose('DES e INT','Use DES se erra ou demora para conjurar. INT ajuda seu SP máximo; não suba só para regenerar se seu equipamento já dá conta.'),
+   prose('Sustain por abate','Seus bônus só entram quando o monstro morre. Teste grupos pequenos antes de puxar o mapa.')]:[
+   prose('POD para Técnica','É o talento que escala com a Técnica da Mão Explosiva. Priorize-o para dano.','priority'),
+   prose('Mantenha a base física','FOR, DES e VIT seguem úteis. Não precisa resetar apenas por mudar de classe.'),
+   srcLink(LAYOUT_SOURCES.patch,'Fórmulas e alcance no patch oficial')];
+ if(view==='route'){
+  if(!shura)return [prose('Mudança de classe','A partir do Shura 200/70, comece em <code>/navi prt_in 249/129</code>.','priority'),prose('Encontre Einhar','O teste em Santa Capitolina começa em <code>/navi prt_monk 97/214</code> após a etapa em Prontera.'),prose('No começo da classe 4','Use Garra até liberar a Técnica; só avance o mapa quando estiver limpando os grupos com segurança.'),srcLink(LAYOUT_SOURCES.inquisidor,'Quest completa de Inquisidor'),srcLink(LAYOUT_SOURCES.patch,'Patch que atualizou a Técnica')];
+  return [prose('Agora · '+band[2],band[3],'priority'),...TL.map(([lo,hi,name,desc])=>prose(`${lo}–${hi} · ${name}`,desc)),srcLink(LAYOUT_SOURCES.mid,'Mapas e diárias do 99 ao 149'),srcLink(LAYOUT_SOURCES.high,'Mapas e diárias do 149 ao 200'),srcLink(LAYOUT_SOURCES.inquisidor,'Quest de Inquisidor')];
+ }
+ return [prose(...tip,'priority'),shura?prose('Mapa · '+band[2],band[3]):prose('Ataque de área','Técnica da Mão Explosiva 5 cobre 11×11 no LATAM.'),prose('Próximo upgrade',lateGear(v)),prose('Próximo ponto',v.seq[v.j-1]?'Job '+(v.j+1)+' · '+shortSkill(v.seq[v.j-1]):'Núcleo da build pronto.')];
+}
+const classPalette=['#8999b8','#77c7ad','#81afda','#aa9be0','#76c8d4','#d8aa70','#e8866b','#dca3ec'];
+function portrait(p){
+ const color=classPalette[p];
+ const emblem=p<3?'<path d="M22 38h20m-10-7v14" stroke="currentColor" stroke-width="3"/>':p<6?'<circle cx="32" cy="39" r="5" fill="currentColor"/>':p===6?'<path d="M25 43l7-14 7 14z" fill="currentColor"/>':'<path d="M32 28l3 7 7 4-7 3-3 7-3-7-7-3 7-4z" fill="currentColor"/>';
+ return `<svg class="avatar" aria-hidden="true" viewBox="0 0 64 64" style="color:${color}" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="62" height="62" rx="14" fill="#17242e" stroke="currentColor"/><circle cx="32" cy="27" r="18" fill="currentColor" opacity=".22"/><path d="M12 56c0-15 8-24 20-24s20 9 20 24" fill="currentColor" opacity=".77"/><path d="M19 31l-1-10c0-8 6-13 14-13s14 5 14 13l-1 10-13 11z" fill="#212f3c" stroke="currentColor" stroke-width="2"/><path d="M23 23l9-5 9 5-2 9-7 6-7-6z" fill="#f5cda7"/><path d="M25 26h4m6 0h4" stroke="#262c38" stroke-width="2" stroke-linecap="round"/>${emblem}</svg>`;
+}
 function content(){
- const active=GUIDES.find(g=>'#'+g.id===location.hash);
+ const active=currentGuide();
  const v=snapshot(); let label='',tag='',body=[],extra='';
  $('tools').hidden=!active;$('navigation').hidden=!active;
  $('level-pill').textContent=v.b+' / '+v.j;
  document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-selected',b.dataset.view===view?'true':'false'));
- if(!active){
+ if(!active&&view==='backup'){
+  label='Backup';tag='Neste aparelho';
+  body=[card('Copiar progresso',`<input class="backup-code" id="export-code" aria-label="Código de progresso" readonly value="${backupCode()}"><button data-act="copy-progress">Copiar código</button>`),
+   card('Restaurar progresso','<input class="backup-code" id="import-code" aria-label="Código para restaurar" placeholder="Cole o código RG1…" maxlength="2052" autocomplete="off"><button data-act="restore-progress">Restaurar código</button>'),
+   prose('Transferência local','Copie no app antigo e cole neste. O código substitui o progresso deste aparelho; nada vai para o GitHub.')];
+  extra='<button type="button" data-act="back-library">Voltar</button>';
+  if(backupMessage)body.unshift(prose('Backup',clean(backupMessage),'priority'));
+ }else if(!active){
   label='Biblioteca';tag=GUIDES.length+' guia'+(GUIDES.length===1?'':'s');
-  body=GUIDES.map(g=>card( clean(g.title),`<p>${clean(g.detail)}</p><p class="muted">${clean(g.server)} · LATAM</p><a class="library-link" href="#${g.id}">Abrir guia</a>`));
+  body=GUIDES.map(g=>card(clean(g.title),`<p>${clean(g.detail)}</p><p class="muted">${clean(g.server)} · LATAM</p><a class="library-link" href="#${g.id}">Abrir guia</a>`,'priority'));
+  body.push(card('', '<div class="library-utilities"><a class="library-link native-update" href="/__ragguia_update">Buscar atualização</a><button class="legacy-update compact-action" data-act="legacy-update">Atualização</button><button class="compact-action" data-act="backup">Backup</button></div>'));
+  if(backupMessage)body.push(prose('Atualização',clean(backupMessage),'priority'));
  }else if(view==='character'){
-  label='Seu personagem';tag='LATAM';
-  body=[card('',`<div class="controls"><label><span class="label">Classe</span><select id="phase">${CNAME.map((n,i)=>`<option value="${i}" ${v.p===i?'selected':''}>${n}</option>`).join('')}</select></label><label><span class="label">Foco</span><select id="focus"><option value="esferas" ${v.style==='esferas'?'selected':''}>Esferas</option><option value="combo" ${v.style==='combo'?'selected':''}>Combo</option></select></label></div>`),
-  card('',`<div class="controls">${stepsInput('base',v.b,99,'Nível base')}${stepsInput('job',v.j,C[v.p][1],'Job')}</div>`),
-  prose('Progresso',saveOk?'Os níveis são salvos neste aparelho.':'O aparelho não permitiu salvar.'),
-  card('',`<button data-act="start35">Exemplo: Noviça base 35</button>`)];
+  label='Seu personagem';tag='Nidhogg';const s=stageRanges(v.p);
+  body=[card('',`<div class="controls"><label><span class="label">Classe</span><select id="phase">${CNAME.map((n,i)=>`<option value="${i}" ${v.p===i?'selected':''}>${n}</option>`).join('')}</select></label><label><span class="label">Início</span><select id="journey"><option value="normal" ${!state.booster?'selected':''}>Normal</option><option value="booster" ${state.booster?'selected':''}>Booster</option></select></label></div>`),
+  card('',`<div class="controls">${stepsInput('base',v.b,s.max,'Nível base',s.min)}${stepsInput('job',v.j,s.job,'Job')}</div>`),
+  prose('Progresso',saveOk?'Os níveis ficam salvos neste aparelho.':'O aparelho não permitiu salvar.'),
+  state.booster?prose('Booster','A edição anterior do Nidhogg começava como Aprendiz T. Confirme as regras da próxima edição.'):null].filter(Boolean);
+ }else if(v.p>=6){
+  label=({now:'Seu próximo passo',stats:'Atributos e talentos',skills:'Plano de habilidades',route:'Rota e mapas'})[view];tag=CNAME[v.p];body=lateContent(v);
  }else if(view==='stats'&&draft){
   label='Meus atributos';tag='Sem bônus';
   extra='<button type="button" data-act="save-edit">Salvar</button>';
@@ -131,12 +255,17 @@ function content(){
   if(v.j>=sequence.length+1)body.push(prose('Etapa concluída','Você chegou ao job máximo desta classe.'));
  }else if(view==='route'){
   label='Rota e equipamentos';tag=CNAME[v.p];
-  body=[prose('Onde upar',zone(v)),prose('Próxima arma',gear(v)),prose('Checkpoint da classe',transition(v)),prose('Hipnotizadora · Izlude','Noviça comum: resete os atributos antes de virar Monja. Vá de peso zero: <code>/navi izlude 127/175</code>.'),prose('Garra de Esferas · melhorias','Base 60: bônus a distância. Bases 75 e 90: bônus de Disparo.'),prose('Economize SP','Disparo 1 custa 12 SP; Disparo 3, 20; Disparo 5, 28. Use o menor que der um abate.'),links()];
+  body=[prose('Onde upar',zone(v),'priority'),prose('Próxima arma',gear(v)),prose('Checkpoint da classe',transition(v)),
+  v.p===5?prose('Prepare o Shura','Leve Combo Triplo 5; na classe 3 ele libera Punho do Dragão. Guarde Aqua Benedicta 1 do Noviço para o Inquisidor.'):null,
+  state.booster?prose('Atalho Booster','O evento anterior começava como Aprendiz T. Lenore oferecia trocas de classe e caçadas com o Sino. As regras da próxima edição podem mudar.'):null,
+  srcLink(LAYOUT_SOURCES.early,'Rota de up do 1 ao 99'),
+  v.p===5?srcLink(LAYOUT_SOURCES.shura,'Quest de Shura'):null,
+  state.booster?srcLink(LAYOUT_SOURCES.booster,'Regulamento oficial da edição anterior'):null].filter(Boolean);
  }else{
-  label='Onde investir agora';tag=CNAME[v.p];
-  body=[prose('Atributos · base '+v.b,statLine(v)),prose('Habilidade · job '+v.j,shortSkill(v.one),'skills'),prose('Próximo checkpoint',transition(v)),prose('Onde upar',zone(v)),prose('Próximo upgrade',gear(v))];
+  label='Seu próximo passo';tag=CNAME[v.p];
+  body=[prose(v.p===5&&v.b===99&&v.j===70?'Troque de classe':'Próximo marco',transition(v),'priority'),prose('Mapa recomendado',zone(v)),prose('Habilidade · Job '+v.j,shortSkill(v.one),'skills'),prose('Atributos · Base '+v.b,statLine(v)),prose('Próximo upgrade',gear(v))];
  }
- $('screen-head').innerHTML=`<h2 id="screen-title">${label}</h2>${extra||`<span class="badge">${tag}</span>`}`;
+ $('screen-head').innerHTML=`<div class="screen-heading">${active&&view==='now'?portrait(v.p):''}<div class="heading-copy"><h2 id="screen-title">${label}</h2>${active&&view==='now'?'<p class="guide-meta">Nidhogg · Rota de evolução</p>':''}</div></div>${extra||`<span class="badge">${tag}</span>`}`;
  return body;
 }
 // Fit semantic cards into the actual viewport; fixed controls don't consume the reading area.
@@ -160,8 +289,9 @@ function render(reset=false){
 }
 function changeView(v){if(view==='character'&&v==='character')v=previousView;else if(v==='character')previousView=view;view=v;draft=null;render(true)}
 function step(id,n){
- let p=state.phase,t=+(p>=3);if(id==='base')state.bases[t]=clamp(n,1,99);
- else state.jobs[p]=clamp(n,1,C[p][1]);persist();
+ const p=state.phase,s=stageRanges(p);
+ if(id==='base')state.bases[stateSlot(p)]=clamp(n,s.min,s.max);
+ else state.jobs[p]=clamp(n,1,s.job);persist();
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
@@ -174,10 +304,18 @@ document.addEventListener('click',e=>{
  if(b.dataset.act==='save-edit'){setActual(draft);draft=null;persist();render(true)}
  if(b.dataset.act==='ideal'){setActual(null);draft=null;persist();render(true)}
  if(b.dataset.act==='cancel-edit'){draft=null;render(true)}
- if(b.dataset.act==='start35'){state.phase=1;state.style='esferas';state.bases[0]=35;persist();changeView('now')}
+ if(b.dataset.act==='backup'){backupMessage='';changeView('backup')}
+ if(b.dataset.act==='back-library'){backupMessage='';changeView('now')}
+ if(b.dataset.act==='legacy-update'){backupMessage='Nesta versão, feche e reabra o app com internet. O novo APK permite baixar pelo botão.';render();page=pages.length-1;showPage()}
+ if(b.dataset.act==='copy-progress'){
+  const field=$('export-code');field.select();
+  try{if(document.execCommand('copy')){b.textContent='Copiado';return}}catch{}
+  if(navigator.clipboard)navigator.clipboard.writeText(field.value).then(()=>{b.textContent='Copiado'},()=>{b.textContent='Selecione e copie o código'});else b.textContent='Selecione e copie o código';
+ }
+ if(b.dataset.act==='restore-progress'){backupMessage=restoreCode($('import-code').value)?'Progresso restaurado.':'Código inválido ou armazenamento indisponível.';render(true)}
 });
 document.addEventListener('input',e=>{const n=e.target;if(n.dataset.attr!==undefined&&draft&&n.value)draft[+n.dataset.attr]=clamp(n.value,1,99);if(n.dataset.number&&n.value)step(n.dataset.number,n.value)});
-document.addEventListener('change',e=>{const n=e.target;if(n.id==='phase')state.phase=clamp(n.value,0,5);else if(n.id==='focus')state.style=n.value==='combo'?'combo':'esferas';else if(n.dataset.number){if(n.value)step(n.dataset.number,n.value)}else return;persist();render()});
+document.addEventListener('change',e=>{const n=e.target;if(n.id==='phase'){state.phase=clamp(n.value,0,7);page=0}else if(n.id==='journey'){state.booster=n.value==='booster';if(state.booster&&state.phase===0&&state.jobs[0]===1&&state.bases[0]===1)state.phase=3;page=0}else if(n.dataset.number){if(n.value)step(n.dataset.number,n.value)}else return;persist();render()});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input'))e.target.blur()});
 function resized(){cancelAnimationFrame(fitPending);fitPending=requestAnimationFrame(()=>{const focus=document.activeElement,typing=!!focus?.matches?.('input');$('shell').classList.toggle('keyboard',typing&&(window.visualViewport?.height??innerHeight)<330);if(!focus?.matches?.('input,select'))render()})}
 document.addEventListener('focusout',()=>setTimeout(resized,0));window.addEventListener('resize',resized);window.visualViewport?.addEventListener('resize',resized);

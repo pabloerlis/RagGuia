@@ -26,9 +26,9 @@ jobs:
       - name: Preparar arquivo
         run: |
           mkdir -p out
-          cp app/build/outputs/apk/debug/app-debug.apk out/RagGuia-0.1.0.apk
+          cp app/build/outputs/apk/debug/app-debug.apk out/RagGuia-0.2.0.apk
       - uses: actions/upload-artifact@v4
         with:
           name: RagGuia-Android
-          path: out/RagGuia-0.1.0.apk
+          path: out/RagGuia-0.2.0.apk
           if-no-files-found: error

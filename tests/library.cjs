@@ -36,6 +36,21 @@ for(const style of ['esferas','combo'])for(const t of [false,true]){
 console.log('OK: 396 combinações de orçamento; ambos os modos e requisitos; Disparo 5 job 16, Zen job 23.');
 `,{a,console});
 a.ok(html.includes('<meta name="ragguia-content" content="1">'));
-a.ok(html.includes("id:'novica-monja'"));
+a.ok(html.includes("id:'aprendiz-inquisidor'"));
 a.ok(html.includes('ragguia-progress-novica-monja-v1'));
 a.ok(!html.includes('deepsun260.chatgpt.site'));
+a.ok(html.includes("location.hash==='#novica-monja'")); // Links antigos continuam válidos.
+vm.runInNewContext(model+`
+const shura=LATE[0].seq, inq=LATE[1].seq;
+a.equal(shura[11].name,'Garra de Tigre');a.equal(shura[11].rank,6);
+a.equal(shura[15].rank,10);a.equal(inq[8].name,'Técnica da Mão Explosiva');a.equal(inq[8].rank,5);
+a.equal(inq[22].name,'Punho Labareda');a.equal(inq[22].rank,10);
+a.ok(SPHERE_SEQ[5].some(x=>x.name==='Combo Triplo'&&x.rank===5));
+a.ok(SEQ[4].some(x=>x.name==='Aqua Benedicta'));
+for(let b=99;b<=200;b++){const [lo,hi]=routeBand(b);a.ok(lo<=b&&hi>=b)}
+a.equal(routeBand(175)[2],'Noggroad 3');a.equal(routeBand(190)[2],'Lago do Abismo 4');
+a.equal(priorityLate(6,200,69)[0],'Falta completar o Job');
+a.equal(priorityLate(6,199,70)[0],'Falta completar o nível base');
+a.equal(priorityLate(6,200,70)[0],'Pronto para virar Inquisidor');
+`,{a});
+console.log('OK: pré-requisitos da progressão nova, todos os mapas de 99 a 200 e marcos 200/70.');

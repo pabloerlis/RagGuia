@@ -11,6 +11,7 @@ import android.webkit.WebResourceResponse;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.TextView;
+import android.widget.Toast;
 import android.view.Gravity;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
@@ -25,10 +26,13 @@ import javax.net.ssl.HttpsURLConnection;
 public final class MainActivity extends Activity {
     private static final String ORIGIN = "https://appassets.androidplatform.net/";
     private static final String UPDATE = "https://raw.githubusercontent.com/pabloerlis/RagGuia/main/web/index.html";
+    private static final String UPDATE_CONTROL = ORIGIN + "__ragguia_update";
     private static final String MARKER = "<meta name=\"ragguia-content\" content=\"1\">";
     private static final int MAX_BYTES = 524288;
     private WebView web;
     private AtomicFile cached;
+    private String loadedHtml;
+    private boolean updating;
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -41,26 +45,55 @@ public final class MainActivity extends Activity {
         setContentView(splash);
         cached = new AtomicFile(new File(getFilesDir(), "library-v1.html"));
         new Thread(() -> {
-            String html = cachedOrBundled();
+            String content = cachedOrBundled();
+            runOnUiThread(() -> {
+                if (!isFinishing() && !isDestroyed()) show(content);
+            });
+        }, "ragguia-local-library").start();
+    }
+
+    private void toast(String message) {
+        Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
+    }
+
+    private void downloadUpdate() {
+        if (updating) return;
+        updating = true;
+        toast("Buscando atualização…");
+        final String current = loadedHtml;
+        new Thread(() -> {
+            String next = null;
+            String result;
             try {
                 String fresh = fetch();
-                if (valid(fresh)) {
-                    html = fresh;
+                if (!valid(fresh)) throw new IOException("Conteúdo inválido");
+                if (fresh.equals(current)) {
+                    result = "O guia está atualizado.";
+                } else {
                     FileOutputStream out = null;
                     try {
                         out = cached.startWrite();
                         out.write(fresh.getBytes(StandardCharsets.UTF_8));
                         cached.finishWrite(out);
-                    } catch (IOException failedWrite) {
+                        next = fresh;
+                        result = "Guia baixado. Disponível offline.";
+                    } catch (IOException e) {
                         if (out != null) cached.failWrite(out);
+                        result = "Não foi possível salvar. O guia atual foi mantido.";
                     }
                 }
-            } catch (IOException ignored) { /* The last valid copy works offline. */ }
-            final String content = html;
+            } catch (IOException e) {
+                result = "Não foi possível atualizar. O guia atual continua offline.";
+            }
+            final String content = next;
+            final String status = result;
             runOnUiThread(() -> {
-                if (!isFinishing() && !isDestroyed()) show(content);
+                updating = false;
+                if (isFinishing() || isDestroyed()) return;
+                if (content != null) loadContent(content);
+                toast(status);
             });
-        }, "ragguia-library").start();
+        }, "ragguia-update").start();
     }
 
     private String cachedOrBundled() {
@@ -88,8 +121,8 @@ public final class MainActivity extends Activity {
 
     private static String fetch() throws IOException {
         HttpsURLConnection con = (HttpsURLConnection) new URL(UPDATE).openConnection();
-        con.setConnectTimeout(2200);
-        con.setReadTimeout(2400);
+        con.setConnectTimeout(5000);
+        con.setReadTimeout(8000);
         con.setInstanceFollowRedirects(false);
         con.setRequestProperty("Cache-Control", "no-cache");
         try {
@@ -111,8 +144,18 @@ public final class MainActivity extends Activity {
             @Override public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
                 return new WebResourceResponse("text/plain", "UTF-8", new ByteArrayInputStream(new byte[0]));
             }
+            @Override public void onPageFinished(WebView view, String url) {
+                if (url != null && (url.equals(ORIGIN) || url.startsWith(ORIGIN + "#"))) {
+                    view.evaluateJavascript("document.body.setAttribute('data-native-update','');"
+                            + "if(typeof render==='function')render()", null);
+                }
+            }
             @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest req) {
                 Uri uri = req.getUrl();
+                if (UPDATE_CONTROL.equals(uri.toString())) {
+                    if (req.isForMainFrame() && req.hasGesture()) downloadUpdate();
+                    return true;
+                }
                 if ("https".equals(uri.getScheme()) && "appassets.androidplatform.net".equals(uri.getHost())
                     && (uri.getPath() == null || "/".equals(uri.getPath())) && uri.getFragment() != null) return false;
                 if (req.isForMainFrame() && req.hasGesture() && "https".equals(uri.getScheme())) {
@@ -123,6 +166,11 @@ public final class MainActivity extends Activity {
             }
         });
         setContentView(web);
+        loadContent(html);
+    }
+
+    private void loadContent(String html) {
+        loadedHtml = html;
         web.loadDataWithBaseURL(ORIGIN, html, "text/html", "UTF-8", ORIGIN);
     }
 
