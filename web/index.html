@@ -161,6 +161,7 @@ function levelValue(id,raw,p){
 const $=id=>document.getElementById(id);
 const clean=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const GUIDES=[{id:'aprendiz-inquisidor',server:'Nidhogg',title:'A Inquisição · RinaQuests',detail:'Aprendiz → Inquisidor de Fogueira Espiritual. Consulte as metas e alternativas do guia original.'}];
+GUIDES.push({id:'cardeal-booster',server:'Nidhogg',title:'Cardeal · Booster · Tezone Joga',detail:'Jornada F2P killer em 8 etapas, do Noviço ao Cardeal. Estratégia e economia do vídeo original.'});
 const currentGuide=()=>location.hash==='#novica-monja'||location.hash==='#aprendiz-inquisidor';
 let storage;
 try{storage=window.localStorage}catch{}
@@ -497,15 +498,67 @@ function boosterContent(v){
   srcLink(BOOSTER.request,'Página arquivada da promoção')
  ];
 }
+
+// Guia Cardeal: roteiro derivado do vídeo de Cauê (Tezone Joga); pontos de referência preservados.
+const CARDINAL=[{"lv":1,"label":"Noviço · até 60","time":130,"objective":"Evolua no ataque básico até virar Sumo Sacerdote.","stats":"Distribuição calculada para o nível 60 no vídeo.","st":141,"skills":"Maximize Escudo Sagrado, Aumentar Agilidade e Bênção.","tree":137,"gear":"Use o set físico do Éden.","play":"Ataque básico até a troca de classe.","next":"Troque para o set mágico ao virar Sumo Sacerdote."},{"lv":60,"label":"Sumo Sacerdote · até 99","time":152,"objective":"Evolua dando suporte aos grupos e prepare Adoramus.","stats":"Feche INT 99; invista o restante em VIT e AGI.","st":198,"skills":"Priorize Impositio Manus, Magnificat, Kyrie Eleison e Assumptio; obtenha Magnus Exorcismus 1 como pré-requisito de Adoramus.","tree":192,"gear":"Troque o Éden físico pelo mágico para ganhar conjuração variável.","play":"Rota de suporte: Hode → Petit → Roween → Magmaring, até 100.","money":"Poupe 60 moedas de apoio. Encante os visuais: Sumo Sacerdote no topo, meio e baixo; Arcebispo na capa.","next":"Chegue a Arcebispo preparado para Adoramus."},{"lv":100,"label":"Arcebispo · 100–115","time":206,"objective":"Dê suporte até job 16 e passe à rota killer do autor.","stats":"INT é a prioridade para chegar a 130 cedo. Exemplo visual base 115.","values":[1,60,70,117,30,1],"st":247,"skills":"Job 16: Judex 5 e Adoramus 10. O autor mostra ainda a simulação base 115/job 25.","tree":217,"gear":"Mantenha o Éden pelo dano e conjuração. O set de nível 100 ou de apoio são alternativas, não a escolha principal do autor.","play":"Adoramus consome gemas azuis: reserve zeny para elas. É possível continuar suporte até 200, mas o guia demonstra killer.","money":"Guarde as moedas das caixas de nível para o set Ilusión.","next":"Prepare o conjunto Ilusión no nível 130."},{"lv":130,"label":"Arcebispo · 130","time":262,"objective":"Monte as três peças Ilusión e substitua a arma Éden.","stats":"Continue priorizando INT até 130.","values":[1,60,70,128,30,1],"st":317,"skills":"Job estimado 35; veja o estado da árvore apresentado pelo autor.","tree":309,"gear":"Armadura, capa e bota Ilusión; armadura e capa +10; arma de apoio +13.","play":"Continue com Adoramus e a nova arma de apoio.","budget":{"prev":0,"boxes":87,"missions":3,"spend":[["3 peças Ilusión",30],["Armadura e capa +10",40],["Arma de apoio +13",20]]},"money":"Cada peça Ilusión custa 10; refino +10 custa 20; encantamentos custam 10, 30 ou 50 conforme raridade (premissas do autor).","next":"Junte 3 moedas de missão para complementar a caixa do 150."},{"lv":150,"label":"Arcebispo · 150","time":319,"objective":"Encante a armadura e alcance a quebra de defesa mágica proposta.","stats":"Feche INT 130 e busque AGI 120.","values":[1,106,70,130,30,1],"st":352,"skills":"Job estimado 47; Espiatio 5 integra a estratégia de ignorar 100% da defesa mágica dos monstros.","tree":357,"gear":"Dois encantamentos de ATQM na armadura; primeiro investimento em zeny: CD Antiquado (baixo), fone e Escudo Automatron B +4. Confira os nomes no quadro original.","gearTime":337,"play":"A partir daqui, espere 2–4 Adoramus por monstro; aumenta o consumo de gemas.","budget":{"prev":0,"boxes":37,"missions":3,"spend":[["2 encantamentos ATQM",40]]},"next":"Acumule moedas das caixas 160 e 175."},{"lv":175,"label":"Arcebispo · 175","time":374,"objective":"Melhore capa e bota, reservando moedas para os acessórios.","stats":"Feche AGI 120 e passe a investir em SOR.","st":400,"skills":"Job estimado 60; árvore correspondente no vídeo.","tree":407,"gear":"Dois encantamentos S. Magia na capa e bota +10.","play":"Continue a rota killer de Adoramus.","budget":{"prev":0,"boxes":84,"missions":6,"spend":[["2 encantamentos S. Magia",40],["Bota +10",20]]},"next":"Guarde 30 moedas para a caixa do 190."},{"lv":190,"label":"Arcebispo · 190","time":409,"objective":"Complete os acessórios Ilusión e reduza a conjuração.","stats":"Veja o painel acumulado de atributos do autor.","st":472,"skills":"Job estimado 65; árvore correspondente no vídeo.","tree":467,"gear":"Dois acessórios Ilusión com PE 5; gálea mágica +11 (refino obtido nos Desbravadores por 300 moedas); duas Mulas Sem Cabeça, carta para bota e carta para capa; se houver zeny, carta de elmo. Confira os nomes no quadro original.","gearTime":438,"play":"Com os investimentos, o autor estima 4–5 Adoramus por monstro na faixa de UP e ausência de tempo de conjuração.","budget":{"prev":30,"boxes":48,"missions":2,"spend":[["2 acessórios Ilusión encantados PE 5",60]]},"next":"Reserve 20 moedas e continue as missões."},{"lv":200,"label":"Cardeal · 200+","time":477,"objective":"Mude de classe e adapte a rotação de combate.","stats":"Traços: priorize FEI até 100; depois equilibre CON, SAB e STA.","st":522,"skills":"Priorize dano se continuar killer; depois suporte. A árvore apresentada é job 50.","tree":517,"gear":"Encantamento de conjuração fixa na bota; depois pós-conjuração na armadura e sombrios do evento. Após obter os sombrios, use escudo macabro. Comece o set do episódio 19 pela arma.","play":"Troque Adoramus por Arbitrium e Framen. Farm do episódio 19 a partir do 200; simulação base 220 em Amicitia 1.","budget":{"prev":20,"boxes":52,"missions":0,"spend":null},"money":"O autor não quantifica o custo do encantamento de conjuração fixa nessa fala; não calcule saldo fictício.","next":"Continue farmando o episódio 19 e as moedas do evento."}];
+
+const onCardinal=()=>location.hash==='#cardeal-booster';
+const CARDINAL_KEY='ragguia-cardeal-v1';
+let cardinalStage=0,cardinalOptional=false,cardinalChecks={};
+try{const saved=JSON.parse(storage?.getItem(CARDINAL_KEY)||'{}');cardinalStage=clamp(saved.stage,0,7);cardinalChecks=saved.checks&&typeof saved.checks==='object'?saved.checks:{}}catch{}
+function saveCardinal(){try{storage?.setItem(CARDINAL_KEY,JSON.stringify({stage:cardinalStage,checks:cardinalChecks}))}catch{}}
+const cardinalLink=(t,label)=>'<a href="https://youtu.be/S7VOW0TEfns?t='+t+'">'+clean(label)+'</a>';
+const cardinalSource=(t,label)=>prose('Fonte · Tezone Joga',cardinalLink(t,label),'source');
+const cardinalTabs=['Agora','Atributos','Habilidades','Rota'];
+function cardinalContent(){
+ const a=CARDINAL[cardinalStage], out=[];
+ if(view==='character'){
+  return [card('Marco atual','<div class="controls"><label style="grid-column:1/-1"><span class="label">Etapa do guia</span><select id="cardinal-stage">'+CARDINAL.map((x,i)=>'<option value="'+i+'" '+(i===cardinalStage?'selected':'')+'>'+clean(x.label)+'</option>').join('')+'</select></label></div>'),prose('Progresso independente','A seleção do Cardeal não altera o Shura. O marco é selecionado manualmente; não equivale a um nível ou job medido no jogo.')];
+ }
+ if(view==='stats'){
+  out.push(prose('Prioridade',clean(a.stats),'priority'));
+  if(a.values)out.push(card('Exemplo do autor · pontos base',rinaGrid(ATTR,a.values)));
+  out.push(cardinalSource(a.st,'Ver painel original de atributos no vídeo'));
+  return out;
+ }
+ if(view==='skills'){
+  out.push(prose('Prioridades de habilidades',clean(a.skills),'priority'),cardinalSource(a.tree,'Abrir árvore de habilidades exata no vídeo'),prose('Fidelidade','A distribuição completa permanece no quadro original. Os níveis não legíveis não foram inventados.'));
+  return out;
+ }
+ if(view==='route'&&cardinalOptional){
+  return [prose('Mega Booster · opcional','A possibilidade de Mega Booster e o preço são especulações do autor antes do evento. A versão paga não faz parte da rota principal.','priority'),prose('Colete Automatron','1 encantamento de pós-conjuração e 2 de dano mágico.'),prose('Capa','Conjuração variável, dano geral e defesa mágica.'),prose('Bota','Conjuração fixa e 2 de defesa mágica.'),prose('Cada acessório','Conjuração, velocidade de ataque e dano geral.'),prose('Limitação','O autor alerta que o Automatron do evento não aceita encantamentos de classe; usa genéricos.'),cardinalSource(548,'Ver montagem Mega Booster e simulação')];
+ }
+ if(view==='route'){
+  out.push(prose('Equipamentos nesta etapa',clean(a.gear),'priority'));
+  if(a.gearTime)out.push(cardinalSource(a.gearTime,'Conferir lista de itens e cartas original'));
+  if(a.budget){
+   const b=a.budget,total=b.prev+b.boxes+b.missions,spent=b.spend?.reduce((sum,x)=>sum+x[1],0);
+   out.push(card('Moedas de apoio',rinaGrid(['Reserva','Caixas','Missões'],[b.prev,b.boxes,b.missions])+'<p><b>Total: '+total+'</b></p>'));
+   if(b.spend){for(const [n,v] of b.spend)out.push(row(clean(n),v+' moedas'));out.push(prose('Saldo para a próxima etapa',String(total-spent)+' moedas','priority'))}
+  }
+  if(a.money)out.push(prose('Planejamento',clean(a.money)));
+  out.push(prose('Como jogar',clean(a.play)),prose('Preparar próxima etapa',clean(a.next)),cardinalSource(a.time,'Ver a etapa no vídeo'));
+  return out;
+ }
+ out.push(prose('Objetivo',clean(a.objective),'priority'));
+ if(cardinalStage===0)out.push(prose('Antes de começar','Rota F2P killer do autor, não build Full Support. Baseada no Booster anterior; recompensas e reset dependem da edição atual. Confira as premissas antes de investir.'));
+ const tasks=[a.gear,a.skills,a.stats,a.play,a.next];
+ tasks.forEach((t,i)=>{const key=cardinalStage+':'+i;out.push(card('', '<label style="display:flex;align-items:flex-start;gap:.65rem"><input type="checkbox" data-cardinal-check="'+key+'" '+(cardinalChecks[key]?'checked':'')+'><span>'+clean(t)+'</span></label>'))});
+ out.push(prose('Próximo marco',clean(a.next)));
+ out.push(card('', '<div class="controls"><button data-act="cardinal-prev" '+(cardinalStage===0?'disabled':'')+'>Etapa anterior</button><button data-act="cardinal-next" '+(cardinalStage===7?'disabled':'')+'>Próxima etapa</button></div>'));
+ out.push(cardinalSource(a.time,'Ver trecho do guia'));
+ return out;
+}
+
 function content(){
- const boost=onBooster(),active=currentGuide()||boost;
+ const boost=onBooster(),cardinal=onCardinal(),active=currentGuide()||boost||cardinal;
  const v=snapshot(); let label='',tag='',body=[],extra='';
  $('tools').hidden=!active;$('navigation').hidden=!active;
- $('level-pill').textContent=boost?boosterBase(v):v.b+' / '+v.j;
- $('open-levels').querySelector('span').textContent=boost?'Nível da consulta':'Base / Job';
- $('open-levels').setAttribute('aria-label',boost?'Alterar nível da consulta do Booster':'Alterar classe, nível base e job');
+ $('level-pill').textContent=cardinal?(cardinalStage+1)+' / 8':boost?boosterBase(v):v.b+' / '+v.j;
+ $('open-levels').querySelector('span').textContent=cardinal?'Etapa atual':boost?'Nível da consulta':'Base / Job';
+ $('open-levels').setAttribute('aria-label',cardinal?'Alterar etapa do Cardeal':boost?'Alterar nível da consulta do Booster':'Alterar classe, nível base e job');
  document.querySelectorAll('[data-view]').forEach((b,i)=>{
-  b.textContent=(boost?boosterTabs:normalTabs)[i];
+  b.textContent=(cardinal?cardinalTabs:boost?boosterTabs:normalTabs)[i];
   b.setAttribute('aria-selected',b.dataset.view===view?'true':'false');
  });
  if(!active&&view==='backup'){
@@ -520,6 +573,9 @@ function content(){
   body=GUIDES.map(g=>card(clean(g.title),`<p>${clean(g.detail)}</p><p class="muted">${clean(g.server)} · LATAM</p><a class="library-link" href="#${g.id}">Abrir guia</a>`,'priority'));
   body.push(card('', '<div class="library-utilities"><a class="library-link" href="#booster">Booster</a><a class="library-link native-update" href="/__ragguia_update">Buscar atualização</a><button class="legacy-update compact-action" data-act="legacy-update">Atualização</button><button class="compact-action" data-act="backup">Backup</button></div>'));
   if(backupMessage)body.push(prose('Atualização',clean(backupMessage),'priority'));
+ }else if(cardinal){
+  label=view==='character'?'Seu marco':view==='route'&&cardinalOptional?'Mega Booster':CARDINAL[cardinalStage].label;tag='Etapa '+(cardinalStage+1)+' / 8';body=cardinalContent();
+  if(view==='route')extra='<button type="button" data-act="cardinal-options">'+(cardinalOptional?'Voltar F2P':'Mega Booster')+'</button>';
  }else if(boost){
   label=({now:'Guia do Booster',stats:'Caçadas diárias',skills:'Caixas e recompensas',route:'Loja e serviços',character:'Nível da consulta'})[view];
   tag=view==='now'?'Edição 2026':'Base '+boosterBase(v);body=boosterContent(v);
@@ -545,7 +601,7 @@ function content(){
  }else{
   label='Seu próximo passo';tag=CNAME[v.p];body=rinaProgress(v);
  }
- $('screen-head').innerHTML=`<div class="screen-heading">${active&&!boost&&!detailOrigin&&view==='now'?portrait(v.p):''}<div class="heading-copy"><h2 id="screen-title" tabindex="-1">${label}</h2>${active&&!detailOrigin&&view==='now'?'<p class="guide-meta">'+(boost?'Nidhogg · Referência offline':'Nidhogg · Guia do RinaQuests')+'</p>':''}</div></div>${extra||`<span class="badge">${tag}</span>`}`;
+ $('screen-head').innerHTML=`<div class="screen-heading">${active&&!boost&&!cardinal&&!detailOrigin&&view==='now'?portrait(v.p):''}<div class="heading-copy"><h2 id="screen-title" tabindex="-1">${label}</h2>${active&&!detailOrigin&&view==='now'?'<p class="guide-meta">'+(cardinal?'Nidhogg · Guia de Tezone Joga':boost?'Nidhogg · Referência offline':'Nidhogg · Guia do RinaQuests')+'</p>':''}</div></div>${extra||`<span class="badge">${tag}</span>`}`;
  return body;
 }
 // Fit semantic cards into the actual viewport; fixed controls don't consume the reading area.
@@ -598,6 +654,8 @@ document.addEventListener('click',e=>{
   else step(id,(id==='base'?v.b:v.j)+Number(d));
   render();return;
  }
+ if(b.dataset.act==='cardinal-prev'||b.dataset.act==='cardinal-next'){cardinalStage=clamp(cardinalStage+(b.dataset.act==='cardinal-next'?1:-1),0,7);saveCardinal();render(true);return}
+ if(b.dataset.act==='cardinal-options'){cardinalOptional=!cardinalOptional;render(true);return}
  if(b.dataset.act==='rina-details'){
   detailOrigin={tab:view,page};render(true);$('screen-title').focus();return;
  }
@@ -621,6 +679,8 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('change',e=>{
  const n=e.target;
+ if(n.id==='cardinal-stage'){cardinalStage=clamp(n.value,0,7);saveCardinal();view='now';render(true);return}
+ if(n.dataset.cardinalCheck){cardinalChecks[n.dataset.cardinalCheck]=n.checked;saveCardinal();return}
  if(n.id==='booster-category'){boosterSection=n.value;render(true);return}
  if(n.id==='rina-monk'){rinaMonk=n.value;render(true);return}
  if(n.id==='rina-novice'){rinaNovice=n.value;render(true);return}
@@ -662,6 +722,6 @@ function resized(){
  });
 }
 document.addEventListener('focusout',()=>setTimeout(resized,0));window.addEventListener('resize',resized);window.visualViewport?.addEventListener('resize',resized);
-window.addEventListener('hashchange',()=>{detailOrigin=null;resetRinaOptions();view='now';render(true)});
+window.addEventListener('hashchange',()=>{cardinalOptional=false;detailOrigin=null;resetRinaOptions();view='now';render(true)});
 render(true);
 </script></body></html>
