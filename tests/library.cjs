@@ -2,58 +2,27 @@ const vm=require('node:vm'), fs=require('node:fs'), a=require('node:assert/stric
 const html=fs.readFileSync('web/index.html','utf8');
 for(const [,code] of html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g))new vm.Script(code);
 const model=html.match(/<script id="model">([\s\S]*?)<\/script>/)[1];
-vm.runInNewContext(model+`
-const match=(x,y)=>a.equal(JSON.stringify(x),JSON.stringify(y));
-const req={
- 'Aumentar Agilidade':{'Curar':3},'Medicar':{'Curar':2},'Bênção':{'Proteção Divina':5},'Flagelo do Mal':{'Proteção Divina':3},
- 'Invocar Esfera Espiritual':{'Punhos de Ferro':2},'Cair das Pétalas':{'Punhos de Ferro':5,'Invocar Esfera Espiritual':5},'Combo Triplo':{'Cair das Pétalas':5},
- 'Combo Quádruplo':{'Combo Triplo':5},'O Último Dragão':{'Combo Quádruplo':3},'Absorver Esferas Espirituais':{'Invocar Esfera Espiritual':5},
- 'Fúria Interior':{'Absorver Esferas Espirituais':1},'Zen':{'Fúria Interior':5},'Corpo Fechado':{'O Último Dragão':3},'Dilema':{'Cair das Pétalas':5},
- 'Meditação':{'Dilema':2},'Impacto Psíquico':{'Invocar Esfera Espiritual':5},'Disparo de Esferas Espirituais':{'Impacto Psíquico':3},
- 'Punho Supremo de Asura':{'Fúria Interior':3,'Disparo de Esferas Espirituais':3},'Passo Etéreo':{'Corpo Fechado':3,'Meditação':2,'Punho Supremo de Asura':3},
- 'Punho do Tigre':{'O Último Dragão':3},'Combo Esmagador':{'Punho do Tigre':2}};
-for(const guide of [SEQ,SPHERE_SEQ]){
- match(guide.map(q=>q.length),[9,49,49,9,49,69]);
- for(const seq of guide){const ranks={};for(const item of seq){for(const [name,rank] of Object.entries(req[item.name]||{}))a.ok(ranks[name]>=rank,item.name+' requires '+name);a.equal(item.rank,(ranks[item.name]||0)+1);ranks[item.name]=item.rank;}}
- for(const p of [2,5])a.equal(guide[p].filter(x=>x.name==='Combo Triplo').length,10);
-}
-for(const p of [2,5]){
- match(SPHERE_SEQ[p][10],{name:'Disparo de Esferas Espirituais',rank:1});
- match(SPHERE_SEQ[p][14],{name:'Disparo de Esferas Espirituais',rank:5});
- match(SPHERE_SEQ[p][15],{name:'Absorver Esferas Espirituais',rank:1});
-}
-match(SPHERE_SEQ[5][21],{name:'Zen',rank:1});a.equal(skillRanks(5,70,'esferas')['Passo Etéreo'],1);
-match([budget(1,false),budget(1,true),budget(99,false),budget(99,true)],[48,100,1273,1325]);
-for(const style of ['esferas','combo'])for(const t of [false,true]){
- match(allocate(99,t,ZERO(),style).a,final(t,style));
- for(let l=1;l<=99;l++){
-  const r=allocate(l,t,ZERO(),style), p=l===1?ZERO():allocate(l-1,t,ZERO(),style).a;
-  a.ok(r.a.every((x,i)=>x>=p[i])); a.equal(spend(r.a)+r.remaining,r.max); a.ok(r.remaining>=0);
-  match(allocate(l,t,p,style).a,r.a);if(r.next)a.ok(r.next.cost>r.remaining);
- }
- const actual=[20,5,5,1,10,2];a.ok(allocate(30,t,actual,style).a.every((x,i)=>x>=actual[i]));
-}
-console.log('OK: 396 combinações de orçamento; ambos os modos e requisitos; Disparo 5 job 16, Zen job 23.');
-`,{a,console});
+const rina=html.match(/<script id="rina-guide">([\s\S]*?)<\/script>/)[1];
+vm.runInNewContext(model+rina+`
+const same=(a1,b1)=>a.equal(JSON.stringify(a1),JSON.stringify(b1));
+same(RINA.stats.map(x=>x[1]),[[40,1,1,30,69,1],[90,1,1,66,80,1],[70,80,35,20,70,1],[70,30,83,32,70,1],[125,79,130,80,100,1],[125,69,125,80,100,60],[125,79,130,80,100,1]]);
+same(RINA.talents,[100,0,0,0,11,0]);
+same(['noviceBeginner','noviceAdvanced','monkSpheres','monkCombo','noviciateFinal','master','shura','inquisitor'].map(k=>RINA.trees[k].reduce((s,[_,n])=>s+n,0)),[49,49,49,49,66,52,56,44]);
+same(RINA.shuraOrder,[['Ruína',3],['Dragão Ascendente',10],['Absorção Espiritual',1],['Garra de Tigre',6],['Combo Rápido',5],['Chakra do Vigor',5],['Garra de Tigre',10],['Ruína',10]]);
+same(RINA.inquisitorCore,[['Técnica da Mão Explosiva',1],['Auréola das Chamas',5]]);
+a.equal(Object.fromEntries(RINA.trees.inquisitor)['Fogueira Espiritual'],5);
+a.equal(RINA.sets.length,12);
+a.equal(RINA.sets.find(s=>s.id==='gsinqatual').items.find(([slot])=>slot==='arma')[1][0].name,'Soqueira Primordial-LT [2]');
+a.equal(RINA.booster.find(x=>x[0]==='Arma')[3],'+13 Punho de Apoio Corporal');
+a.equal(RINA.booster.length,12);
+a.ok(RINA.source.includes('1p9yx6jMuNCpRbFrpk8J'));
+`,{a});
+console.log('OK: atributos, talentos, árvores, prioridades, sets e planilha do RinaQuests.');
 a.ok(html.includes('<meta name="ragguia-content" content="1">'));
 a.ok(html.includes("id:'aprendiz-inquisidor'"));
 a.ok(html.includes('ragguia-progress-novica-monja-v1'));
 a.ok(!html.includes('deepsun260.chatgpt.site'));
 a.ok(html.includes("location.hash==='#novica-monja'")); // Links antigos continuam válidos.
-vm.runInNewContext(model+`
-const shura=LATE[0].seq, inq=LATE[1].seq;
-a.equal(shura[11].name,'Garra de Tigre');a.equal(shura[11].rank,6);
-a.equal(shura[15].rank,10);a.equal(inq[8].name,'Técnica da Mão Explosiva');a.equal(inq[8].rank,5);
-a.equal(inq[22].name,'Punho Labareda');a.equal(inq[22].rank,10);
-a.ok(SPHERE_SEQ[5].some(x=>x.name==='Combo Triplo'&&x.rank===5));
-a.ok(SEQ[4].some(x=>x.name==='Aqua Benedicta'));
-for(let b=99;b<=200;b++){const [lo,hi]=routeBand(b);a.ok(lo<=b&&hi>=b)}
-a.equal(routeBand(175)[2],'Noggroad 3');a.equal(routeBand(190)[2],'Lago do Abismo 4');
-a.equal(priorityLate(6,200,69)[0],'Falta completar o Job');
-a.equal(priorityLate(6,199,70)[0],'Falta completar o nível base');
-a.equal(priorityLate(6,200,70)[0],'Pronto para virar Inquisidor');
-`,{a});
-console.log('OK: pré-requisitos da progressão nova, todos os mapas de 99 a 200 e marcos 200/70.');
 const progress=html.match(/<script id="progress">([\s\S]*?)<\/script>/)[1];
 vm.runInNewContext(model+progress+`
 const legacy={phase:5,bases:[99,98],jobs:[10,50,50,10,50,67],actual:[null,[80,60,39,40,62,1]]};

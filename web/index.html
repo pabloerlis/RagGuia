@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta name="ragguia-content" content="1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"><meta name="theme-color" content="#10171c"><meta name="description" content="Guia de evolução no Nidhogg: atributos, habilidades, mapas e equipamentos do Aprendiz ao Inquisidor."><title>RagGuia · Ragnarok Online LATAM</title>
+<!doctype html><html lang="pt-BR"><head><meta name="ragguia-content" content="1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"><meta name="theme-color" content="#10171c"><meta name="description" content="A Inquisição por RinaQuests: guia do Aprendiz ao Inquisidor no Ragnarok LATAM."><title>RagGuia · Ragnarok Online LATAM</title>
 <style>
 :root{color-scheme:dark;--bg:#10161d;--panel:#19242e;--tile:#202e39;--line:#344756;--ink:#eef5f8;--muted:#bcccd5;--mint:#a6eccd;--amber:#ffd49c;font:100%/1.35 system-ui,sans-serif}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}body{background:radial-gradient(ellipse at top left,#244843,transparent 55%),var(--bg);color:var(--ink)}[hidden]{display:none!important}#shell{width:min(100%,760px);height:100dvh;max-height:100%;margin:0 auto;display:flex;flex-direction:column;gap:8px;padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
@@ -31,79 +31,12 @@ h1,h2,h3,p{margin:0}small,.label,.muted{font-size:.875rem;color:var(--muted)}h1{
 </main>
 <script id="model">
 const ATTR=['FOR','AGI','VIT','INT','DES','SOR'];
-const C=[[ 'Aprendiz',10],['Noviço',50],['Monge',50],['Aprendiz T.',10],['Noviço T.',50],['Mestre',70]];
-const novice=[['Curar',3],['Aumentar Agilidade',5],['Proteção Divina',5],['Bênção',10],['Aumentar Agilidade',10],['Proteção Divina',10],['Flagelo do Mal',10],['Medicar',1],['Aqua Benedicta',1],['Curar',7]];
-const core=[['Punhos de Ferro',5],['Invocar Esfera Espiritual',5],['Cair das Pétalas',5],['Combo Triplo',5],['Combo Quádruplo',3],['O Último Dragão',1]];
-const endCombo=[['Combo Quádruplo',5],['O Último Dragão',5],['Combo Triplo',10]];
-const monk=[...core,['Absorver Esferas Espirituais',1],...endCombo,['Fúria Interior',5],['Corpo Fechado',3],['Dilema',2],['Meditação',2],['Punhos de Ferro',6]];
-const master=[...core,['Absorver Esferas Espirituais',1],['Fúria Interior',5],['Zen',1],...endCombo,['Corpo Fechado',3],['Dilema',2],['Meditação',2],['Impacto Psíquico',3],['Disparo de Esferas Espirituais',3],['Punho Supremo de Asura',3],['Passo Etéreo',1],['Punho do Tigre',5],['Combo Esmagador',5]];
-function expandSkills(plan){const ranks={}, seq=[];for(const [name,target] of plan){for(let rank=(ranks[name]||0)+1;rank<=target;rank++)seq.push({name,rank});ranks[name]=target}return seq}
-const sphereCore=[['Punhos de Ferro',2],['Invocar Esfera Espiritual',5],['Impacto Psíquico',3],['Disparo de Esferas Espirituais',5],['Absorver Esferas Espirituais',1]];
-const sphereCombo=[['Punhos de Ferro',5],['Cair das Pétalas',5],['Combo Triplo',5],['Combo Quádruplo',3],['O Último Dragão',1],...endCombo];
-const sphereMonk=[...sphereCore,...sphereCombo,['Fúria Interior',5]];
-const sphereMaster=[...sphereCore,['Fúria Interior',5],['Zen',1],...sphereCombo,['Corpo Fechado',3],['Dilema',2],['Meditação',2],['Punho Supremo de Asura',3],['Passo Etéreo',1],['Punho do Tigre',5],['Combo Esmagador',3]];
-const SEQ=[[['Habilidades Básicas',9]],novice,monk,[['Habilidades Básicas',9]],novice,master].map(expandSkills);
-const SPHERE_SEQ=[SEQ[0],SEQ[1],expandSkills(sphereMonk),SEQ[3],SEQ[4],expandSkills(sphereMaster)];
-const activeSeq=(style,p)=>(style==='combo'?SEQ:SPHERE_SEQ)[p];
-const ZERO=()=>[1,1,1,1,1,1];
-const final=(t,style='combo')=>style==='esferas'?(t?[82,65,40,40,65,1]:[80,62,30,40,70,1]):(t?[80,80,42,30,55,1]:[75,80,40,30,56,1]);
-const sphereMilestones=[[5,7,1,1,12,1],[12,16,1,5,18,1],[15,25,1,5,20,1],[24,30,5,12,30,1],[34,37,10,20,38,1],[44,45,15,29,45,1],[56,52,21,35,52,1],[69,58,28,39,61,1]];
-const milestones=[[10,5,1,1,8,1],[15,15,1,1,15,1],[24,25,5,5,22,1],[32,35,10,10,30,1],[40,45,15,15,36,1],[48,55,20,20,42,1],[57,65,25,24,48,1],[66,74,33,28,53,1]];
-function order(t,style){const a=ZERO(), out=[], sphere=style==="esferas";for(const goals of [...(sphere?sphereMilestones:milestones),final(t,style)]){let more=true;while(more){more=false;for(const i of (sphere?[4,1,0,3,2,5]:[0,1,4,2,3,5]))if(a[i]<goals[i]){a[i]++;out.push([i,a[i]]);more=true}}}return out}
-const ORD=Object.fromEntries(['combo','esferas'].map(style=>[style,[order(false,style),order(true,style)]]));
-const noviceMilestones=[[4,6,1,6,7,1],[8,12,1,12,12,1],[12,20,2,17,19,1],[18,26,4,20,23,1],[26,34,8,23,28,1],[35,43,12,25,34,1],[45,53,17,28,40,1],[57,65,22,33,47,1],[72,78,32,39,55,1]];
-const noviceOrder=(()=>{let a=ZERO(),out=[];for(const target of noviceMilestones){let more=true;while(more){more=false;for(const i of [4,1,3,0,2,5])if(a[i]<target[i]){a[i]++;out.push([i,a[i]]);more=true}}}return out})();
-function phaseOrder(p,style){return p===1&&style==='esferas'?noviceOrder:ORD[style][+(p>=3)]}
-const pointCost=v=>2+Math.floor((v-1)/10);
-const spend=a=>a.reduce((sum,n)=>{for(let v=1;v<n;v++)sum+=pointCost(v);return sum},0);
-function budget(level,t){let p=t?100:48;for(let l=1;l<level;l++)p+=3+Math.floor(l/5);return p}
-function allocate(level,t,actual=ZERO(),style="combo",priority=ORD[style][+t]){const a=[...actual], max=budget(level,t);let remaining=max-spend(a), next=null;const changes=[];if(remaining<0)return {a,remaining,changes,next,max};for(const [i,n] of priority){if(a[i]>=n)continue;const cost=pointCost(a[i]);if(cost>remaining){next={i,n,cost};break}changes.push({i,from:a[i],to:n,cost});a[i]=n;remaining-=cost}return {a,remaining,changes,next,max}}
-function projected(p,b,actual,style,count=5){const t=p>=3, order=phaseOrder(p,style),out=[];let a=allocate(b,t,actual||ZERO(),style,order).a;for(let n=b+1;n<=Math.min(99,b+count);n++){const r=allocate(n,t,a,style,order);out.push({n,delta:diff(a,r.a),left:r.remaining});a=r.a}return out}
-function upcoming(p,j,style,count=5){return activeSeq(style,p).slice(j-1,j-1+count).map((x,i)=>({...x,job:j+i+1}))}
-function diff(from,to){return ATTR.flatMap((name,i)=>to[i]>from[i]?[{name,i,from:from[i],to:to[i]}]:[])}
-function skillRanks(p,job,style="combo"){const m={};for(const s of activeSeq(style,p).slice(0,job-1))m[s.name]=s.rank;return m}
-const TL=[
- [99,109,'Kobolds','Use Esferas até Garra de Tigre ficar pronta. No base 100, pegue a soqueira do Éden.'],
- [110,119,'Ilusão da Lua','Some as diárias da Caverna do Vampiro; volte aos Kobolds se os abates ainda demorarem.'],
- [120,129,'Ilusão do Gelo','Pegue as diárias. Tatachos em Manuka são uma alternativa se achar grupo.'],
- [130,139,'Ninho do Dragão','Teste os Basiliscos no 2º andar. Continue nas diárias anteriores se estiver rendendo mais.'],
- [140,149,'Ilusão do Mar','Faça as diárias; mantenha Basiliscos se matar mais rápido lá.'],
- [150,159,'Ilusão da Tartaruga','Faça as diárias. Ilusão do Ursinho é outra opção disponível a partir do 150.'],
- [160,169,'Ilusão das Gêmeas','Some as diárias à caça. Verus ou Ilusão de Luanda são alternativas.'],
- [170,174,'Ilusão do Labirinto','Pegue as missões diárias e semanais antes de caçar.'],
- [175,179,'Noggroad 3','Alterne as diárias com o Labirinto. Se Noggroad estiver pesado, não force a troca.'],
- [180,189,'Odin Antigo ou Einbech 3','Teste o que você limpa mais rápido. Priorize as diárias que também dão XP de Job.'],
- [190,200,'Lago do Abismo 4','Faça as diárias e complete base 200 e Job 70 antes da quest.'],
-];
-const LATE=[
- {name:'Shura', min:99, max:200, job:70, key:'shura', seq:expandSkills([['Punho do Dragão',3],['Ruína',3],['Garra de Tigre',10]])},
- {name:'Inquisidor', min:200, max:250, job:50, key:'inquisidor', seq:expandSkills([['Caminhos da Fé',3],['Oleum Sanctum',1],['Técnica da Mão Explosiva',5],['Caminhos da Fé',5],['Oleum Sanctum',3],['Punho Labareda',10]])},
-];
-const routeBand=b=>TL.find(([lo,hi])=>b>=lo&&b<=hi)||TL.at(-1);
-const LAYOUT_SOURCES={
- early:'https://myroverse.com/ro-latam-guia-de-up-do-nivel-01-ao-99/',
- mid:'https://myroverse.com/ro-latam-guia-de-up-do-nivel-99-ao-149/',
- high:'https://myroverse.com/ro-latam-guia-de-up-do-nivel-149-ao-200/',
- skill:'https://latamro.com/habilidades/shura/',
- holy:'https://latamro.com/habilidades/inquisidor/',
- patch:'https://ro.gnjoyamericas.com/pt/news/notice/446',
- shura:'https://ragnaplace.com/pt/ro/wiki/browiki/Mudan%C3%A7a_de_Classe:_Shuras',
- inquisidor:'https://ragnaplace.com/pt/ro/wiki/browiki/Mudan%C3%A7a_de_Classe:_Inquisidores',
- booster:'https://ro.gnjoyamericas.com/pt/news/notice/281',
- eden:'https://ro.gnjoyamericas.com/pt/news/notice/435',
- fourth:'https://ro.gnjoyamericas.com/pt/news/update/13',
- videoEarly:'https://www.youtube.com/watch?v=uMIPdCSFMB8',
- videoLate:'https://www.youtube.com/watch?v=KbU4_4P84Yo',
-};
-function priorityLate(p,b,j){
- if(p===7)return j<10?['Use Garra enquanto libera a Técnica','Priorize Caminhos da Fé 3 → Oleum Sanctum 1 → Técnica da Mão Explosiva 5.']:['Use Técnica da Mão Explosiva','Ela cobre 11×11. Suba POD e preserve equipamentos úteis para dano físico e sustain.'];
- if(b===200&&j===70)return ['Pronto para virar Inquisidor','Comece a quest em Prontera: <code>/navi prt_in 249/129</code>.'];
- if(b===200)return ['Falta completar o Job','Você já tem base 200. Priorize XP de classe no Lago do Abismo 4.'];
- if(j===70)return ['Falta completar o nível base','Você já tem Job 70. Siga a rota até a base 200.'];
- if(j<13)return ['Monte sua habilidade de área','Use Disparo de Esferas enquanto sobe Punho do Dragão, Ruína e Garra. Garra 6, no Job 13, já cobre 7×7.'];
- if(b<105)return ['Complete o primeiro upgrade','Na base 105 o Soco-Inglês Afiado do Éden melhora o dano e a recarga da Garra.'];
- return ['Limpe grupos com Garra de Tigre','Use Ruína → Garra. Se demorar para matar ou tomar muito dano, reduza o tamanho do grupo ou volte um mapa.'];
-}
+const C=[['Aprendiz',10],['Noviço',50],['Monge',50],['Aprendiz T.',10],['Noviço T.',50],['Mestre',70]];
+const LATE=[{name:'Shura',min:99,max:200,job:70},{name:'Inquisidor',min:200,max:250,job:50}];
+</script>
+<script id="rina-guide">
+// Dados factuais do guia de RinaQuests. As explicações e imagens originais permanecem na fonte.
+const RINA={"source":"https://docs.google.com/document/d/1p9yx6jMuNCpRbFrpk8J-vL6xE-78XGY3Uq18KHfGf4o/edit","mirror":"https://www.meurag.com/builds/inquisidores/126","sheet":"https://docs.google.com/spreadsheets/d/1r7jOQhzh4XcFUXpdTNqoAxMC8QFWHoXw5fk02gZTjxc/edit","stats":[["Noviço · base 60 / Job 50",[40,1,1,30,69,1]],["Monge de Esferas · 99/50",[90,1,1,66,80,1]],["Monge de Combo · 99/50",[70,80,35,20,70,1]],["Mestre · 99/70",[70,30,83,32,70,1]],["Shura do Rina · base 200",[125,79,130,80,100,1]],["Shura de precisão · base 200",[125,69,125,80,100,60]],["Inquisidor do Rina · base 228",[125,79,130,80,100,1]]],"talents":[100,0,0,0,11,0],"trees":{"noviciateFinal":[["Proteção Divina",10],["Flagelo do Mal",10],["Revelação",1],["Escudo Sagrado",1],["Teleporte",2],["Portal",4],["Curar",7],["Aumentar Agilidade",10],["Aqua Benedicta",1],["Angelus",10],["Bênção",10]],"master":[["Punhos de Ferro",5],["Meditação",2],["Invocar Esfera Espiritual",5],["Absorver Esferas Espirituais",1],["Combo Triplo",5],["Passo Etéreo",1],["Cair das Pétalas",5],["Impacto Psíquico",3],["Disparo de Esferas Espirituais",5],["Corpo Fechado",3],["Dilema",2],["Fúria Interior",5],["Punho Supremo de Asura",3],["Combo Quádruplo",3],["O Último Dragão",3],["Zen",1]],"shura":[["Combo Rápido",5],["Soco Furacão",1],["Garra de Tigre",10],["Punho do Dragão",3],["Ruína",10],["Chakra da Fúria",5],["Chakra da Cura",1],["Chakra do Vigor",5],["Chakra da Energia",3],["Chakra do Silêncio",1],["Dragão Ascendente",10],["Absorção Espiritual",1],["Renúncia Espiritual",1]],"inquisitor":[["Caminhos da Fé",3],["Mantra da Força",5],["Mantra da Saúde",5],["Mantra da Energia",5],["Estigma",5],["Oleum Sanctum",1],["Técnica da Mão Explosiva",1],["Auréola do Poder",1],["Auréola do Juiz",1],["Toque Intercessor",5],["Auréola das Chamas",5],["Palma Fervorosa",2],["Fogueira Espiritual",5]],"noviceBeginner":[["Proteção Divina",10],["Flagelo do Mal",10],["Revelação",1],["Teleporte",2],["Portal",4],["Escudo Sagrado",1],["Curar",10],["Aumentar Agilidade",1],["Bênção",10]],"noviceAdvanced":[["Proteção Divina",10],["Flagelo do Mal",10],["Revelação",1],["Teleporte",2],["Portal",4],["Escudo Sagrado",1],["Curar",3],["Aumentar Agilidade",8],["Bênção",10]],"monkSpheres":[["Punhos de Ferro",5],["Meditação",2],["Invocar Esfera Espiritual",5],["Absorver Esferas Espirituais",1],["Combo Triplo",5],["Passo Etéreo",1],["Cair das Pétalas",5],["Impacto Psíquico",3],["Disparo de Esferas Espirituais",5],["Corpo Fechado",3],["Dilema",2],["Fúria Interior",3],["Punho Supremo de Asura",3],["Combo Quádruplo",3],["O Último Dragão",3]],"monkCombo":[["Punhos de Ferro",8],["Invocar Esfera Espiritual",5],["Cair das Pétalas",10],["Combo Triplo",10],["Absorver Esferas Espirituais",1],["Combo Quádruplo",5],["Fúria Interior",5],["O Último Dragão",5]]},"sets":[{"id":"gscatshura","label":"Alternativas do Shura","items":[["topo",[{"name":"Ferramentas Agrícolas [1]","itemId":401250,"refine":"+4~+5","cards":["Carta Bungisngis","Carta Dramoh Abismal"]},{"name":"Chapéu Carnavalesco [1]","itemId":401205},{"name":"+9~+11 Quepe Chaveiro-OS [1]","itemId":400021},{"name":"Memorável Disciplina do Espírito [1]","itemId":18979},{"name":"Diadema Temporal Lutador [1]","itemId":19481}]],["meio",[{"name":"Máscara da Nobreza","itemId":5985,"cards":["Carta Deleter Voador","Carta Dramoh Rei"]},{"name":"Óculos Neon [1]","itemId":410080},{"name":"Chip de Batalha [1]","itemId":410017},{"name":"Cesta de Mascotes [1]","itemId":410599},{"name":"Selo de Loki [1]","itemId":410233},{"name":"Óculos de Segurança [1]","itemId":410614}]],["baixo",[{"name":"Cenourinha","itemId":19239},{"name":"Competidor Lunático","itemId":420822},{"name":"Máscara Azulada","itemId":420031},{"name":"Selo de Paus","itemId":420269},{"name":"Selo de Copas","itemId":420210},{"name":"Cachecol Físico de Schmidt","itemId":420748},{"name":"Cachecol Mágico de Schmidt","itemId":420749}]],["armadura",[{"name":"Grácil Traje Corporal [1]","itemId":450096,"refine":"+9","cards":["Carta PecoPeco","Carta Solidificador Ominoso","Carta Quimera Amitera","Carta Abrigo"]},{"name":"+4~+9 Batina Angelical VIT [1]","itemId":15399},{"name":"+9 Colete Ilusión A [1]","itemId":15376},{"name":"+9~+11 Malha Corredora Ilusional [1]","itemId":450182},{"name":"+11 Colete Automatron A [1]","itemId":450127}]],["arma",[{"name":"Combo Ilusional [2]","itemId":1846,"refine":"+7~+11","cards":["Carta Gan Ceann","Carta Assassino Brutal","Carta Cavaleiro do Abismo","Carta Cavaleiro Branco","Carta Andarilho Poluto"]},{"name":"Luva de Segurança [2]","itemId":1867},{"name":"+11 Soqueira Primordial [2]","itemId":560009},{"name":"Maça de Cinzas [1]","itemId":16028}]],["escudo",[{"name":"Escudo Sanguinário [1] ou Sanguinário Maldito [1]","cards":["Carta Ovo de Formiga","Carta Cavaleira Khalitzburg"]},{"name":"+7~+12 Escudo Ilusión B [1]","itemId":460014},{"name":"Escudo Encouraçado [1]","itemId":28953},{"name":"Coelho Macabro, e Coelho Macabro [1]"},{"name":"Vembrassa Ilusional [1]","itemId":460017},{"name":"+11 Escudo Automatron A [1]","itemId":460157}]],["capa",[{"name":"Pele da Rainha Verme [1]","itemId":20718,"cards":["Carta Jejeling","Carta Kung Fu Panda","Carta Ninja Team","Carta Alegria"]},{"name":"+7~+11 Sobrepeliz Ilusional [1]","itemId":20838},{"name":"+8~+11 Manto Temporal VIT [1]","itemId":20965},{"name":"+8~+12 Manto Temporal FOR [1]","itemId":20963},{"name":"+11~+12 Manto Branco Físico [1]","itemId":480812},{"name":"+6~+12 Manto Replicador [1]","itemId":480306}]],["sapatos",[{"name":"Bota Temporal VIT [1]","itemId":22007,"cards":["Carta Matyr","Carta Congelador Ominoso","Carta Ferus Verde","Carta Zumbi Atirador"]},{"name":"Bota Temporal FOR [1]","itemId":22006},{"name":"+9~+11 Sandália de Samba [1]","itemId":470416},{"name":"+11 Sapato Corredor Ilusional [1]","itemId":470066}]],["acessorio_direito",[{"name":"Turbina Ilusión B [1]","itemId":32208,"cards":["Carta Louva-a-Deus","Carta Louva-Caos","Carta Fen, ou Carta Borboleta Sanguinária","Carta Magia Potente","Carta Guarda Quebrada","Carta Fen Escaldado","Carta Magia Intensa","Carta Pitaya Verde"]},{"name":"Turbina Ilusión A [1]","itemId":32207},{"name":"Anel Revigorante [1]","itemId":2936},{"name":"Anel Ilusional [1]","itemId":28509},{"name":"Anel do Shura [1]","itemId":490406},{"name":"Brasão de Schmidt VIT [1]","itemId":32231},{"name":"Brasão de Schmidt FOR [1]","itemId":32228}]],["visual_topo",[{"name":"Pedra de Mestre II (Topo)","itemId":25800},{"name":"Corpo (Topo)","itemId":310327}]],["visual_meio",[{"name":"Pedra de Mestre II (Meio)","itemId":25799},{"name":"Corpo (Meio)","itemId":310328}]],["visual_baixo",[{"name":"Pedra de Mestre II (Baixo)","itemId":25798},{"name":"Corpo (Baixo)","itemId":310329}]],["visual_capa",[{"name":"Pedra de Shura II (Capa)","itemId":25797}]],["sombrio_malha",[{"name":"Malha Sombria Inicial","itemId":24387},{"name":"+7 Malha Sombria Cicloncestral","itemId":24401},{"name":"+10 Malha Sombria do Portador","itemId":24764},{"name":"+9~+10 Malha Sombria Penetrante","itemId":24663},{"name":"+9~+10 Malha Sombria do Mastodonte","itemId":24679}]],["sombrio_manopla",[{"name":"Manopla Sombria Inicial","itemId":24390},{"name":"+7~+10 Manopla Sombria do Furacão","itemId":24479},{"name":"+4~+10 Manopla Sombria Durável","itemId":24734},{"name":"+10 Manopla Sombria do Infinito","itemId":24386},{"name":"Manopla Sombria POD","itemId":24751}]],["sombrio_escudo",[{"name":"Escudo Sombrio Inicial","itemId":24388},{"name":"+7~+10 Escudo Sombrio de Shura","itemId":24306},{"name":"+4~+10 Escudo Sombrio Durável","itemId":24735},{"name":"Escudo Sombrio POD","itemId":24752}]],["sombrio_greva",[{"name":"Greva Sombria Inicial","itemId":24389},{"name":"+7 Greva Sombria de Heimdall","itemId":24338},{"name":"+10 Greva Sombria do Portador","itemId":24763},{"name":"+9~+10 Greva Sombria Penetrante","itemId":24664},{"name":"+9~+10 Greva Sombria do Mastodonte","itemId":24680}]],["sombrio_brinco",[{"name":"Brinco Sombrio Inicial","itemId":24391},{"name":"+7~+10 Brinco Sombrio Infinito","itemId":24150},{"name":"+10 Brinco Sombrio do Portador","itemId":24766},{"name":"+9~+10 Brinco Sombrio Penetrante","itemId":24661},{"name":"+9~+10 Brinco Sombrio do Mastodonte","itemId":24681}]],["sombrio_colar",[{"name":"Colar Sombrio Inicial","itemId":24392},{"name":"+7~+10 Colar Sombrio Infinito","itemId":24151},{"name":"+10 Colar Sombrio do Portador","itemId":24765},{"name":"+9~+10 Colar Sombrio Penetrante","itemId":24662},{"name":"+9~+10 Colar Sombrio do Mastodonte","itemId":24682}]]]},{"id":"gsf2pinicial","label":"Inicial","items":[["topo",[{"name":"Quepe Inicial","itemId":19310}]],["armadura",[{"name":"Túnica Inicial [1]","itemId":15250}]],["arma",[{"name":"Soqueira Inicial [1]","itemId":1848}]],["capa",[{"name":"Capa Inicial","itemId":20906}]],["sapatos",[{"name":"Bota Inicial [1]","itemId":22173}]],["acessorio_esquerdo",[{"name":"Anel Inicial","itemId":28566}]],["sombrio_malha",[{"name":"Malha Sombria Inicial","itemId":24387,"refine":"+4"}]],["sombrio_manopla",[{"name":"Manopla Sombria Inicial","itemId":24390,"refine":"+4"}]],["sombrio_escudo",[{"name":"Escudo Sombrio Inicial","itemId":24388,"refine":"+4"}]],["sombrio_greva",[{"name":"Greva Sombria Inicial","itemId":24389,"refine":"+4"}]],["sombrio_brinco",[{"name":"Brinco Sombrio Inicial","itemId":24391,"refine":"+4"}]],["sombrio_colar",[{"name":"Colar Sombrio Inicial","itemId":24392,"refine":"+4"}]]]},{"id":"gsf2pgracil","label":"Grácil complementado","items":[["topo",[{"name":"Ferramentas Agrícolas [1]","itemId":401250,"refine":"+5"}]],["baixo",[{"name":"Cenourinha","itemId":19239}]],["armadura",[{"name":"Grácil Traje Lutador [1]","itemId":450097,"refine":"+9","cards":["Carta PecoPeco"]}]],["arma",[{"name":"Soqueira Inicial [1]","itemId":1848,"refine":"+7"}]],["escudo",[{"name":"Escudo da Realeza [1]","itemId":28900,"refine":"+4","cards":["Carta Ovo de Formiga"]}]],["capa",[{"name":"Grácil Capa Física [1]","itemId":480018,"refine":"+9","cards":["Carta Jejeling"]}]],["sapatos",[{"name":"Grácil Bota Física [1]","itemId":470020,"refine":"+9","cards":["Carta Congelador Ominoso"]}]],["acessorio_direito",[{"name":"Grácil Anel Físico [1]","itemId":490019,"cards":["Carta Louva-a-Deus"]}]],["acessorio_esquerdo",[{"name":"Anel de Reforço Físico [1]","itemId":2963,"cards":["Carta Louva-Caos"]}]],["sombrio_malha",[{"name":"Malha Sombria Inicial","itemId":24387,"refine":"+4"}]],["sombrio_manopla",[{"name":"Manopla Sombria Inicial","itemId":24390,"refine":"+4"}]],["sombrio_escudo",[{"name":"Escudo Sombrio Inicial","itemId":24388,"refine":"+4"}]],["sombrio_greva",[{"name":"Greva Sombria Inicial","itemId":24389,"refine":"+4"}]],["sombrio_brinco",[{"name":"Brinco Sombrio Inicial","itemId":24391,"refine":"+4"}]],["sombrio_colar",[{"name":"Colar Sombrio Inicial","itemId":24392,"refine":"+4"}]]]},{"id":"gsf2pilusional","label":"Ilusional","items":[["topo",[{"name":"Ferramentas Agrícolas [1]","itemId":401250,"refine":"+5"}]],["baixo",[{"name":"Cenourinha","itemId":19239}]],["armadura",[{"name":"Grácil Traje Corporal [1]","itemId":450096,"refine":"+9","cards":["Carta Solidificador Ominoso"]}]],["arma",[{"name":"Combo Ilusional [2]","itemId":1846,"refine":"+7","enchants":["HP +1000"],"cards":["Carta Gan Ceann","Carta Assassino Brutal"]}]],["escudo",[{"name":"Escudo da Realeza [1]","itemId":28900,"refine":"+4","cards":["Carta Ovo de Formiga"]}]],["capa",[{"name":"Sobrepeliz Ilusional [1]","itemId":20838,"refine":"+7","enchants":["HP +3%"],"cards":["Carta Kung Fu Panda"]}]],["sapatos",[{"name":"Bota Temporal VIT [1]","itemId":22007,"refine":"+4","cards":["Carta Ferus Verde"]}]],["acessorio_direito",[{"name":"Pingente do Redemoinho [1]","itemId":2992,"cards":["Carta Louva-a-Deus"]}]],["acessorio_esquerdo",[{"name":"Anel de Reforço Físico [1]","itemId":2963,"cards":["Carta Louva-Caos"]}]],["sombrio_malha",[{"name":"Malha Sombria Inicial","itemId":24387,"refine":"+4"}]],["sombrio_manopla",[{"name":"Manopla Sombria Inicial","itemId":24390,"refine":"+4"}]],["sombrio_escudo",[{"name":"Escudo Sombrio Inicial","itemId":24388,"refine":"+4"}]],["sombrio_greva",[{"name":"Greva Sombria Inicial","itemId":24389,"refine":"+4"}]],["sombrio_brinco",[{"name":"Brinco Sombrio Inicial","itemId":24391,"refine":"+4"}]],["sombrio_colar",[{"name":"Colar Sombrio Inicial","itemId":24392,"refine":"+4"}]]]},{"id":"gsshura1","label":"Shura até 169 · médio custo","items":[["topo",[{"name":"Ferramentas Agrícolas [1]","itemId":401250,"refine":"+5","cards":["Carta Bungisngis"]}]],["meio",[{"name":"Óculos Neon [1]","itemId":410080,"enchants":["HP. máx +7%"],"cards":["Carta Deleter Voador"]}]],["baixo",[{"name":"Cenourinha","itemId":19239}]],["armadura",[{"name":"Grácil Traje Corporal [1]","itemId":450096,"refine":"+9","cards":["Carta Solidificador Ominoso"]}]],["arma",[{"name":"Combo Ilusional [2]","itemId":1846,"refine":"+9","enchants":["HP +1000"],"cards":["Carta Cavaleiro Branco","Carta Cavaleiro do Abismo"]}]],["escudo",[{"name":"Escudo Ilusión B [1]","itemId":460014,"refine":"+9~+10","enchants":["1x Módulo de S-ATQ","2x Módulo de S-HPMax"],"cards":["Carta Cavaleira Khalitzburg"]}]],["capa",[{"name":"Sobrepeliz Ilusional [1]","itemId":20838,"refine":"+9","enchants":["HP +3%"],"cards":["Carta Kung Fu Panda"]}]],["sapatos",[{"name":"Bota Temporal VIT [1]","itemId":22007,"refine":"+4","cards":["Carta Congelador Ominoso"]}]],["acessorio_direito",[{"name":"Turbina Ilusión A [1]","itemId":32207,"enchants":["3x Módulo de N-VIT"],"cards":["Carta Louva-Caos"]}]],["acessorio_esquerdo",[{"name":"Turbina Ilusión B [1]","itemId":32208,"enchants":["3x Módulo de N-VIT"],"cards":["Carta Louva-a-Deus"]}]],["sombrio_malha",[{"name":"Malha Sombria Inicial","itemId":24387,"refine":"+4"}]],["sombrio_manopla",[{"name":"Manopla Sombria Inicial","itemId":24390,"refine":"+4"}]],["sombrio_escudo",[{"name":"Escudo Sombrio Inicial","itemId":24388,"refine":"+4"}]],["sombrio_greva",[{"name":"Greva Sombria Inicial","itemId":24389,"refine":"+4"}]],["sombrio_brinco",[{"name":"Brinco Sombrio Inicial","itemId":24391,"refine":"+4"}]],["sombrio_colar",[{"name":"Colar Sombrio Inicial","itemId":24392,"refine":"+4"}]]]},{"id":"gsshura2","label":"Shura 170+ · médio custo","items":[["topo",[{"name":"Memorável Disciplina do Espírito [1]","itemId":18979,"refine":"+4~+12","enchants":["Insígnia da Resiliência 1~3"],"cards":["Carta Bungisngis"]}]],["meio",[{"name":"Óculos Neon [1]","itemId":410080,"enchants":["HP. máx +7%"],"cards":["Carta Deleter Voador"]}]],["baixo",[{"name":"Competidor Lunático","itemId":420822}]],["armadura",[{"name":"Grácil Traje Corporal [1]","itemId":450096,"refine":"+9","cards":["Carta Solidificador Ominoso"]}]],["arma",[{"name":"Combo Ilusional [2]","itemId":1846,"refine":"+9","enchants":["HP +1000"],"cards":["Carta Cavaleiro Branco","Carta Cavaleiro do Abismo"]}]],["escudo",[{"name":"Escudo Ilusión B [1]","itemId":460014,"refine":"+9~+10","enchants":["1x Módulo de S-ATQ","2x Módulo de S-HPMax"],"cards":["Carta Cavaleira Khalitzburg"]}]],["capa",[{"name":"Sobrepeliz Ilusional [1]","itemId":20838,"refine":"+9","enchants":["HP +3%"],"cards":["Carta Kung Fu Panda"]}]],["sapatos",[{"name":"Bota Temporal VIT [1]","itemId":22007,"refine":"+4~+9","enchants":["Espírito do Lutador 7"],"cards":["Carta Ferus Verde"]}]],["acessorio_direito",[{"name":"Anel Revigorante [1]","itemId":2936,"cards":["Carta Fen Escaldado"]}]],["acessorio_esquerdo",[{"name":"Turbina Ilusión B [1]","itemId":32208,"enchants":["3x Módulo de N-VIT"],"cards":["Carta Fen Escaldado"]}]],["sombrio_malha",[{"name":"Malha Sombria Cicloncestral","itemId":24401,"refine":"+7"}]],["sombrio_manopla",[{"name":"Manopla Sombria do Furacão","itemId":24479,"refine":"+7~+10"}]],["sombrio_escudo",[{"name":"Escudo Sombrio de Shura","itemId":24306,"refine":"+7~+10"}]],["sombrio_greva",[{"name":"Greva Sombria de Heimdall","itemId":24338,"refine":"+7"}]],["sombrio_brinco",[{"name":"Brinco Sombrio Infinito","itemId":24150,"refine":"+7~+10"}]],["sombrio_colar",[{"name":"Colar Sombrio Infinito","itemId":24151,"refine":"+7~+10"}]]]},{"id":"gsshura3","label":"Shura · alto custo do Corredor","items":[["topo",[{"name":"Memorável Disciplina do Espírito [1]","itemId":18979,"refine":"+10~+12","enchants":["Insígnia da Resiliência 3~6"],"cards":["Carta Bungisngis"]}]],["meio",[{"name":"Cesta de Mascotes [1]","itemId":410599,"cards":["Carta Deleter Voador"]}]],["baixo",[{"name":"Máscara Azulada","itemId":420031}]],["armadura",[{"name":"Malha Corredora Ilusional [1]","itemId":450182,"refine":"+11","cards":["Carta Quimera Amitera"]}]],["arma",[{"name":"Soqueira Primordial [2]","itemId":560009,"refine":"+11~+12","enchants":["Dano físico corpo a corpo +3~12%"],"cards":["Carta Cavaleiro Branco","Carta Cavaleiro do Abismo"]}]],["escudo",[{"name":"Escudo Ilusión B [1]","itemId":460014,"refine":"+9~+10","enchants":["1x Módulo de S-ATQ","2x Módulo de S-HPMax"],"cards":["Carta Cavaleira Khalitzburg"]}]],["capa",[{"name":"Manto Temporal FOR [1]","itemId":20963,"refine":"+8~+12","cards":["Carta Ninja Team"]}]],["sapatos",[{"name":"Sapato Corredor Ilusional [1]","itemId":470066,"refine":"+11","cards":["Carta Zumbi Atirador"]}]],["acessorio_direito",[{"name":"Anel do Shura [1]","itemId":490406,"cards":["Carta Fen Escaldado"]}]],["acessorio_esquerdo",[{"name":"Turbina Ilusión B [1]","itemId":32208,"enchants":["3x Módulo de N-VIT"],"cards":["Carta Fen Escaldado"]}]],["visual_topo",[{"name":"Corpo (Topo)","itemId":310327}]],["visual_meio",[{"name":"Corpo (Meio)","itemId":310328}]],["visual_baixo",[{"name":"Corpo (Baixo)","itemId":310329}]],["sombrio_malha",[{"name":"Malha Sombria do Mastodonte","itemId":24679,"refine":"+10"}]],["sombrio_manopla",[{"name":"Manopla Sombria Durável","itemId":24734,"refine":"+10"}]],["sombrio_escudo",[{"name":"Escudo Sombrio Durável","itemId":24735,"refine":"+10"}]],["sombrio_greva",[{"name":"Greva Sombria do Mastodonte","itemId":24680,"refine":"+10"}]],["sombrio_brinco",[{"name":"Brinco Sombrio Penetrante","itemId":24661,"refine":"+9~+10"}]],["sombrio_colar",[{"name":"Colar Sombrio Penetrante","itemId":24662,"refine":"+9~+10"}]]]},{"id":"gsshura4","label":"Shura · alto custo","items":[["topo",[{"name":"Memorável Disciplina do Espírito [1]","itemId":18979,"refine":"+10~+12","enchants":["Insígnia da Resiliência 3~6"],"cards":["Carta Bungisngis"]}]],["meio",[{"name":"Cesta de Mascotes [1]","itemId":410599,"cards":["Carta Deleter Voador"]}]],["baixo",[{"name":"Cachecol Físico de Schmidt","itemId":420748}]],["armadura",[{"name":"Colete Automatron A [1]","itemId":450127,"refine":"+11","enchants":["2x Automódulo de M-ATQ","1x Automódulo de P-Bárbaro"],"cards":["Carta Abrigo"]}]],["arma",[{"name":"Soqueira Primordial [2]","itemId":560009,"refine":"+11~+12","enchants":["Dano físico corpo a corpo +3~12%"],"cards":["Carta Cavaleiro Branco","Carta Cavaleiro do Abismo"]}]],["escudo",[{"name":"Escudo Ilusión B [1]","itemId":460014,"refine":"+9~+10","enchants":["1x Módulo de S-ATQ","2x Módulo de S-HPMax"],"cards":["Carta Cavaleira Khalitzburg"]}]],["capa",[{"name":"Manto Temporal FOR [1]","itemId":20963,"refine":"+8~+12","cards":["Carta Alegria"]}]],["sapatos",[{"name":"Bota Temporal FOR [1]","itemId":22006,"refine":"+9~+12","enchants":["Delírio"],"cards":["Carta Zumbi Atirador"]}]],["acessorio_direito",[{"name":"Anel do Shura [1]","itemId":490406,"cards":["Carta Fen Escaldado"]}]],["acessorio_esquerdo",[{"name":"Brasão de Schmidt FOR [1]","itemId":32228,"enchants":["Lucidez"],"cards":["Carta Fen Escaldado"]}]],["visual_topo",[{"name":"Corpo (Topo)","itemId":310327}]],["visual_meio",[{"name":"Corpo (Meio)","itemId":310328}]],["visual_baixo",[{"name":"Corpo (Baixo)","itemId":310329}]],["sombrio_malha",[{"name":"Malha Sombria do Mastodonte","itemId":24679,"refine":"+10"}]],["sombrio_manopla",[{"name":"Manopla Sombria Durável","itemId":24734,"refine":"+10"}]],["sombrio_escudo",[{"name":"Escudo Sombrio Durável","itemId":24735,"refine":"+10"}]],["sombrio_greva",[{"name":"Greva Sombria do Mastodonte","itemId":24680,"refine":"+10"}]],["sombrio_brinco",[{"name":"Brinco Sombrio Penetrante","itemId":24661,"refine":"+9~+10"}]],["sombrio_colar",[{"name":"Colar Sombrio Penetrante","itemId":24662,"refine":"+9~+10"}]]]},{"id":"gsshura5","label":"Shura · set do Rina (maio/2026)","items":[["topo",[{"name":"Memorável Disciplina do Espírito [1]","itemId":18979,"refine":"+12","enchants":["Insígnia da Resiliência 5"],"cards":["Carta Bungisngis"]}]],["meio",[{"name":"Selo de Loki [1]","itemId":410233,"enchants":["Dano corpo a corpo +4%","HP Máx +928"],"cards":["Carta Deleter Voador"]}]],["baixo",[{"name":"Selo de Copas","itemId":420210,"enchants":["Dano corpo a corpo +6%"]}]],["armadura",[{"name":"Malha Corredora Ilusional [1]","itemId":450182,"refine":"+11","cards":["Carta Abrigo"]}]],["arma",[{"name":"Soqueira Primordial [2]","itemId":560009,"refine":"+12","enchants":["Dano físico corpo a corpo +11%"],"cards":["Carta Cavaleiro Branco","Carta Cavaleiro do Abismo"]}]],["escudo",[{"name":"Escudo Ilusión B [1]","itemId":460014,"refine":"+10","enchants":["1x Módulo de S-ATQ","2x Módulo de S-HPMax"],"cards":["Carta Cavaleira Khalitzburg"]}]],["capa",[{"name":"Manto Branco Físico [1]","itemId":480812,"refine":"+11","cards":["Carta Alegria"]}]],["sapatos",[{"name":"Sapato Corredor Ilusional [1]","itemId":470066,"refine":"+11","cards":["Carta Zumbi Atirador"]}]],["acessorio_direito",[{"name":"Anel do Shura [1]","itemId":490406,"cards":["Carta Fen Escaldado"]}]],["acessorio_esquerdo",[{"name":"Turbina Ilusión B [1]","itemId":32208,"enchants":["3x Módulo de N-VIT"],"cards":["Carta Fen Escaldado"]}]],["visual_topo",[{"name":"Corpo (Topo)","itemId":310327}]],["visual_meio",[{"name":"Corpo (Meio)","itemId":310328}]],["visual_baixo",[{"name":"Corpo (Baixo)","itemId":310329}]],["sombrio_malha",[{"name":"Malha Sombria do Mastodonte","itemId":24679,"refine":"+10"}]],["sombrio_manopla",[{"name":"Manopla Sombria POD","itemId":24751,"refine":"+10"}]],["sombrio_escudo",[{"name":"Escudo Sombrio POD","itemId":24752,"refine":"+10"}]],["sombrio_greva",[{"name":"Greva Sombria do Mastodonte","itemId":24680,"refine":"+10"}]],["sombrio_brinco",[{"name":"Brinco Sombrio Penetrante","itemId":24661,"refine":"+10"}]],["sombrio_colar",[{"name":"Colar Sombrio Penetrante","itemId":24662,"refine":"+10"}]]]},{"id":"gscatinq","label":"Alternativas do Inquisidor","items":[["topo",[{"name":"Gálea Lutadora de Cinzas [1]","itemId":400150,"refine":"+9~+11","cards":["Carta Bungisngis","Carta Dramoh Abismal"]},{"name":"+9~+12 Elmo da Fé Guerreira [1]","itemId":400180},{"name":"+11~+12 Coroa de Belzebu [1]","itemId":400110}]],["armadura",[{"name":"Traje do Lobo Cinzento [1]","itemId":450177,"refine":"+7~+11","cards":["Carta PecoPeco","Carta Solidificador Ominoso","Carta Quimera Amitera","Carta Abrigo"]},{"name":"+9 Traje de Freeoni [1]","itemId":450217}]],["arma",[{"name":"Manopla Vivatus Fides [2]","itemId":560020,"refine":"+12","cards":["Carta Gan Ceann","Carta Assassino Brutal","Carta Cavaleiro do Abismo","Carta Cavaleiro Branco","Carta Andarilho Poluto"],"grade":"Grau B"},{"name":"+11 Soqueira Primordial-LT [2]","itemId":560027},{"name":"+11 Manopla de Thanos-AD [2]","itemId":560017,"grade":"Grau D"},{"name":"+4~+8 Punho Descartado [2]","itemId":560011}]],["sapatos",[{"name":"Botas do Lobo Cinzento [1]","itemId":470087,"refine":"+7~+11","cards":["Carta Matyr","Carta Congelador Ominoso","Carta Ferus Verde","Carta Zumbi Atirador"]}]],["acessorio_direito",[{"name":"Pingente do Lobo Cinzento [1]","itemId":490106,"cards":["Carta Louva-a-Deus","Carta Louva-Caos","Carta Fen, ou Carta Borboleta Sanguinária","Carta Magia Potente","Carta Guarda Quebrada","Carta Fen Escaldado","Carta Magia Intensa","Carta Pitaya Verde"]},{"name":"Broche Primordial [1]","itemId":490163},{"name":"Cordão do Inquisidor [1]","itemId":490181,"grade":"Grau C"}]],["sombrio_manopla",[{"name":"Manopla Sombria Magistral","itemId":24792,"refine":"+9~+10"}]],["sombrio_escudo",[{"name":"Escudo Sombrio Magistral","itemId":24793,"refine":"+9~+10"}]]]},{"id":"gsinqjul","label":"Inquisidor · set até julho/2026","items":[["topo",[{"name":"Memorável Disciplina do Espírito [1]","itemId":18979,"refine":"+12","enchants":["Insígnia da Resiliência 6"],"cards":["Carta Bungisngis"]}]],["meio",[{"name":"Selo de Loki [1]","itemId":410233,"enchants":["Dano corpo a corpo +4%","HP Máx +928"],"cards":["Carta Deleter Voador"]}]],["baixo",[{"name":"Selo de Copas","itemId":420210,"enchants":["VIT +4","Dano corpo a corpo +7%"]}]],["armadura",[{"name":"Malha Corredora Ilusional [1]","itemId":450182,"refine":"+11","enchants":["Runa da Saúde 2"],"cards":["Carta Abrigo"]}]],["arma",[{"name":"Soqueira Primordial-LT [2]","itemId":560027,"refine":"+11","enchants":["Dano físico corpo a corpo +11%"],"cards":["Carta Cavaleiro Branco","Carta Cavaleiro do Abismo"],"grade":"Grau C"}]],["escudo",[{"name":"Escudo Ilusión B [1]","itemId":460014,"refine":"+10","enchants":["1x Módulo de S-ATQ","2x Módulo de S-HPMax"],"cards":["Carta Cavaleira Khalitzburg"]}]],["capa",[{"name":"Manto Branco Físico [1]","itemId":480812,"refine":"+11","cards":["Carta Alegria"]}]],["sapatos",[{"name":"Sapato Corredor Ilusional [1]","itemId":470066,"refine":"+11","enchants":["Runa da Saúde 1"],"cards":["Carta Zumbi Atirador"]}]],["acessorio_direito",[{"name":"Cordão do Inquisidor [1]","itemId":490181,"cards":["Carta Guarda Quebrada"]}]],["acessorio_esquerdo",[{"name":"Turbina Ilusión B [1]","itemId":32208,"enchants":["3x Módulo de N-VIT"],"cards":["Carta Guarda Quebrada"]}]],["visual_topo",[{"name":"Corpo (Topo)","itemId":310327}]],["visual_meio",[{"name":"Corpo (Meio)","itemId":310328}]],["visual_baixo",[{"name":"Corpo (Baixo)","itemId":310329}]],["sombrio_malha",[{"name":"Malha Sombria do Mastodonte","itemId":24679,"refine":"+10","enchants":["ATQ +11"]}]],["sombrio_manopla",[{"name":"Manopla Sombria POD","itemId":24751,"refine":"+10","enchants":["CON +5"]}]],["sombrio_escudo",[{"name":"Escudo Sombrio POD","itemId":24752,"refine":"+10","enchants":["P.ATQ +2"]}]],["sombrio_greva",[{"name":"Greva Sombria do Mastodonte","itemId":24680,"refine":"+10","enchants":["ATQ +11"]}]],["sombrio_brinco",[{"name":"Brinco Sombrio Penetrante","itemId":24661,"refine":"+10","enchants":["HP +3%"]}]],["sombrio_colar",[{"name":"Colar Sombrio Penetrante","itemId":24662,"refine":"+10","enchants":["ATQ da Arma +3%"]}]]]},{"id":"gsinqatual","label":"Inquisidor · set atual no guia","items":[["topo",[{"name":"Elmo da Fé Guerreira [1]","itemId":400180,"refine":"+12","enchants":["Insígnia da Resiliência 3","Espírito do Lutador 5"],"cards":["Carta Bungisngis"]}]],["meio",[{"name":"Selo de Loki [1]","itemId":410233,"enchants":["Dano corpo a corpo +5%","HP Máx +1%"],"cards":["Carta Deleter Voador"]}]],["baixo",[{"name":"Selo de Copas","itemId":420210,"enchants":["VIT +4","Dano corpo a corpo +7%"]}]],["armadura",[{"name":"Traje do Lobo Cinzento [1]","itemId":450177,"refine":"+11","enchants":["Orbe Lupino - Bárbaro 1","Orbe Lupino - Gemini"],"cards":["Carta Quimera Amitera"]}]],["arma",[{"name":"Soqueira Primordial-LT [2]","itemId":560027,"refine":"+12","enchants":["Dano físico corpo a corpo +11%"],"cards":["Carta Cavaleiro Branco","Carta Cavaleiro do Abismo"],"grade":"Grau C"}]],["escudo",[{"name":"Escudo Ilusión B [1]","itemId":460014,"refine":"+10","enchants":["1x Módulo de S-ATQ","2x Módulo de S-HPMax"],"cards":["Carta Cavaleira Khalitzburg"]}]],["capa",[{"name":"Manto Temporal FOR [1]","itemId":20963,"refine":"+12","enchants":["HP máx +9%"],"cards":["Carta Ninja Team"]}]],["sapatos",[{"name":"Botas do Lobo Cinzento [1]","itemId":470087,"refine":"+9","enchants":["Orbe Lupino - Vital 2","Orbe Lupino - Fixa 2","Orbe Lupino - Eternidade"],"cards":["Carta Ferus Verde"]}]],["acessorio_direito",[{"name":"Pingente do Lobo Cinzento [1]","itemId":490106,"enchants":["Orbe Lupino - Combate 2","Orbe Lupino - Combate 4"],"cards":["Carta Guarda Quebrada"]}]],["acessorio_esquerdo",[{"name":"Cordão do Inquisidor [1]","itemId":490181,"cards":["Carta Guarda Quebrada"]}]],["visual_topo",[{"name":"Corpo (Topo)","itemId":310327}]],["visual_meio",[{"name":"Corpo (Meio)","itemId":310328}]],["visual_baixo",[{"name":"Corpo (Baixo)","itemId":310329}]],["sombrio_malha",[{"name":"Malha Sombria do Portador","itemId":24764,"refine":"+10","enchants":["ATQ da Arma +3%"]}]],["sombrio_manopla",[{"name":"Manopla Sombria Magistral","itemId":24792,"refine":"+10","enchants":["VIT +5","POD +3"]}]],["sombrio_escudo",[{"name":"Escudo Sombrio Magistral","itemId":24793,"refine":"+10","enchants":["VIT +5","POD +3"]}]],["sombrio_greva",[{"name":"Greva Sombria do Portador","itemId":24763,"refine":"+10","enchants":["ATQ da Arma +3%"]}]],["sombrio_brinco",[{"name":"Brinco Sombrio Penetrante","itemId":24661,"refine":"+10","enchants":["HP +3%"]}]],["sombrio_colar",[{"name":"Colar Sombrio Penetrante","itemId":24662,"refine":"+10","enchants":["ATQ da Arma +3%"]}]]]}],"booster":[["Hat","+5 Ferramentas Agrícolas (liga)","+5 Ferramentas Agrícolas (liga dos Desb.)","Chapéu Carnavalesco (evento antigo, só comprando)","Bungisngis","Bungisngis"],["Meio","Óculos Escuros (ESTILO)","Óculos Escuros (ESTILO)","Óculos Neon (+ %HP) (Gacha)","-","Deleter Voador"],["Baixo","Cenourinha (vila poring)","Cenourinha (vila Poring)","Manto Exuberante (gacha)","-","-"],["Armadura","+10 Armadura de Apoio [1]","+10 Colete Ilusión A [1] (2x S-ATQ)","+10 Colete Ilusión A [1] (2x S-ATQ, 1x à gosto)","Peco Peco","Solidificador Ominoso"],["Arma","Punho de Apoio Corporal","+9 Punho de Apoio Corporal","+13 Punho de Apoio Corporal","-","-"],["Escudo","Broquel de Pedra","+4 Escudo Ilusión B [1]","+7 Escudo Ilusión B [1] (2x HP-Max, 1x S-ATQ)","Ovo de Andre","Ovo de Formiga"],["Capa","Capa Inicial","+10 Motor Ilusión A [1]","+10 Motor Ilusión A [1] (3x N-DEFM)","Kung Fu Panda","Ninja Team (Gatchaman)"],["Calçado","+10 Bota de Apoio [1]","+10 Bota de Apoio [1]","+10 Bota de Apoio [1]","Ferus Verde/Congelador Ominoso","Zumbi Atirador"],["Acessório Direito","Bracelete de Apoio [1]","Turbina Ilusión A [1] (3x N-VIT)","Turbina Ilusión A [1] (3x N-VIT)","PItaya Verde/Sanare Viciada","Magia Potente"],["Acessório Esquerdo","Anel Inicial","Turbina Ilusión B [1] (3x N-VIT) (original fora do evento)","Turbina Ilusión B [1] (3x N-VIT) (original fora do evento)","Magia Intensa/Bellare Elite","Magia Potente"],["Set Sombrio","Apoio Corporal","Apoio Corporal","Apoio Corporal","",""],["Enchants Visuais","Shura II completo","Shura II completo","Shura II completo","",""]],"shuraOrder":[["Ruína",3],["Dragão Ascendente",10],["Absorção Espiritual",1],["Garra de Tigre",6],["Combo Rápido",5],["Chakra do Vigor",5],["Garra de Tigre",10],["Ruína",10]],"inquisitorCore":[["Técnica da Mão Explosiva",1],["Auréola das Chamas",5]]};
 </script>
 <script id="booster-data">
 // Catálogo factual da edição encerrada, não configuração do próximo evento.
@@ -224,12 +157,12 @@ function levelValue(id,raw,p){
 <script id="dashboard">
 const $=id=>document.getElementById(id);
 const clean=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
-const GUIDES=[{id:'aprendiz-inquisidor',server:'Nidhogg',title:'Aprendiz → Inquisidor',detail:'Uma rota: Esferas no Mestre, Garra de Tigre no Shura e Técnica no Inquisidor.'}];
+const GUIDES=[{id:'aprendiz-inquisidor',server:'Nidhogg',title:'A Inquisição · RinaQuests',detail:'Aprendiz → Inquisidor de Fogueira Espiritual. Consulte as metas e alternativas do guia original.'}];
 const currentGuide=()=>location.hash==='#novica-monja'||location.hash==='#aprendiz-inquisidor';
 let storage;
 try{storage=window.localStorage}catch{}
 let state=readProgress(storage);
-let view='now',page=0,pages=[],draft=null,previousView='now',fitPending=0,fitSize='',saveOk=true,backupMessage='';
+let view='now',page=0,pages=[],previousView='now',fitPending=0,fitSize='',saveOk=true,backupMessage='';
 function persist(){saveOk=writeProgress(storage,state)}
 function backupCode(){return 'RG1.'+btoa(JSON.stringify(state))}
 function restoreCode(raw){
@@ -239,88 +172,161 @@ function restoreCode(raw){
  if(saveOk)state=next;
  return saveOk;
 }
-function actual(){return state.phase===2&&state.style==='esferas'?state.afterReset:state.actual[+(state.phase>=3)]}
-function setActual(a){if(state.phase===2&&state.style==='esferas')state.afterReset=a;else state.actual[+(state.phase>=3)]=a}
 function snapshot(){
- const p=state.phase,t=p>=3,b=state.bases[stateSlot(p)],j=state.jobs[p],style=state.style;
- if(p>=6){const seq=LATE[p-6].seq;return {p,t,b,j,style,seq,one:seq[j-2]}}
- const act=actual(),priority=phaseOrder(p,style);
- const r=allocate(b,t,act||ZERO(),style,priority),prev=act|| (b>1?allocate(b-1,t,ZERO(),style,priority).a:ZERO());
- return {p,t,b,j,style,act,r,prev,steps:diff(prev,r.a),one:activeSeq(style,p)[j-2]};
+ const p=state.phase;
+ return {p,b:state.bases[stateSlot(p)],j:state.jobs[p]};
 }
 const card=(title,body,cls='')=>`<article class="card ${cls}">${title?`<h3>${title}</h3>`:''}${body}</article>`;
 const prose=(title,body,cls='')=>card(title,`<p>${body}</p>`,cls);
 const row=(name,rank)=>card('',`<span>${name}</span><b>${rank}</b>`,'skill-row');
-const shortSkill=x=>x?clean(x.name)+' '+x.rank:'Nenhum ponto neste job.';
-const stepLine=steps=>steps.map(d=>`${d.name} ${d.from} → ${d.to}`).join(' · ');
-function statLine(v){return v.r.remaining<0?'Os atributos informados passam do orçamento. Confira os valores sem bônus.':v.steps.length?stepLine(v.steps):v.r.next?`Guarde pontos. Próximo aumento: ${ATTR[v.r.next.i]} (${v.r.next.cost} pts).`:'Meta de atributos concluída.'}
-function zone(v){
- if(v.b<13)return 'Faça o tutorial da Academia de Criaturas em Izlude. O primeiro marco é Job 10.';
- if(v.b<27)return 'Use as caçadas do Éden e o primeiro andar da Caverna de Payon.';
- if(v.b<35)return 'Caverna de Payon: <code>/navi pay_arche 36/131</code>.';
- if(v.b<40)return 'Vila dos Orcs (gef_fild10), um Guerreiro por vez. Se estiver pesado, volte aos Esqueletos Soldados em Payon (pay_dun01).';
- if(v.b<=55)return 'Vila dos Orcs ou Orc Dungeon 1. Confira Família Orc no Éden. Ponto no 1º andar: <code>/navi orcsdun01 32/170</code>.';
- if(v.b<80)return 'Faça as caçadas do Éden e confira grupos da sua faixa na Agência de Aventura. Não troque para um mapa onde leve vários golpes para matar.';
- if(v.b<95)return 'Teste Estapos a partir do 85. Até lá, siga as caçadas da sua faixa no Éden.';
- return 'Estapos no solo ou Kobolds em grupo. Se a base chegar a 99 primeiro, continue priorizando XP de Job.';
-}
-function gear(v){
- if(v.b<10)return 'A missão de equipamento básico abre na base 10. Comece com o Instrutor Ur: <code>/navi moc_para01 23/35</code>.';
- if(v.p!==2&&v.p!==5)return v.b<45?'Maça do Grupo do Éden: ganha mais 25 ATQ na base 45. Comece pelo Instrutor Ur: <code>/navi moc_para01 23/35</code>.':'A Maça do Grupo do Éden ganha 25 ATQ na base 45. A Garra de Esferas exige a linha do Monge.';
- if(v.style==='combo')return 'Consulte as armas de classe 2 no Éden. Comece pelo Instrutor Ur: <code>/navi moc_para01 23/35</code>.';
- if(v.b<45)return 'A Garra de Esferas do Éden equipa a partir da base 45 na linha do Monge.';
- return 'Garra de Esferas do Éden. Para conferir a obtenção, comece pelo Instrutor Ur: <code>/navi moc_para01 23/35</code>.';
-}
-function transition(v){
- if(v.p===0||v.p===3)return 'Complete Habilidades Básicas 9 e mude de classe no job 10.';
- if(v.p===1)return v.j===50?'Job 50: faça a mudança para Monge. Se precisar corrigir atributos, fale com a Hipnotizadora antes da mudança.':`Faltam ${50-v.j} Jobs para a meta de Noviço 50.`;
- if(v.p===4)return 'Complete o job 50 antes de virar Mestre.';
- if(v.p===5){
-  if(v.b===99&&v.j===70)return 'Shura disponível pela rota normal: <code>/navi ve_in 241/128</code>.';
-  if(v.j<16)return 'Disparo 5 no Job 16. Depois, Zen no Job 23 e Combo Triplo 5 para desbloquear Punho do Dragão no Shura.';
-  return 'Meta desta rota: base 99 e Job 70. Confira a XP de Job, mesmo depois de chegar à base 99.';
- }
- if(v.p===2&&v.b===99&&v.j===50)return 'Hora de renascer em Juno. Depois, selecione Aprendiz T. em Base / Job.';
- return v.style==='esferas'?'Disparo 1 no job 12, Disparo 5 no 16 e Absorver Esferas no 17.':'Combo Triplo no 17, Quádruplo no 22 e Último Dragão no 25.';
-}
-function statGrid(a){return `<div class="stat-grid">${a.map((x,i)=>`<span><small>${ATTR[i]}</small><b>${x}</b></span>`).join('')}</div>`}
-function links(){return prose('Fontes do guia','<a href="https://latamro.com/habilidades/monge/">Habilidades LATAM</a> · <a href="https://latamro.com/item/560023/">Garra de Esferas</a> · <a href="https://www.youtube.com/watch?v=YTzXMZ9xrV4">Hipnotizadora oficial</a>');}
 function stepsInput(id,value,max,label,min=1){return `<label><span class="label">${label}</span><span class="steps"><button type="button" data-step="${id}:-1" aria-label="Diminuir ${label}" ${value<=min?'disabled':''}>−</button><input id="${id}" data-number="${id}" aria-label="${label}" type="number" min="${min}" max="${max}" value="${value}" inputmode="numeric"><button type="button" data-step="${id}:1" aria-label="Aumentar ${label}" ${value>=max?'disabled':''}>+</button></span></label>`}
 const srcLink=(url,title)=>prose('Fonte',`<a href="${url}">${title}</a>`,'source');
-const edenSource=()=>srcLink(LAYOUT_SOURCES.eden,'Éden atual · Instrutor Ur e missões');
-const buildScope=()=>prose('Sobre a rota','Os guias de referência orientam os mapas e as etapas. As metas de atributos e a ordem dos pontos são uma adaptação do RagGuia, não uma lista oficial nem uma transcrição dos vídeos.');
-function lateGear(v){
- if(v.p===7)return v.j<10?'Mantenha a arma de Garra na transição. Depois, compare o dano da Técnica antes de investir em uma nova arma.':'Prefira equipamentos que ajudem a Técnica, não só bônus exclusivos de Garra. Conserve seus itens de sustain se o abate continuar rápido.';
- if(v.b<100)return 'O Soco-Inglês Afiado do Éden equipa na base 100. A missão de equipamento avançado começa com Ur.';
- if(v.b<105)return 'Soco-Inglês Afiado do Éden: na base 105, dá +25% de dano e −1 s de recarga da Garra. Para equipamento avançado, comece com Ur.';
- if(v.b<115)return 'O bônus da Garra já está ativo. A arma ganha outros bônus nas bases 110 e 115.';
- return 'Mantenha a soqueira enquanto mata grupos rápido. Troque pela melhora de dano ou recarga, não apenas porque liberou um mapa.';
+const rinaLabels={
+ topo:'Topo',meio:'Meio',baixo:'Baixo',armadura:'Armadura',arma:'Arma',escudo:'Escudo',capa:'Capa',sapatos:'Calçado',
+ acessorio_direito:'Acessório direito',acessorio_esquerdo:'Acessório esquerdo',
+ visual_topo:'Visual topo',visual_meio:'Visual meio',visual_baixo:'Visual baixo',visual_capa:'Visual capa',
+ sombrio_malha:'Malha sombria',sombrio_manopla:'Manopla sombria',sombrio_escudo:'Escudo sombrio',
+ sombrio_greva:'Greva sombria',sombrio_brinco:'Brinco sombrio',sombrio_colar:'Colar sombrio'
+};
+let rinaMonk='monkSpheres',rinaNovice='noviceBeginner',rinaShuraStat='main',rinaSection='progression',rinaSet='',rinaSlot='',rinaBoosterCol=1;
+const rinaSource=()=>srcLink(RINA.source,'A Inquisição · guia original de RinaQuests');
+const rinaPicker=(id,label,choices,selected)=>card('',`<div class="controls"><label style="grid-column:1/-1"><span class="label">${label}</span><select id="${id}">${choices.map(([id,text])=>`<option value="${clean(id)}" ${id===selected?'selected':''}>${clean(text)}</option>`).join('')}</select></label></div>`);
+const rinaMonkSelect=()=>rinaPicker('rina-monk','Abordagem do Monge',[['monkSpheres','Disparo de Esferas'],['monkCombo','Combo']],rinaMonk);
+const rinaNoviceSelect=()=>rinaPicker('rina-novice','Árvore de Noviço',[['noviceBeginner','Iniciante · Curar 10'],['noviceAdvanced','Avançada · Curar 3']],rinaNovice);
+const rinaStatSelect=()=>rinaPicker('rina-shura-stat','Exemplo de Shura',[['main','Atributos do Rina'],['precision','Variante de precisão']],rinaShuraStat);
+function rinaStatIndex(p){
+ return ({1:0,2:rinaMonk==='monkCombo'?2:1,4:0,5:3,6:rinaShuraStat==='precision'?5:4,7:6})[p];
 }
-function lateContent(v){
- const shura=v.p===6, band=routeBand(v.b), tip=priorityLate(v.p,v.b,v.j);
- if(view==='skills'){
-  const rows=v.seq.slice(v.j-1,v.j+4).map((x,i)=>row('Job '+(v.j+i+1)+' · '+x.name,'Nv. '+x.rank));
-  const ranks={};v.seq.slice(0,v.j-1).forEach(x=>ranks[x.name]=x.rank);
-  return [prose('Ponto deste Job',shortSkill(v.one),'skills'),...rows,
-   !rows.length?prose('Núcleo da build pronto','Os próximos pontos variam com o seu objetivo; esta rota não indica pontos sem um plano verificado.'):null,
-   shura?prose('Pré-requisito do Mestre','Reserve Combo Triplo 5. Garra 6 no Job 13; Garra 10 no Job 17.'):prose('Pré-requisito do Noviço','Aqua Benedicta 1 libera a rota de Oleum Sanctum. Técnica 5 no Job 10.'),
-   ...Object.entries(ranks).map(([name,n])=>row(name,'Nv. '+n)),
-   srcLink(shura?LAYOUT_SOURCES.skill:LAYOUT_SOURCES.holy,'Árvore de habilidades do LATAM')].filter(Boolean);
- }
- if(view==='stats')return shura?[
-   prose('VIT se o grupo te derruba','Suba VIT primeiro se morrer antes de dar o primeiro abate. HP máximo também ajuda a Garra.','priority'),
-   prose('FOR para acelerar o abate','Invista em FOR se você já aguenta o grupo e precisa de mais dano físico.'),
-   prose('DES e INT','Use DES se erra ou demora para conjurar. INT ajuda seu SP máximo; não suba só para regenerar se seu equipamento já dá conta.'),
-   prose('Sustain por abate','Seus bônus só entram quando o monstro morre. Teste grupos pequenos antes de puxar o mapa.')]:[
-   prose('POD para Técnica','É o talento que escala com a Técnica da Mão Explosiva. Priorize-o para dano.','priority'),
-   prose('Mantenha a base física','FOR, DES e VIT seguem úteis. Não precisa resetar apenas por mudar de classe.'),
-   srcLink(LAYOUT_SOURCES.patch,'Fórmulas e alcance no patch oficial')];
- if(view==='route'){
-  if(!shura)return [prose('Mudança de classe','A partir do Shura 200/70, comece em <code>/navi prt_in 249/129</code>.','priority'),prose('Encontre Einhar','O teste em Santa Capitolina começa em <code>/navi prt_monk 97/214</code> após a etapa em Prontera.'),prose('No começo da classe 4','Use Garra até liberar a Técnica; só avance o mapa quando estiver limpando os grupos com segurança.'),srcLink(LAYOUT_SOURCES.inquisidor,'Quest completa de Inquisidor'),srcLink(LAYOUT_SOURCES.patch,'Patch que atualizou a Técnica'),srcLink(LAYOUT_SOURCES.fourth,'Requisito oficial da classe 4'),buildScope(),srcLink(LAYOUT_SOURCES.videoLate,'Vídeo de referência · Shura a Inquisidor (antes do patch de outubro)')];
-  return [prose('Agora · '+band[2],band[3],'priority'),...TL.map(([lo,hi,name,desc])=>prose(`${lo}–${hi} · ${name}`,desc)),srcLink(LAYOUT_SOURCES.mid,'Mapas e diárias do 99 ao 149'),srcLink(LAYOUT_SOURCES.high,'Mapas e diárias do 149 ao 200'),srcLink(LAYOUT_SOURCES.inquisidor,'Quest de Inquisidor'),
-  prose('Equipamento avançado do Éden','Na base 100, comece com o Instrutor Ur: <code>/navi moc_para01 23/35</code>.'),edenSource(),buildScope(),srcLink(LAYOUT_SOURCES.videoEarly,'Vídeo de referência · Do zero ao Shura')];
- }
- return [prose(...tip,'priority'),shura?prose('Mapa · '+band[2],band[3]):prose('Ataque de área','Técnica da Mão Explosiva 5 cobre 11×11 no LATAM.'),prose('Próximo upgrade',lateGear(v)),prose('Próximo ponto',v.seq[v.j-1]?'Job '+(v.j+1)+' · '+shortSkill(v.seq[v.j-1]):'Núcleo da build pronto.')];
+function rinaGrid(labels,values){return '<div class="stat-grid">'+values.map((x,i)=>'<span><small>'+labels[i]+'</small><b>'+x+'</b></span>').join('')+'</div>'}
+const rinaAttributeOrder=[
+ ['Preparação','Não corra para 120 de FOR ou VIT logo no início.'],
+ ['DES 100','Primeira meta para a precisão.'],
+ ['AGI 70–75','Faixa de progressão para acelerar o combo.'],
+ ['INT 80','Aumenta a reserva de SP e ajuda contra efeitos negativos.'],
+ ['Cachecol de Schmidt','Se estiver usando o combo, priorize FOR ou VIT 125 conforme a versão do acessório.'],
+ ['VIT 120, depois FOR','Após as prioridades anteriores, complete a VIT antes de voltar à FOR.'],
+ ['VIT 130','Meta final da configuração principal do autor.']
+];
+function rinaStats(v){
+ const idx=rinaStatIndex(v.p);
+ if(idx===undefined)return [prose('Sem tabela própria','O guia descreve as missões iniciais. O primeiro exemplo de atributos é o do Noviço, no base 60 e Job 50.'),rinaSource()];
+ const [name,values]=RINA.stats[idx];
+ const pick=v.p===2?rinaMonkSelect():v.p===6?rinaStatSelect():null;
+ const rest=v.p===6?[
+  ...rinaAttributeOrder.flatMap(([title,body],i)=>[
+   v.p===6&&rinaShuraStat==='precision'&&i===6?prose('Variante de precisão','O exemplo alternativo termina com VIT 125 e AGI 69.'):prose(title,body),
+   i===1&&rinaShuraStat==='precision'?prose('SOR 60','Na variante de precisão, invista em SOR logo após fechar DES 100.'):null
+  ].filter(Boolean))
+ ]:v.p===7?[
+  card('Talentos no exemplo base 228',rinaGrid(['POD','STA','SAB','FEI','CON','CRV'],RINA.talents)),
+  prose('Meta na base 250','POD 100 e CON 97. O autor orienta fechar POD; se estiver errando muito, admite CON 30–50 antes de priorizar POD.'),
+ ]:v.p===5?[prose('Já mirando Garra de Tigre','O exemplo do Mestre leva VIT 83 antes da transição para Shura.')]:
+ v.p===2?[prose('Duas alternativas do autor','Disparo é a opção preferida do Rina para up. O exemplo de Combo tem AGI 80. Use o seletor acima para comparar.')]:
+ [prose('Alternativa com Bolas de Fogo','Para esse estilo de up, o Rina admite subir INT até cerca de 80.')];
+ return [pick,card(clean(name),rinaGrid(ATTR,values),'priority'),prose('Referência do autor','O guia dá exemplos e prioridades por fase, não uma planilha de pontos para cada nível.'),...rest,rinaSource()].filter(Boolean);
+}
+function rinaTree(title,key,note){
+ return [prose(title,note,'priority'),...RINA.trees[key].map(([n,l])=>row(n,'Nv. '+l))];
+}
+const rinaShuraOrder=()=>RINA.shuraOrder.map(([n,l],i)=>row((i+1)+'. '+n,'Nv. '+l));
+const rinaInqOrder=()=>[
+ ...RINA.inquisitorCore.map(([n,l],i)=>row((i+1)+'. '+n,'Nv. '+l)),
+ prose('3 · Trinca em paralelo','Distribua um ponto por vez entre Estigma, Toque Intercessor e Fogueira Espiritual, até o nível 5 das três.'),
+ prose('Mantras depois do núcleo','Força 5 para dano; Saúde 5 para resistência e HP; Energia 5 para precisão perfeita. O autor escolhe a ordem pelo que estiver faltando.'),
+ prose('Pontos futuros','O Rina cogita Veredicto 5 para trocar dano por recuperação em situações específicas.')
+];
+function rinaSkills(v){
+ if(v.p===0||v.p===3)return [row('Habilidades Básicas','Nv. 9'),prose('Nesta etapa','Faça o tutorial inicial e siga para Noviço. O guia não dá uma sequência ponto a ponto do Aprendiz.'),rinaSource()];
+ if(v.p===1||v.p===4)return [rinaNoviceSelect(),...rinaTree(
+  rinaNovice==='noviceBeginner'?'Noviço iniciante':'Noviço avançado',rinaNovice,'Distribuição do print do guia · 49 pontos.'
+ ),rinaSource()];
+ if(v.p===2)return [rinaMonkSelect(),...rinaTree(
+  rinaMonk==='monkCombo'?'Monge de Combo':'Monge de Esferas',rinaMonk,
+  rinaMonk==='monkCombo'?'O Rina deixa Passo Etéreo fora desta etapa para investir nos combos.':'Primeiro Disparo de Esferas 5, depois Passo Etéreo.'
+ ),rinaSource()];
+ if(v.p===5)return [
+  prose('Prioridade no Mestre','Disparo de Esferas 5 → Zen → Passo Etéreo. A árvore definitiva também usa pontos do Mestre para completar habilidades de Noviço.'),
+  ...rinaTree('Mestre · árvore definitiva','master','52 pontos no Mestre + 17 no Noviço.'),
+  ...rinaTree('Noviço · complemento definitivo','noviciateFinal','66 ao todo: 49 do Noviço e 17 reaproveitados do Mestre.'),rinaSource()
+ ];
+ if(v.p===6)return [
+  prose('Ordem de progressão do Rina','São metas em sequência. O original não fixa o Job exato para cada ponto e a lista pressupõe os pré-requisitos da árvore.','priority'),
+  ...rinaShuraOrder(),...rinaTree('Shura · árvore de referência','shura','56 de 69 pontos. O guia não fixa o destino dos pontos restantes.'),rinaSource()
+ ];
+ return [prose('Fogueira Espiritual','A Técnica entra no nível 1 para gerar AP; não é o golpe principal desta build.','priority'),...rinaInqOrder(),
+  ...rinaTree('Inquisidor · árvore de referência','inquisitor','Exemplo do autor no Job 45: 44 pontos usados.'),rinaSource()];
+}
+const rinaCombos={
+ 2:[['Esferas','Use Disparo 5 como ataque principal no caminho de Esferas. A alternativa de Combo fica disponível em Atributos e Habilidades.']],
+ 5:[['Mestre','Zen repõe as esferas para o Disparo. O guia mantém Passo Etéreo como opção de mobilidade.']],
+ 6:[['Combo de Garra','Punho do Dragão → Ruína → Garra de Tigre.'],['Ciclo com Combo Rápido','Combo Rápido → Punho do Dragão → Ruína → Garra de Tigre.'],['SP','Dragão Ascendente 10 habilita 15 esferas. Use Absorção Espiritual → Zen entre os ciclos, como faz o autor.'],['Buff principal de Garra','Chakra do Vigor. Não o substitua por Chakra da Fúria quando quiser o bônus de Garra.'],['Recuperação de HP','Escudo da Realeza para Aegis Domini. Semente ou Fruto de Yggdrasil ficam para situações de aperto.']],
+ 7:[['Prepare a Fogueira','Gere AP com Técnica da Mão Explosiva e ative Auréola do Poder → Juiz → Chamas. Tenha Dragão Ascendente e 15 esferas ativos.'],['Combo principal','Estigma → Toque Intercessor → Fogueira Espiritual.'],['Para gerar AP','Técnica da Mão Explosiva → Estigma → Toque Intercessor → Fogueira Espiritual.'],['Dano concentrado','Combo Rápido → Estigma → Toque Intercessor → Fogueira Espiritual.'],['Alternativa de recuperação','Estigma → Toque Intercessor → Veredicto. Para SP entre as ações: Absorção Espiritual → Zen.']]
+};
+function rinaProgress(v,short=false){
+ const common=({0:['Aprendiz','Faça as missões iniciais na Academia Criatura. Para virar Noviço, siga para a igreja de Prontera.'],
+ 1:['Noviço','Busque o Job 50 antes de virar Monge. O autor oferece a missão normal ou o atalho de 4 Miau-Miau.'],
+ 2:['Monge','O autor prefere Disparo de Esferas 5 para upar; Combo é a alternativa. Aproveite Éden e Sociedade de Monstros até o 99 e guarde o set para o renascimento.'],
+ 3:['Aprendiz T.','Volte à linha de Noviço depois de renascer em Juno. Reaproveite os equipamentos iniciais.'],
+ 4:['Noviço T.','Retorne pelo caminho de Juno ao NPC de Mestre após avançar como Noviço T.'],
+ 5:['Mestre','Disparo de Esferas 5 → Zen → Passo Etéreo. Prepare os atributos e a árvore definitiva para o Shura.'],
+ 6:['Shura','Abra a progressão com Ruína 3, Dragão Ascendente 10 e Absorção Espiritual, nessa ordem de prioridade.'],
+ 7:['Inquisidor de Fogueira','O primeiro alvo é Técnica 1; depois Auréola das Chamas 5 e as três habilidades do combo subindo em paralelo.']})[v.p];
+ const combos=(rinaCombos[v.p]||[]).map(([a,b])=>prose(a,b));
+ const rest=v.p===0?[srcLink('https://youtu.be/LfSKtI3tYKQ','Vídeo do Rina · primeiros passos')]:
+  v.p===1?[srcLink('https://browiki.org/wiki/Mudan%C3%A7a_de_Classe:_Monges','Quest de Monge indicada pelo autor')]:
+  v.p===6?[srcLink('https://www.youtube.com/watch?v=CSGO74kqIaY&t=534s','Rina · Shura, habilidades e execução (8:54)')]:
+  v.p===7?[srcLink('https://www.youtube.com/watch?v=j66_xzr_XZs','Rina · Fogueira Espiritual')]:[];
+ return [prose(...common,'priority'),...combos,...rest,
+  !short?prose('Escopo da rota','Esta é a progressão descrita no original. Onde o Rina não define mapas ou pontos por nível, o app não completa com outra rota.'):null,
+  rinaSource()].filter(Boolean);
+}
+function rinaGearRows(slot,entries){
+ return entries.flatMap((item,i)=>[
+  prose(clean(rinaLabels[slot])+(i?' · alternativa '+i:''),clean([item.refine,item.name,item.grade].filter(Boolean).join(' ')),i?'':'priority'),
+  ...(item.cards?.map(x=>prose('Carta',clean(x)))||[]),
+  ...(item.enchants?.map(x=>prose('Encanto',clean(x)))||[])
+ ]);
+}
+function rinaGear(v){
+ if(v.p<6)return [
+  prose('Primeiro set F2P','Faça as quests do Éden; pegue a missão da Vila dos Porings nas placas da Liga dos Desbravadores antes de entrar.','priority'),
+  prose('Equipamentos de início','Chapéu do Éden I · Cenourinha · Uniforme do Éden II · Maça do Éden I · Capa do Éden I · Botas do Éden II.'),
+  prose('Alternativa com Cash','No caminho mostrado pelo Rina: Maça Aprimorável +7; Ferramentas Agrícolas como opção de sustento. O original também descreve as alternativas de Impacto Explosivo, EXP e Bolas de Fogo.'),
+  prose('Na segunda classe','Reaproveite o Éden. Guarde os equipamentos iniciais para o segundo up, após renascer.'),
+  rinaSource()
+ ];
+ const set=RINA.sets.find(x=>x.id===rinaSet)||RINA.sets.find(x=>x.id===(v.p===7?'gsinqatual':'gsf2pinicial'));
+ const slots=set.items.map(([id])=>[id,rinaLabels[id]]);
+ const active=rinaSlot&&slots.some(([id])=>id===rinaSlot)?rinaSlot:slots[0][0];
+ return [
+  rinaPicker('rina-set','Set do guia',RINA.sets.map(x=>[x.id,x.label]),set.id),
+  rinaPicker('rina-slot','Posição do equipamento',slots,active),
+  ...rinaGearRows(active,set.items.find(([id])=>id===active)[1]),
+  prose('F2P · caixas 100 / 110 / 120','Base 100: conjunto e cupom. Na 110: refinador da arma inicial +7. Na 120: sombrios iniciais; o autor usa +4 em cada peça.'),
+  prose('Nobre · Banquete Real','10 Marcas de Honra · <code>/navi prt_cas 165/260</code>.'),
+  prose('Ilustre · Terra Gloria','10 Brasões de Honra · <code>/navi rebel_in 99/51</code>. É uma etapa opcional no roteiro do autor.'),
+  prose('Grácil · Ilusión','20 Chips Misteriosos · <code>/navi sp_cor 136/156</code>.'),
+  rinaSource()
+ ];
+}
+function rinaRoute(v){
+ const choose=rinaPicker('rina-section','Seção de A Inquisição',[
+  ['progression','Etapas e combos'],['equipment','Equipamentos e cartas'],['booster','Planilha Booster do Rina'],['extras','Extras e vídeos']
+ ],rinaSection);
+ if(rinaSection==='equipment')return [choose,...rinaGear(v)];
+ if(rinaSection==='booster')return [choose,rinaPicker('rina-booster-col','Coluna da planilha',[
+  ['1','F2P até 129'],['2','F2P 130+'],['3','Baixo custo'],['4','Cartas iniciais'],['5','Cartas avançadas']
+ ],String(rinaBoosterCol)),...RINA.booster.filter(x=>x[rinaBoosterCol]&&x[rinaBoosterCol]!=='-').map(x=>prose(clean(x[0]),clean(x[rinaBoosterCol]))),
+  srcLink(RINA.sheet,'Planilha original: Shura Booster')];
+ if(rinaSection==='extras')return [choose,
+  prose('Precisão perfeita','O autor usa um set de troca: Cachecol Físico + Brasão de Schmidt FOR, Traje de Freeoni, Vembrassa Ilusional e Manto Branco Físico. Ele completa com Ovo de Patinho e Mantra da Energia.'),
+  srcLink('https://youtu.be/LfSKtI3tYKQ','Rina · início no LATAM'),
+  srcLink('https://www.youtube.com/watch?v=CSGO74kqIaY&t=534s','Rina · Shura, habilidades e combo (8:54)'),
+  srcLink('https://www.youtube.com/watch?v=j66_xzr_XZs&t=702s','Rina · Fogueira, atributos e talentos (11:42)'),
+  srcLink('https://www.youtube.com/watch?v=WPqfmnpPR5I&t=484s','Rina · Inquisidor custo-benefício, equipamentos (8:04)'),
+  srcLink('https://www.youtube.com/watch?v=xfPMVy-X2Yk','Rina · Inquisidor F2P em Amicitia'),
+  srcLink(RINA.mirror,'Índice, tabelas e visualização do MeuRag'),rinaSource()];
+ return [choose,...rinaProgress(v)];
 }
 const classPalette=['#8999b8','#77c7ad','#81afda','#aa9be0','#76c8d4','#d8aa70','#e8866b','#dca3ec'];
 function portrait(p){
@@ -440,36 +446,16 @@ function content(){
   card('',`<div class="controls">${stepsInput('base',v.b,s.max,'Nível base',s.min)}${stepsInput('job',v.j,s.job,'Job')}</div>`),
   prose('Progresso',saveOk?'Os níveis ficam salvos neste aparelho.':'O aparelho não permitiu salvar.'),
   state.booster?prose('Booster','A edição anterior do Nidhogg começava como Aprendiz T. Confirme as regras da próxima edição.'):null].filter(Boolean);
- }else if(v.p>=6){
-  label=({now:'Seu próximo passo',stats:'Atributos e talentos',skills:'Plano de habilidades',route:'Rota e mapas'})[view];tag=CNAME[v.p];body=lateContent(v);
- }else if(view==='stats'&&draft){
-  label='Meus atributos';tag='Sem bônus';
-  extra='<button type="button" data-act="save-edit">Salvar</button>';
-  body=[card('',`<div class="edit">${draft.map((x,i)=>`<label><span class="label">${ATTR[i]}</span><input data-attr="${i}" type="number" min="1" max="99" inputmode="numeric" value="${x}" aria-label="${ATTR[i]} base"></label>`).join('')}</div>`),prose('Use os valores base','Copie os números à esquerda do sinal de + na janela do jogo.'),card('',`<button data-act="ideal">Usar guia ideal</button> <button data-act="cancel-edit">Voltar</button>`)];
  }else if(view==='stats'){
-  label='Atributos';tag='Base '+v.b;extra='<button type="button" data-act="edit">Meus valores</button>';
-  body=[card('Meta neste nível',statGrid(v.r.a)),prose('Onde investir',statLine(v),v.r.remaining<0?'warn':''),prose('Reserva de pontos',v.r.remaining<0?'Revise os atributos informados.':v.r.remaining+' pontos restantes após a meta.')];
-  if(v.r.remaining>=0)body.push(...projected(v.p,v.b,v.act,v.style).map(n=>prose('Base '+n.n,stepLine(n.delta)||'Guarde os pontos.')));
+  label='Atributos';tag=CNAME[v.p];body=rinaStats(v);
  }else if(view==='skills'){
-  label='Habilidades';tag='Job '+v.j;
-  const sequence=activeSeq(v.style,v.p);
-  body=[prose('Ponto deste job',shortSkill(v.one),'skills'),...upcoming(v.p,v.j,v.style).map(x=>row('Job '+x.job+' · '+clean(x.name),'Nv. '+x.rank))];
-  if(v.j>1)body.push(prose('Distribuição acumulada','Distribuição sugerida até o job '+v.j+'.'),...Object.entries(skillRanks(v.p,v.j,v.style)).map(([name,n])=>row(clean(name),'Nv. '+n)));
-  if(v.j>=sequence.length+1)body.push(prose('Etapa concluída','Você chegou ao job máximo desta classe.'));
+  label='Habilidades';tag=CNAME[v.p];body=rinaSkills(v);
  }else if(view==='route'){
-  label='Rota e equipamentos';tag=CNAME[v.p];
-  body=[prose('Onde upar',zone(v),'priority'),prose('Próxima arma',gear(v)),prose('Checkpoint da classe',transition(v)),
-  v.p===5?prose('Prepare o Shura','Leve Combo Triplo 5; na classe 3 ele libera Punho do Dragão. Guarde Aqua Benedicta 1 do Noviço para o Inquisidor.'):null,
-  state.booster?prose('Atalho Booster','O evento anterior começava como Aprendiz T. Lenore oferecia trocas de classe e caçadas com o Sino. As regras da próxima edição podem mudar.'):null,
-  srcLink(LAYOUT_SOURCES.early,'Rota de up do 1 ao 99'),edenSource(),buildScope(),srcLink(LAYOUT_SOURCES.videoEarly,'Vídeo de referência · Do zero ao Shura'),
-  v.p===5?srcLink(LAYOUT_SOURCES.shura,'Quest de Shura'):null,
-  state.booster?prose('Consulta offline','<a href="#booster">Abrir caçadas, caixas e trocas do Booster</a>'):null,
-  state.booster?srcLink(LAYOUT_SOURCES.booster,'Regulamento oficial da edição anterior'):null].filter(Boolean);
+  label='Rota do Rina';tag=CNAME[v.p];body=rinaRoute(v);
  }else{
-  label='Seu próximo passo';tag=CNAME[v.p];
-  body=[prose(v.p===5&&v.b===99&&v.j===70?'Troque de classe':'Próximo marco',transition(v),'priority'),prose('Mapa recomendado',zone(v)),prose('Habilidade · Job '+v.j,shortSkill(v.one),'skills'),prose('Atributos · Base '+v.b,statLine(v)),prose('Próximo upgrade',gear(v))];
+  label='Seu próximo passo';tag=CNAME[v.p];body=rinaProgress(v,true);
  }
- $('screen-head').innerHTML=`<div class="screen-heading">${active&&!boost&&view==='now'?portrait(v.p):''}<div class="heading-copy"><h2 id="screen-title">${label}</h2>${active&&view==='now'?'<p class="guide-meta">'+(boost?'Nidhogg · Referência offline':'Nidhogg · Rota de evolução')+'</p>':''}</div></div>${extra||`<span class="badge">${tag}</span>`}`;
+ $('screen-head').innerHTML=`<div class="screen-heading">${active&&!boost&&view==='now'?portrait(v.p):''}<div class="heading-copy"><h2 id="screen-title">${label}</h2>${active&&view==='now'?'<p class="guide-meta">'+(boost?'Nidhogg · Referência offline':'Nidhogg · Guia do RinaQuests')+'</p>':''}</div></div>${extra||`<span class="badge">${tag}</span>`}`;
  return body;
 }
 // Fit semantic cards into the actual viewport; fixed controls don't consume the reading area.
@@ -491,7 +477,7 @@ function render(reset=false){
  pages=partition(items,vp.clientHeight,x=>{m.innerHTML=x.join('');return m.offsetHeight});
  m.remove();fitSize=viewportSize();showPage();
 }
-function changeView(v){if(view==='character'&&v==='character')v=previousView;else if(v==='character')previousView=view;view=v;draft=null;render(true)}
+function changeView(v){if(view==='character'&&v==='character')v=previousView;else if(v==='character')previousView=view;view=v;render(true)}
 function step(id,n){
  const p=state.phase, value=levelValue(id,n,p);
  const values=id==='base'?state.bases:state.jobs,i=id==='base'?stateSlot(p):p;
@@ -522,10 +508,6 @@ document.addEventListener('click',e=>{
   render();return;
  }
  if(b.dataset.act==='booster-follow'){boosterLevel=null;render(true);return}
- if(b.dataset.act==='edit'){draft=[...(actual()||ZERO())];render(true)}
- if(b.dataset.act==='save-edit'){setActual(draft);draft=null;persist();render(true)}
- if(b.dataset.act==='ideal'){setActual(null);draft=null;persist();render(true)}
- if(b.dataset.act==='cancel-edit'){draft=null;render(true)}
  if(b.dataset.act==='backup'){backupMessage='';changeView('backup')}
  if(b.dataset.act==='back-library'){backupMessage='';changeView('now')}
  if(b.dataset.act==='legacy-update'){backupMessage='Nesta versão, feche e reabra o app com internet. O novo APK permite baixar pelo botão.';render();page=pages.length-1;showPage()}
@@ -536,10 +518,16 @@ document.addEventListener('click',e=>{
  }
  if(b.dataset.act==='restore-progress'){backupMessage=restoreCode($('import-code').value)?'Progresso restaurado.':'Código inválido ou armazenamento indisponível.';render(true)}
 });
-document.addEventListener('input',e=>{const n=e.target;if(n.dataset.attr!==undefined&&draft&&n.value)draft[+n.dataset.attr]=clamp(n.value,1,99)});
 document.addEventListener('change',e=>{
  const n=e.target;
  if(n.id==='booster-category'){boosterSection=n.value;render(true);return}
+ if(n.id==='rina-monk'){rinaMonk=n.value;render(true);return}
+ if(n.id==='rina-novice'){rinaNovice=n.value;render(true);return}
+ if(n.id==='rina-shura-stat'){rinaShuraStat=n.value;render(true);return}
+ if(n.id==='rina-section'){rinaSection=n.value;render(true);return}
+ if(n.id==='rina-set'){rinaSet=n.value;rinaSlot='';render(true);return}
+ if(n.id==='rina-slot'){rinaSlot=n.value;render(true);return}
+ if(n.id==='rina-booster-col'){rinaBoosterCol=Number(n.value);render(true);return}
  if(n.dataset.number==='boosterBase'){
   if(n.value)boosterLevel=clamp(n.value,1,250);
   n.value=boosterBase(snapshot());
@@ -550,7 +538,7 @@ document.addEventListener('change',e=>{
   return;
  }
  if(n.dataset.number){commitLevel(n);return}
- if(n.id==='phase')state.phase=clamp(n.value,0,7);
+ if(n.id==='phase'){state.phase=clamp(n.value,0,7);rinaSet='';rinaSlot='';}
  else if(n.id==='journey'){
   state.booster=n.value==='booster';
   if(state.booster&&state.phase===0&&state.jobs[0]===1&&state.bases[0]===1)state.phase=3;
@@ -567,6 +555,6 @@ function resized(){
  });
 }
 document.addEventListener('focusout',()=>setTimeout(resized,0));window.addEventListener('resize',resized);window.visualViewport?.addEventListener('resize',resized);
-window.addEventListener('hashchange',()=>{view='now';draft=null;render(true)});
+window.addEventListener('hashchange',()=>{view='now';render(true)});
 render(true);
 </script></body></html>
