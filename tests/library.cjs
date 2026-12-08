@@ -72,3 +72,16 @@ a.equal(levelValue('base','',6),null);a.equal(levelValue('base','250',6),200);
 a.equal(levelValue('job','0',7),1);a.equal(levelValue('job','999',7),50);
 `,{a,btoa,atob});
 console.log('OK: migração, validação do backup, falha de armazenamento e limites por classe.');
+const booster=html.match(/<script id="booster-data">([\s\S]*?)<\/script>/)[1];
+vm.runInNewContext(booster+`
+const levels=x=>x.map(row=>row[0]).join(',');
+a.equal(levels(BOOSTER.boxes),'1,15,30,45,60,75,90,100,115,130,145,160,175,190,200');
+a.equal(levels(BOOSTER.hunts),'1,11,20,35,50,65,80,85,99,115,130,145,160,175,190');
+a.equal(boosterUnlocked(BOOSTER.hunts,100)[0],99);
+a.equal(boosterNext(BOOSTER.hunts,100)[0],115);
+a.ok(boosterUnlocked(BOOSTER.boxes,100)[1].includes('Ticket de Armas de Apoio'));
+a.equal(boosterNext(BOOSTER.boxes,200),undefined);
+a.equal(BOOSTER.coins.length,16);a.equal(BOOSTER.gear.length,13);
+a.equal(BOOSTER.illusion.length,5);a.equal(BOOSTER.resets.at(-1),1000000);
+`,{a});
+console.log('OK: caixas, caçadas, custos e equipamentos da edição arquivada do Booster.');

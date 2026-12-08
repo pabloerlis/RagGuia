@@ -23,12 +23,15 @@ const key='ragguia-progress-novica-monja-v1';
    await el.fill(value);await el.press('Tab');
   }
   async function verifyPages(){
+   const all=[];
    do{
     const dims=await p.evaluate(()=>{const v=document.querySelector('#viewport');const f=document.querySelector('#flow');return [f.offsetHeight,v.clientHeight,document.documentElement.scrollHeight,innerHeight]});
     a.ok(dims[0]<=dims[1]+1,`${width}x${height} ${dims} ${await p.locator('#flow').innerText()}`);
+    all.push(await p.locator('#flow').innerText());
     a.ok(dims[2]<=dims[3]);if(await p.locator('#next').isDisabled())break;
     await p.locator('#next').click();
    }while(true);
+   return all.join('\n');
   }
   await p.locator('#open-levels').click();
   await p.locator('#phase').selectOption('6');
@@ -57,8 +60,32 @@ const key='ragguia-progress-novica-monja-v1';
    finally{Storage.prototype.setItem=hide}
   }),true);
   a.equal(JSON.parse(await p.evaluate(k=>localStorage.getItem(k),key)).phase,7);
+  await p.context().setOffline(true);
+  await p.locator('#library-home').click();
+  await p.getByRole('link',{name:'Booster',exact:true}).click();
+  await p.getByRole('tab',{name:'Início',exact:true}).waitFor();
+  a.match(await verifyPages(),/17.03 a 13.04.2026/);
+  await p.locator('#open-levels').click();
+  await edit('#boosterBase','100');
+  await p.getByRole('tab',{name:'Caixas',exact:true}).click();
+  const boxes=await p.locator('#flow').innerText();
+  a.match(boxes,/Última caixa liberada: 100/);
+  a.match(await verifyPages(),/Recompensa de Apoio 2026/);
+  await p.getByRole('tab',{name:'Caçadas',exact:true}).click();
+  a.match(await p.locator('#flow').innerText(),/base 99/);
+  a.match(await verifyPages(),/Geodoliant/);
+  const trade=p.getByRole('tab',{name:'Trocas',exact:true});
+  for(const [category,match] of [['coins',/20 moedas/],['zento',/Rabo-de-Gato/],['class',/Soqueira de Apoio Espiritual/],['illusion',/sp_cor 98\/136/],['cosmetic',/1.000.000/]]){
+   await trade.click();
+   await p.locator('#booster-category').selectOption(category);
+   a.match(await verifyPages(),match);
+  }
+  await p.locator('#library-home').click();
+  await p.getByRole('link',{name:'Abrir guia'}).click();
+  await p.getByRole('tab',{name:'Agora',exact:true}).waitFor();
+  a.equal(await p.locator('#level-pill').textContent(),'200 / 10');
   a.equal(net.filter(x=>!x.startsWith(url)).length,0);
-  a.deepEqual(errors,[]);console.log(width+'x'+height+': nível, Job, guia único, retrato, páginas, migração e backup OK');
+  a.deepEqual(errors,[]);console.log(width+'x'+height+': nível, Job, guia único, retrato, páginas, migração, backup e Booster offline OK');
   await p.close();
  }
  await browser.close();

@@ -4,6 +4,7 @@ Aplicativo Android de guias e progressão para Ragnarok Online LATAM. Projeto de
 
 - A biblioteca tem uma rota única do Aprendiz ao Inquisidor: Esferas no Mestre, Garra de Tigre no Shura, Técnica da Mão Explosiva no Inquisidor.
 - As abas Agora, Atributos, Habilidades e Rota mudam conforme classe, Base e Job. É possível marcar o caminho normal ou consultar o atalho da edição anterior do Booster. A rota é paginada para não exigir rolagem.
+- O catálogo **Booster** da biblioteca consulta a edição encerrada do Nidhogg: regras, caçadas, caixas, trocas, armas por classe, Ilusión, visuais e reset. O nível de consulta não altera o progresso do personagem.
 - Links antigos do guia e níveis já salvos continuam válidos. As recomendações do Shura e do Inquisidor estão limitadas ao núcleo da build; os pontos opcionais ficam a critério do jogador.
 - O APK usa Android WebView e inclui uma cópia offline. O RagGuia Offline abre a cópia local e só consulta este repositório quando você toca em **Buscar atualização**. A cópia baixada fica disponível offline. Se uma atualização falhar, o guia anterior fica intacto. Retratos são vetores incorporados, sem download separado.
 - O progresso fica no dispositivo, separado da versão web privada. Nenhum dado de personagem ou credencial é enviado ao GitHub.

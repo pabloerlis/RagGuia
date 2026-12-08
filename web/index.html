@@ -101,6 +101,74 @@ function priorityLate(p,b,j){
  return ['Limpe grupos com Garra de Tigre','Use Ruína → Garra. Se demorar para matar ou tomar muito dano, reduza o tamanho do grupo ou volte um mapa.'];
 }
 </script>
+<script id="booster-data">
+// Catálogo factual da edição encerrada, não configuração do próximo evento.
+const BOOSTER={
+ period:'17/03 a 13/04/2026',
+ official:'https://ro.gnjoyamericas.com/pt/news/notice/281',
+ notice:'https://ro.gnjoyamericas.com/pt/news/notice/288',
+ archive:'https://ragnaplace.com/pt/ro/wiki/browiki/Evento_de_Evolu%C3%A7%C3%A3o',
+ request:'https://ro.gnjoyamericas.com/pt/event/servermergebooster/booster',
+ boxes:[
+  [1,['Sino de Apoio','Baú Vanguardista','Capuz de Coelhinho Carinhoso (visual)','Mochila Estudantil Vermelha (visual)','Ticket de Arma Metálica']],
+  [15,[]],[30,['Refinador de Arma Metálica']],[45,[]],[60,['Caixa de Sombrios Transcendentes']],[75,[]],[90,[]],
+  [100,['Tiara de Rideword','Ticket de Armas de Apoio','Ticket de Armadura de Apoio','Passe do Episódio 16']],
+  [115,['Refinador de Apoio +9','Refinador de Armadura de Apoio']],[130,[]],[145,['Refinador de Apoio +11']],[160,[]],
+  [175,['Refinador de Apoio +13']],[190,[]],[200,['Recompensa de Apoio 2026']]
+ ],
+ hunts:[
+  [1,'',[[10,'Fabre']]],
+  [11,'',[[10,'Esporo'],[10,'Jiboia'],[10,'Rabo-de-Verme']]],
+  [20,'',[[30,'Besouro-Ladrão Fêmea'],[30,'Besouro-Ladrão Macho'],[20,'Esporo Venenoso']]],
+  [35,'',[[30,'Martin'],[30,'Esqueleto Operário'],[10,'Giearth']]],
+  [50,'',[[30,'Peixe-Espada'],[30,'Tritão'],[30,'Strouf']]],
+  [65,'',[[30,'Munak'],[30,'Bongun'],[40,'Sohee']]],
+  [80,'',[[20,'Relógio'],[20,'Punk'],[20,'Rideword']]],
+  [85,'',[[20,'Batedor'],[30,'Congelador'],[30,'Aquecedor']]],
+  [99,'Juperos / Caverna de Gelo',[[30,'Água'],[30,'Médio'],[30,'Amorfo']],115],
+  [115,'Campo de Malaya / Invasão ao Aeroplano',[[30,'Terra'],[30,'Grande'],[30,'Humanoide']],130],
+  [130,'Fenda Dimensional / Túnel Kamidal / Monte Kamidal (2)',[[30,'Sombrio'],[30,'Pequeno'],[30,'Inseto']],145],
+  [145,'Torre de Bifröst / Torre Distorcida / Prisão de Prontera',[[30,'Terra'],[30,'Médio'],[30,'Pequeno']],160],
+  [160,'',[[60,'Despertador'],[1,'Visconde Coruja'],[1,'Marquês Coruja']]],
+  [175,'',[[20,'Xamã do Gelo'],[20,'Xamã do Fogo'],[20,'Raydric Poluto']]],
+  [190,'',[[10,'Porcellio Albino'],[20,'Garimpeiros'],[10,'Geodoliant']]]
+ ],
+ coins:[
+  [1,'Ticket de Arma Metálica'],[5,'Refinador de Arma Metálica'],[20,'Ticket de Armadura de Apoio'],
+  [20,'Ticket de Armas de Apoio'],[20,'Refinador de Apoio +9'],[20,'Refinador de Apoio +11'],
+  [20,'Refinador de Apoio +13'],[20,'Refinador de Armadura de Apoio'],[20,'Poções de Vida (20)'],
+  [20,'Caixa de Defesa (20)'],[1,'Poção Menor de Mana'],[1,'Elixir Rubro'],[1,'Bolinho Divino'],
+  [1,'Poção Ilimitada'],[1,'Poção Infinita'],[1,'Passaporte']
+ ],
+ metallic:['Sabre','Pique','Mangual','Machado','Punhal','Livro','Cajado','Katar','Arco','Revólver','Huuma','Rabo-de-Gato'],
+ armor:['Física','Distante','Elemental','Mágica'],
+ shadows:['Malha Sombria de Apoio','Escudo Sombrio de Apoio','Greva Sombria de Apoio','Brinco Sombrio de Apoio','Colar Sombrio de Apoio','Manopla Sombria de Apoio Classe'],
+ gear:[
+  ['Shura',['Soqueira de Apoio Espiritual','Punho de Apoio Corporal'],'Corporal'],
+  ['Guardião Real',['Lança de Apoio Hoplita','Espada de Apoio Divino'],'Real'],
+  ['Bioquímico',['Clava de Apoio Químico','Espada de Apoio Botânico'],'Químico'],
+  ['Arcebispo',['Cajado de Apoio Exorcista','Maça de Apoio Divino'],'Divino'],
+  ['Musa / Trovador',['Violino de Apoio Musical','Chicote de Apoio Musical','Arco de Apoio Temporal'],'Musical'],
+  ['Cavaleiro Rúnico',['Espada de Apoio Crítico','Lança de Apoio Draconiano'],'Rúnico'],
+  ['Arcano',['Báculo de Apoio Místico','Báculo de Apoio Mágico'],'Arcano'],
+  ['Feiticeiro',['Livro de Apoio Mágico','Cetro de Apoio Elemental'],'Mágico'],
+  ['Sentinela',['Arco de Apoio de Elite','Arco de Apoio Certeiro'],'Certeiro'],
+  ['Mecânico',['Machado de Apoio Corporal','Maça de Apoio Mecânico'],'Mecânico'],
+  ['Sicário',['Katar de Apoio Crítico','Katar de Apoio Corporal'],'Mortal'],
+  ['Renegado',['Arco de Apoio Triplo','Adaga de Apoio Versátil'],'Sinistro'],
+  ['Invocador',['Cauda de Gato de Apoio Florestal','Cauda de Gato de Apoio Animal'],'Doram']
+ ],
+ illusion:[
+  ['Armadura','Colete Ilusión A','Colete Ilusión B'],['Capa','Motor Ilusión A','Motor Ilusión B'],['Calçado','Perna Ilusión A','Perna Ilusión B'],
+  ['Acessório direito','Turbina Ilusión A','Soquete Ilusión A'],['Acessório esquerdo','Turbina Ilusión B','Soquete Ilusión B']
+ ],
+ modules:[['N · Normal',10],['S · Singular',30],['U · Único',50]],
+ visuals:[['Topo',10],['Meio',10],['Baixo',10],['Capa',30]],
+ resets:[0,10000,20000,40000,80000,160000,320000,640000,1000000]
+};
+const boosterUnlocked=(table,level)=>table.filter(row=>row[0]<=level).at(-1);
+const boosterNext=(table,level)=>table.find(row=>row[0]>level);
+</script>
 <script id="progress">
 const K='ragguia-progress-novica-monja-v1';
 const clamp=(n,min,max)=>Math.max(min,Math.min(max,Math.trunc(Number(n)||min)));
@@ -252,12 +320,97 @@ function portrait(p){
  const emblem=p<3?'<path d="M22 38h20m-10-7v14" stroke="currentColor" stroke-width="3"/>':p<6?'<circle cx="32" cy="39" r="5" fill="currentColor"/>':p===6?'<path d="M25 43l7-14 7 14z" fill="currentColor"/>':'<path d="M32 28l3 7 7 4-7 3-3 7-3-7-7-3 7-4z" fill="currentColor"/>';
  return `<svg class="avatar" aria-hidden="true" viewBox="0 0 64 64" style="color:${color}" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="62" height="62" rx="14" fill="#17242e" stroke="currentColor"/><circle cx="32" cy="27" r="18" fill="currentColor" opacity=".22"/><path d="M12 56c0-15 8-24 20-24s20 9 20 24" fill="currentColor" opacity=".77"/><path d="M19 31l-1-10c0-8 6-13 14-13s14 5 14 13l-1 10-13 11z" fill="#212f3c" stroke="currentColor" stroke-width="2"/><path d="M23 23l9-5 9 5-2 9-7 6-7-6z" fill="#f5cda7"/><path d="M25 26h4m6 0h4" stroke="#262c38" stroke-width="2" stroke-linecap="round"/>${emblem}</svg>`;
 }
+const onBooster=()=>location.hash==='#booster';
+const normalTabs=['Agora','Atributos','Habilidades','Rota'];
+const boosterTabs=['Início','Caçadas','Caixas','Trocas'];
+const boosterSections=[['coins','Moedas da Lenore'],['zento','Tickets e sombrios'],['class','Armas por classe'],['illusion','Ilusión'],['cosmetic','Visuais e reset']];
+let boosterLevel=null,boosterSection='coins';
+const boosterBase=v=>boosterLevel??v.b;
+const bLink=(url,label)=>'<a href="'+url+'">'+label+'</a>';
+const bCard=(title,parts,cls='')=>prose(title,parts.join('<br>'),cls);
+function boosterShop(){
+ const pick=card('', '<div class="controls"><label style="grid-column:1/-1"><span class="label">Categoria</span><select id="booster-category">'+boosterSections.map(([id,label])=>'<option value="'+id+'" '+(id===boosterSection?'selected':'')+'>'+label+'</option>').join('')+'</select></label></div>');
+ let result=[];
+ if(boosterSection==='coins')result=[
+  prose('Moedas de Apoio','Consulte as trocas na Lenore ou fale com Zento: <code>/navi prontera 166/300</code>. Os tickets da caixa 100 não precisam ser comprados.','priority'),
+  ...BOOSTER.coins.map(([price,item])=>row(item,price+(price===1?' moeda':' moedas')))
+ ];
+ if(boosterSection==='zento')result=[
+  prose('Loja de Zento','Leve tickets e moedas para <code>/navi prontera 166/300</code>.','priority'),
+  prose('Armas iniciais','Cada opção custa um Ticket de Arma Metálica.'),
+  ...BOOSTER.metallic.map(type=>row(type+' Metálico','1 ticket')),
+  prose('Armaduras de Apoio','Cada caixa custa um Ticket de Armadura de Apoio.'),
+  ...BOOSTER.armor.map(type=>row('Caixa '+type+' de Apoio','1 ticket')),
+  ...BOOSTER.shadows.map(item=>row(item,'15 moedas'))
+ ];
+ if(boosterSection==='class')result=[
+  prose('Armas de classe','Troque um Ticket de Armas de Apoio com Zento. A lista mostra as armas e a manopla de cada classe.','priority'),
+  ...BOOSTER.gear.map(([name,weapons,glove])=>bCard(name,[...weapons,'Manopla Sombria de Apoio '+glove])),
+  prose('Bônus da arma','A loja também oferecia aprimoramentos físicos ou mágicos com bônus aleatórios para armas de apoio.')
+ ];
+ if(boosterSection==='illusion')result=[
+  prose('Equipamento Ilusión','Com Zento, em Prontera, cada peça custa 10 moedas; o refinador Ilusión +10 custa 20.','priority'),
+  ...BOOSTER.illusion.map(([slot,a,b])=>bCard(slot,['(Apoio) '+a,'(Apoio) '+b])),
+  prose('Encantamento · RS26-1','Use <code>/navi sp_cor 98/136</code>. Os itens de apoio não aceitam módulos L.'),
+  ...BOOSTER.modules.map(([name,cost])=>row(name,cost+' moedas'))
+ ];
+ if(boosterSection==='cosmetic')result=[
+  prose('Visuais · Aives San Laurein','Escolha as pedras visuais e leve suas moedas a <code>/navi malangdo 152/133</code>.','priority'),
+  ...BOOSTER.visuals.map(([slot,cost])=>row(slot,cost+' moedas')),
+  prose('Reset · Rezy Tah Dorah','Para o personagem do evento, o NPC reseta atributos e habilidades. No guia anterior, os usos podiam ser repetidos: <code>/navi prontera 168/300</code>.'),
+  ...BOOSTER.resets.map((cost,i)=>row(i===8?'9º uso em diante':(i+1)+'º uso',cost?cost.toLocaleString('pt-BR')+' z':'Grátis'))
+ ];
+ return [pick,...result];
+}
+function boosterContent(v){
+ const base=boosterBase(v);
+ if(view==='character'){
+  return [card('', '<div class="controls">'+stepsInput('boosterBase',base,250,'Base da consulta')+'</div>'),
+   prose('Consulta separada','Este nível só filtra o Booster. Ele não muda o personagem salvo na rota normal.'),
+   card('', '<button type="button" data-act="booster-follow">Usar nível do personagem</button>')];
+ }
+ if(view==='route')return boosterShop();
+ if(view==='skills'){
+  const unlocked=boosterUnlocked(BOOSTER.boxes,base),next=boosterNext(BOOSTER.boxes,base);
+  return [prose('Na base '+base,'Última caixa liberada: '+unlocked[0]+'. '+(next?'A próxima abre na base '+next[0]+'.':'O catálogo termina na base 200.'),'priority'),
+   ...[unlocked,...BOOSTER.boxes.filter(row=>row!==unlocked)].map(([level,items])=>bCard('Caixa evolutiva · base '+level,
+    items.length?items:['O guia lista este nível, sem destacar item adicional.'],level===unlocked[0]?'priority':''))
+  ];
+ }
+ if(view==='stats'){
+  const current=boosterUnlocked(BOOSTER.hunts,base),next=boosterNext(BOOSTER.hunts,base);
+  return [
+   prose('Diárias da Lenore', (base>190?'A lista termina na base 190. ':('Faixa de referência agora: base '+current[0]+'. '))+(next?'A próxima começa na base '+next[0]+'. ':'' )+'A tabela registra 1 moeda por linha; o Sino também dava elixires de EXP. O guia registra reinício às 4h.','priority'),
+   ...[current,...BOOSTER.hunts.filter(row=>row!==current)].map(([level,place,targets,max])=>bCard('Caçada · base '+level,
+    [...(place?[place]:[]),...targets.map(([count,name])=>count+'× '+name),...(max?['Faixa indicada para os alvos: '+level+' a '+max+'.']:[])],level===current[0]?'priority':''))
+  ];
+ }
+ return [
+  prose('Booster · edição anterior','Referência do Nidhogg: '+BOOSTER.period+'. Não é inscrição aberta nem garantia das próximas regras.','priority'),
+  prose('1 · Prepare a conta','Na edição anterior, era um personagem evolutivo por conta. Era preciso já ter um personagem e deixar um slot livre; o evento não criava slots extras.'),
+  prose('2 · Solicite no site','Confira a conta e o servidor antes de escolher raça e gênero. A escolha era definitiva. O personagem podia levar até cinco minutos para aparecer.'),
+  prose('3 · Abra a primeira caixa','O Humano já começava como Aprendiz T. Abra a Caixa Evolutiva da base 1, guarde o Sino e confira o Baú Vanguardista e o ticket da arma.'),
+  prose('4 · Use o Sino de Apoio','Chame a Lenore para aceitar as caçadas e pedir a troca de classe sem a missão normal, respeitando o nível e Job da classe.'),
+  prose('5 · Reabra as caixas conforme subir','Na base 100, a caixa incluía os tickets de arma e armadura de apoio, além do passe dos episódios 16.1 e 16.2. Antes de gastar moedas, confira o que já veio.'),
+  prose('6 · Troque as moedas','Com Zento em <code>/navi prontera 166/300</code>, consulte armas, sombrios e Ilusión. Em Trocas também estão os custos de visual e reset.'),
+  prose('Mais regras da edição','Os itens eram vinculados. Se o novo personagem não aparecesse, o guia oficial orientava reconectar. O nome aleatório podia ser trocado uma vez.'),
+  srcLink(BOOSTER.official,'Guia oficial da GNJoy'),
+  srcLink(BOOSTER.notice,'Regras e período da edição do Nidhogg'),
+  srcLink(BOOSTER.archive,'Tabela de caixas, missões e trocas'),
+  srcLink(BOOSTER.request,'Página arquivada da promoção')
+ ];
+}
 function content(){
- const active=currentGuide();
+ const boost=onBooster(),active=currentGuide()||boost;
  const v=snapshot(); let label='',tag='',body=[],extra='';
  $('tools').hidden=!active;$('navigation').hidden=!active;
- $('level-pill').textContent=v.b+' / '+v.j;
- document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-selected',b.dataset.view===view?'true':'false'));
+ $('level-pill').textContent=boost?boosterBase(v):v.b+' / '+v.j;
+ $('open-levels').querySelector('span').textContent=boost?'Nível da consulta':'Base / Job';
+ $('open-levels').setAttribute('aria-label',boost?'Alterar nível da consulta do Booster':'Alterar classe, nível base e job');
+ document.querySelectorAll('[data-view]').forEach((b,i)=>{
+  b.textContent=(boost?boosterTabs:normalTabs)[i];
+  b.setAttribute('aria-selected',b.dataset.view===view?'true':'false');
+ });
  if(!active&&view==='backup'){
   label='Backup';tag='Neste aparelho';
   body=[card('Copiar progresso',`<input class="backup-code" id="export-code" aria-label="Código de progresso" readonly value="${backupCode()}"><button data-act="copy-progress">Copiar código</button>`),
@@ -268,8 +421,11 @@ function content(){
  }else if(!active){
   label='Biblioteca';tag=GUIDES.length+' guia'+(GUIDES.length===1?'':'s');
   body=GUIDES.map(g=>card(clean(g.title),`<p>${clean(g.detail)}</p><p class="muted">${clean(g.server)} · LATAM</p><a class="library-link" href="#${g.id}">Abrir guia</a>`,'priority'));
-  body.push(card('', '<div class="library-utilities"><a class="library-link native-update" href="/__ragguia_update">Buscar atualização</a><button class="legacy-update compact-action" data-act="legacy-update">Atualização</button><button class="compact-action" data-act="backup">Backup</button></div>'));
+  body.push(card('', '<div class="library-utilities"><a class="library-link" href="#booster">Booster</a><a class="library-link native-update" href="/__ragguia_update">Buscar atualização</a><button class="legacy-update compact-action" data-act="legacy-update">Atualização</button><button class="compact-action" data-act="backup">Backup</button></div>'));
   if(backupMessage)body.push(prose('Atualização',clean(backupMessage),'priority'));
+ }else if(boost){
+  label=({now:'Guia do Booster',stats:'Caçadas diárias',skills:'Caixas e recompensas',route:'Loja e serviços',character:'Nível da consulta'})[view];
+  tag=view==='now'?'Edição 2026':'Base '+boosterBase(v);body=boosterContent(v);
  }else if(view==='character'){
   label='Seu personagem';tag='Nidhogg';const s=stageRanges(v.p);
   body=[card('',`<div class="controls"><label><span class="label">Classe</span><select id="phase">${CNAME.map((n,i)=>`<option value="${i}" ${v.p===i?'selected':''}>${n}</option>`).join('')}</select></label><label><span class="label">Início</span><select id="journey"><option value="normal" ${!state.booster?'selected':''}>Normal</option><option value="booster" ${state.booster?'selected':''}>Booster</option></select></label></div>`),
@@ -299,12 +455,13 @@ function content(){
   state.booster?prose('Atalho Booster','O evento anterior começava como Aprendiz T. Lenore oferecia trocas de classe e caçadas com o Sino. As regras da próxima edição podem mudar.'):null,
   srcLink(LAYOUT_SOURCES.early,'Rota de up do 1 ao 99'),
   v.p===5?srcLink(LAYOUT_SOURCES.shura,'Quest de Shura'):null,
+  state.booster?prose('Consulta offline','<a href="#booster">Abrir caçadas, caixas e trocas do Booster</a>'):null,
   state.booster?srcLink(LAYOUT_SOURCES.booster,'Regulamento oficial da edição anterior'):null].filter(Boolean);
  }else{
   label='Seu próximo passo';tag=CNAME[v.p];
   body=[prose(v.p===5&&v.b===99&&v.j===70?'Troque de classe':'Próximo marco',transition(v),'priority'),prose('Mapa recomendado',zone(v)),prose('Habilidade · Job '+v.j,shortSkill(v.one),'skills'),prose('Atributos · Base '+v.b,statLine(v)),prose('Próximo upgrade',gear(v))];
  }
- $('screen-head').innerHTML=`<div class="screen-heading">${active&&view==='now'?portrait(v.p):''}<div class="heading-copy"><h2 id="screen-title">${label}</h2>${active&&view==='now'?'<p class="guide-meta">Nidhogg · Rota de evolução</p>':''}</div></div>${extra||`<span class="badge">${tag}</span>`}`;
+ $('screen-head').innerHTML=`<div class="screen-heading">${active&&!boost&&view==='now'?portrait(v.p):''}<div class="heading-copy"><h2 id="screen-title">${label}</h2>${active&&view==='now'?'<p class="guide-meta">'+(boost?'Nidhogg · Referência offline':'Nidhogg · Rota de evolução')+'</p>':''}</div></div>${extra||`<span class="badge">${tag}</span>`}`;
  return body;
 }
 // Fit semantic cards into the actual viewport; fixed controls don't consume the reading area.
@@ -350,7 +507,13 @@ document.addEventListener('click',e=>{
  if(b.id==='library-home'){location.hash='biblioteca';return}
  if(b.id==='open-levels'){changeView('character');return}
  if(b.dataset.view){changeView(b.dataset.view);return}
- if(b.dataset.step){const [id,d]=b.dataset.step.split(':');const v=snapshot();step(id,(id==='base'?v.b:v.j)+Number(d));render();return}
+ if(b.dataset.step){
+  const [id,d]=b.dataset.step.split(':'),v=snapshot();
+  if(id==='boosterBase')boosterLevel=clamp(boosterBase(v)+Number(d),1,250);
+  else step(id,(id==='base'?v.b:v.j)+Number(d));
+  render();return;
+ }
+ if(b.dataset.act==='booster-follow'){boosterLevel=null;render(true);return}
  if(b.dataset.act==='edit'){draft=[...(actual()||ZERO())];render(true)}
  if(b.dataset.act==='save-edit'){setActual(draft);draft=null;persist();render(true)}
  if(b.dataset.act==='ideal'){setActual(null);draft=null;persist();render(true)}
@@ -368,6 +531,16 @@ document.addEventListener('click',e=>{
 document.addEventListener('input',e=>{const n=e.target;if(n.dataset.attr!==undefined&&draft&&n.value)draft[+n.dataset.attr]=clamp(n.value,1,99)});
 document.addEventListener('change',e=>{
  const n=e.target;
+ if(n.id==='booster-category'){boosterSection=n.value;render(true);return}
+ if(n.dataset.number==='boosterBase'){
+  if(n.value)boosterLevel=clamp(n.value,1,250);
+  n.value=boosterBase(snapshot());
+  const group=n.closest('.steps');
+  group.querySelector('[data-step$=":-1"]').disabled=Number(n.value)<=1;
+  group.querySelector('[data-step$=":1"]').disabled=Number(n.value)>=250;
+  $('level-pill').textContent=n.value;
+  return;
+ }
  if(n.dataset.number){commitLevel(n);return}
  if(n.id==='phase')state.phase=clamp(n.value,0,7);
  else if(n.id==='journey'){
