@@ -22,6 +22,9 @@ h1,h2,h3,p{margin:0}small,.label,.muted{font-size:.875rem;color:var(--muted)}h1{
 .avatar{width:46px;height:46px;flex:none;display:block}.screen-heading{display:flex;gap:8px;align-items:center;min-width:0}.screen-heading h2{overflow-wrap:anywhere}
 .backup-code{width:100%;padding:5px 8px}.compact-action{padding:4px 8px;font-size:.84rem}
 @media(max-height:490px){.avatar{width:32px;height:32px}}
+.details-button{background:#1b3331;border-color:#5b8276;color:var(--mint);font-weight:700}
+.card .details-button{margin-top:9px}.paging.quiet{visibility:hidden}
+@media(max-height:490px){.card.has-details{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;column-gap:7px;row-gap:4px}.card.has-details h3{grid-area:1/1;margin:0}.card.has-details p{grid-area:2/1/3/-1}.card.has-details .details-button{grid-area:1/2;margin:0}}
 </style></head><body>
 <main id="shell">
 <header class="top"><div class="brand"><span class="rune" aria-hidden="true">R</span><div><div class="eyebrow">Ragnarok Online LATAM</div><h1>RagGuia</h1></div></div><div class="tools" id="tools" hidden><button id="library-home" type="button" aria-label="Voltar à biblioteca">Guias</button><button id="open-levels" class="levels-button" type="button" aria-label="Alterar classe, nível base e job"><span>Base / Job</span><b id="level-pill"></b></button></div></header>
@@ -206,7 +209,7 @@ function rinaAttributeRoles(p){
  const combo=p===2&&rinaMonk==='monkCombo';
  return [
   prose('FOR · Força',late?'Aumenta o dano físico e a capacidade de carga. Também ativa bônus de alguns equipamentos citados pelo Rina.':p>=2?'Aumenta o dano físico, incluindo o Disparo de Esferas, e a capacidade de carga.':'Aumenta o dano físico e a capacidade de carga para o começo do up.'),
-  prose('AGI · Agilidade',p===7?'Velocidade de ataque para usar Passo Etéreo em sequência e dar fluidez ao combo. Não é o que faz a Fogueira bater mais forte.':p===6?'Velocidade de ataque para deixar o combo mais fluido e repetir Passo Etéreo. Também aumenta a esquiva.':combo?'Velocidade de ataque é o foco do Monge de Combo. A AGI também ajuda na esquiva.':'Dá velocidade de ataque e esquiva. No up inicial e no Monge de Esferas, o Rina não prioriza AGI.'),
+  prose('AGI · Agilidade',p===7?'Velocidade de ataque para usar Passo Etéreo em sequência e dar fluidez ao combo. Não é o que faz a Fogueira bater mais forte.':p===6?'O Rina destaca que é a AGI em si que agiliza o combo da Garra, não o bônus de velocidade de ataque. A ASPD ajuda a repetir Passo Etéreo.':combo?'Velocidade de ataque é o foco do Monge de Combo. A AGI também ajuda na esquiva.':'Dá velocidade de ataque e esquiva. No up inicial e no Monge de Esferas, o Rina não prioriza AGI.'),
   prose('VIT · Vitalidade',late?'HP máximo para aguentar os monstros e aumentar o dano de Garra de Tigre e Fogueira Espiritual.':p===5?'O Rina já investe em HP no Mestre porque a Garra de Tigre, no Shura, ganha dano com o HP máximo.':'Aumenta o HP máximo e a defesa. O Rina passa a investir mais em VIT no Mestre, mirando a Garra de Tigre.'),
   prose('INT · Inteligência',late?'Mais SP máximo e regeneração para sustentar as habilidades. Também ajuda contra silêncio e reduz a conjuração variável.':p<=1||p===4?'Dá mais SP para buffs e Cura, além de ajudar na recuperação de SP.':'Dá mais SP para usar habilidades no up e ajuda a repor esse recurso.'),
   prose('DES · Destreza',late?'É a primeira meta de precisão do Shura, para o combo não errar. Também reduz a conjuração variável.':'Ajuda a acertar os monstros e reduz a conjuração variável. Importante para o Disparo de Esferas.'),
@@ -273,23 +276,56 @@ const rinaCombos={
  6:[['Combo de Garra','Punho do Dragão → Ruína → Garra de Tigre.'],['Ciclo com Combo Rápido','Combo Rápido → Punho do Dragão → Ruína → Garra de Tigre.'],['SP','Dragão Ascendente 10 habilita 15 esferas. Use Absorção Espiritual → Zen entre os ciclos, como faz o autor.'],['Buff principal de Garra','Chakra do Vigor. Não o substitua por Chakra da Fúria quando quiser o bônus de Garra.'],['Recuperação de HP','Escudo da Realeza para Aegis Domini. Semente ou Fruto de Yggdrasil ficam para situações de aperto.']],
  7:[['Prepare a Fogueira','Gere AP com Técnica da Mão Explosiva e ative Auréola do Poder → Juiz → Chamas. Tenha Dragão Ascendente e 15 esferas ativos.'],['Combo principal','Estigma → Toque Intercessor → Fogueira Espiritual.'],['Para gerar AP','Técnica da Mão Explosiva → Estigma → Toque Intercessor → Fogueira Espiritual.'],['Dano concentrado','Combo Rápido → Estigma → Toque Intercessor → Fogueira Espiritual.'],['Alternativa de recuperação','Estigma → Toque Intercessor → Veredicto. Para SP entre as ações: Absorção Espiritual → Zen.']]
 };
-function rinaProgress(v,short=false){
+const nextCard=(title,body)=>card(title,`<p>${body}</p><button class="details-button" type="button" data-act="rina-details" aria-controls="screen">Ver detalhes</button>`,'priority has-details');
+function rinaProgress(v){
  const common=({0:['Aprendiz','Faça as missões iniciais na Academia Criatura. Para virar Noviço, siga para a igreja de Prontera.'],
  1:['Noviço','Busque o Job 50 antes de virar Monge. O autor oferece a missão normal ou o atalho de 4 Miau-Miau.'],
  2:['Monge','O autor prefere Disparo de Esferas 5 para upar; Combo é a alternativa. Aproveite Éden e Sociedade de Monstros até o 99 e guarde o set para o renascimento.'],
  3:['Aprendiz T.','Volte à linha de Noviço depois de renascer em Juno. Reaproveite os equipamentos iniciais.'],
  4:['Noviço T.','Retorne pelo caminho de Juno ao NPC de Mestre após avançar como Noviço T.'],
  5:['Mestre','Disparo de Esferas 5 → Zen → Passo Etéreo. Prepare os atributos e a árvore definitiva para o Shura.'],
- 6:['Shura','Abra a progressão com Ruína 3, Dragão Ascendente 10 e Absorção Espiritual, nessa ordem de prioridade.'],
+ 6:['Monte o combo de Garra','Comece com Ruína 3, Dragão Ascendente 10 e Absorção Espiritual, nessa ordem.'],
  7:['Inquisidor de Fogueira','O primeiro alvo é Técnica 1; depois Auréola das Chamas 5 e as três habilidades do combo subindo em paralelo.']})[v.p];
+ return [nextCard(...common)];
+}
+const rinaPhaseNotes=[
+ [['Começo do up','Complete a Academia Criatura antes da troca de classe. As missões do Éden são a primeira fonte de equipamentos da rota F2P.']],
+ [['Buffs e proteção','Bênção ajuda a acertar, Aumentar Agilidade facilita a locomoção e Escudo Sagrado protege de ataques físicos à distância.']],
+ [['Por que Esferas?','Atacar de longe deixa você menos exposto do que o combo corpo a corpo. O Rina combina equipamento do Éden, buffs e conversor adequado ao monstro.'],['Quando faltar SP','Use Absorver Esferas Espirituais no monstro com Shift ou /ns. Pode falhar; tente de novo.']],
+ [['Reaproveite o Éden','Guarde os sets iniciais do Éden: o Rina recomenda usá-los de novo depois do renascimento.']],
+ [['Cura na árvore final','Os pontos extras de Mestre completam habilidades de Noviço. O Rina deixa Curar no 7 na árvore final, não no 10.']],
+ [['O que muda com Zen','Zen põe cinco esferas de uma vez. No Shura, com Dragão Ascendente ativo, repõe até 15.'],['Passo Etéreo','Serve para se mover rapidamente. Sob Fúria Interior, o movimento não consome esferas.']],
+ [['Quando a Garra entra','Ruína é o golpe de alvo único para o começo. A Garra vira o foco de área: depois da Ruína, sai sem conjuração e bate mais forte.'],['Como cadenciar o combo','Use Combo Rápido e encaixe o combo manual enquanto ele recarrega. O Rina sugere Absorção Espiritual → Zen a cada dois combos para recuperar SP.'],['AGI, não ASPD','Para encadear a Garra mais rápido, o Rina destaca o atributo AGI, não simplesmente a velocidade de ataque.'],['Se o golpe errar','No combo de Shura, reinicie do Punho do Dragão.']],
+ [['Os cliques são diferentes','Na Garra, só a primeira habilidade precisa de clique. Na Fogueira, indique o alvo com cada um dos três golpes. O Rina sugere desligar o Skill Snap.'],['Se um golpe errar','Enquanto a marca estiver ativa, dá para repetir o golpe que errou sem voltar ao primeiro.'],['Um mantra por vez','Força para dano, Saúde quando precisar de HP e resistência, Energia quando a prioridade for precisão perfeita.'],['Por que manter as esferas','Use Dragão Ascendente e reponha as 15 esferas com Zen. A quantidade ativa aumenta o dano da Fogueira.']]
+];
+function rinaDetails(v,origin){
  const combos=(rinaCombos[v.p]||[]).map(([a,b])=>prose(a,b));
  const rest=v.p===0?[srcLink('https://youtu.be/LfSKtI3tYKQ','Vídeo do Rina · primeiros passos')]:
   v.p===1?[srcLink('https://browiki.org/wiki/Mudan%C3%A7a_de_Classe:_Monges','Quest de Monge indicada pelo autor')]:
   v.p===6?[srcLink('https://www.youtube.com/watch?v=CSGO74kqIaY&t=534s','Rina · Shura, habilidades e execução (8:54)')]:
   v.p===7?[srcLink('https://www.youtube.com/watch?v=j66_xzr_XZs','Rina · Fogueira Espiritual')]:[];
- return [prose(...common,'priority'),...combos,...rest,
-  !short?prose('Escopo da rota','Esta é a progressão descrita no original. Onde o Rina não define mapas ou pontos por nível, o app não completa com outra rota.'):null,
-  rinaSource()].filter(Boolean);
+ if(origin==='route'){
+  let gear=[];
+  if(v.p<6)gear=[
+   prose('Do Éden ao renascimento','Melhore o set com as missões do Éden. Para chegar à base 99, o Rina também aponta as caçadas da Sociedade de Monstros.'),
+   prose('Vila dos Porings','Pegue primeiro as missões das placas da Liga dos Desbravadores em Alberta. A Cenourinha da instância pode ser usada com Ferramentas Agrícolas.')
+  ];
+  else if(state.booster)gear=[
+   prose('O que seguir no Booster','Use a coluna F2P da planilha do Rina para sua faixa: até 129 ou a partir de 130. Os refinos de maior custo ficam fora da rota principal.'),
+   srcLink(RINA.sheet,'Planilha F2P do Rina')
+  ];
+  else gear=[
+   ...(v.b<=130?[prose('Caixa Inicial e cupom','Resgate em Conquistas na base 100. Troque o Cupom Inicial pela Soqueira Inicial em <code>/navi prontera 157/191</code>. Leve o refinador da caixa 110 ao mesmo NPC.'),prose('Por que refinar os sombrios','O Rina usa as seis peças no +4. Com o conjunto completo e base 130, o exemplo soma 50% de DEF e DEFM ignoradas.')]:[]),
+   ...(v.b<150?[prose('Set Nobre','Faça Banquete Real para juntar Marcas de Honra. As diárias dão caminho para o +9 sem depender de vencer a Bijou. A bota física +7 corta 0,5 s de conjuração fixa e pode servir só na hora de repor SP.')]:[]),
+   prose('Set Grácil','O Rina passa do Nobre ao Grácil, sem exigir o Ilustre. A melhoria combina HP máximo e bônus de Garra de Tigre; vem do episódio 17.1, Ilusión.'),
+   prose('Cavernas Ilusionais','Não confunda com o episódio Ilusión. A Sobrepeliz vem da Ilusão da Lua e o Combo Ilusional, da Ilusão do Gelo. No exemplo F2P, ambos no +7 já ativam o bônus de conjunto da Garra.'),
+   prose('Complementos farmáveis','O Rina cita Ferramentas Agrícolas com Cenourinha para o up e Escudo da Realeza com Aegis Domini para recuperar HP. Não são exigências da rota.')
+  ];
+  return [...gear,...rinaPhaseNotes[v.p].map(([a,b])=>prose(a,b)),...rest,rinaSource()];
+ }
+ const notes=rinaPhaseNotes[v.p].map(([a,b])=>prose(a,b));
+ if(v.p===6&&v.j<=5)return [notes[0],...combos,...notes.slice(1),...rest,rinaSource()];
+ return [...combos,...notes,...rest,rinaSource()];
 }
 // Apresentação linear. Os valores e exemplos da fonte permanecem em RINA.
 const rinaStartSteps=[
@@ -327,20 +363,21 @@ const rinaEarlyRoute=[
 function rinaRoute(v){
  if(v.p<6){
   const [title,body,next,detail]=rinaEarlyRoute[v.p];
-  return [prose('Agora · '+title,body,'priority'),prose(next,detail),rinaSource()];
+  return [nextCard('Agora · '+title,body),prose(next,detail),rinaSource()];
  }
  if(v.p===6){
-  const start=v.j<=5?prose('Agora · Ruína 3','É a primeira meta de habilidade no Shura. Depois, o Rina prioriza Dragão Ascendente 10.','priority'):
-   prose('Agora · Garra de Tigre','Siga a ordem do Rina na aba Habilidades. O combo é Punho do Dragão → Ruína → Garra de Tigre.','priority');
+  const start=v.j<=5?nextCard('Agora · Ruína 3','É a primeira meta de habilidade no Shura. Depois, o Rina prioriza Dragão Ascendente 10.'):
+   nextCard('Agora · Garra de Tigre','Siga a ordem do Rina na aba Habilidades. O combo é Punho do Dragão → Ruína → Garra de Tigre.');
   return [start,...(state.booster?simpleBoosterGear(v.b):simpleNormalGear(v.b)),rinaSource()];
  }
  return [
-  prose('Agora · Prepare a Fogueira','Priorize Técnica da Mão Explosiva 1 para AP. Depois, Auréola das Chamas 5.','priority'),
+  nextCard('Agora · Prepare a Fogueira','Priorize Técnica da Mão Explosiva 1 para AP. Depois, Auréola das Chamas 5.'),
   prose('Depois · Monte o combo','Suba Estigma, Toque Intercessor e Fogueira Espiritual em paralelo. Use 15 esferas com Dragão Ascendente.'),
   prose('Equipamentos F2P','Mantenha o set que montou no Shura enquanto evolui a Fogueira.'),
   rinaSource()
  ];
 }
+let detailOrigin=null;
 let rinaOptionsOpen=false,rinaOptionalSet='',rinaOptionalPosition='';
 const optionalSlotLabels={
  topo:'Topo',meio:'Meio',baixo:'Baixo',armadura:'Armadura',arma:'Arma',escudo:'Escudo',capa:'Capa',sapatos:'Calçado',
@@ -492,6 +529,9 @@ function content(){
   card('',`<div class="controls">${stepsInput('base',v.b,s.max,'Nível base',s.min)}${stepsInput('job',v.j,s.job,'Job')}</div>`),
   prose('Progresso',saveOk?'Os níveis ficam salvos neste aparelho.':'O aparelho não permitiu salvar.'),
   state.booster?prose('Booster','A edição anterior do Nidhogg começava como Aprendiz T. Confirme as regras da próxima edição.'):null].filter(Boolean);
+ }else if(detailOrigin){
+  label='Observações do Rina';body=rinaDetails(v,detailOrigin.tab);
+  extra='<button type="button" data-act="rina-back" class="details-button">Voltar</button>';
  }else if(view==='stats'){
   label='Atributos';tag=CNAME[v.p];body=rinaStats(v);
  }else if(view==='skills'){
@@ -503,9 +543,9 @@ function content(){
    :'<button type="button" data-act="rina-options" aria-label="Opções da rota">Opções</button>';
   body=rinaOptionsOpen?rinaOptionalGear(v):rinaRoute(v);
  }else{
-  label='Seu próximo passo';tag=CNAME[v.p];body=rinaProgress(v,true);
+  label='Seu próximo passo';tag=CNAME[v.p];body=rinaProgress(v);
  }
- $('screen-head').innerHTML=`<div class="screen-heading">${active&&!boost&&view==='now'?portrait(v.p):''}<div class="heading-copy"><h2 id="screen-title">${label}</h2>${active&&view==='now'?'<p class="guide-meta">'+(boost?'Nidhogg · Referência offline':'Nidhogg · Guia do RinaQuests')+'</p>':''}</div></div>${extra||`<span class="badge">${tag}</span>`}`;
+ $('screen-head').innerHTML=`<div class="screen-heading">${active&&!boost&&!detailOrigin&&view==='now'?portrait(v.p):''}<div class="heading-copy"><h2 id="screen-title" tabindex="-1">${label}</h2>${active&&!detailOrigin&&view==='now'?'<p class="guide-meta">'+(boost?'Nidhogg · Referência offline':'Nidhogg · Guia do RinaQuests')+'</p>':''}</div></div>${extra||`<span class="badge">${tag}</span>`}`;
  return body;
 }
 // Fit semantic cards into the actual viewport; fixed controls don't consume the reading area.
@@ -518,6 +558,7 @@ function partition(items,limit,measure){
 function showPage(){
  page=clamp(page,0,pages.length-1);
  $('flow').innerHTML=(pages[page]||[]).join('');
+ $('paging').classList.toggle('quiet',!!currentGuide()&&view==='now'&&!detailOrigin&&pages.length===1);
  $('counter').textContent=(page+1)+' / '+pages.length;
  $('previous').disabled=page===0;$('next').disabled=page>=pages.length-1;
 }
@@ -527,7 +568,7 @@ function render(reset=false){
  pages=partition(items,vp.clientHeight,x=>{m.innerHTML=x.join('');return m.offsetHeight});
  m.remove();fitSize=viewportSize();showPage();
 }
-function changeView(v){if(view==='character'&&v==='character')v=previousView;else if(v==='character')previousView=view;resetRinaOptions();view=v;render(true)}
+function changeView(v){if(view==='character'&&v==='character')v=previousView;else if(v==='character')previousView=view;detailOrigin=null;resetRinaOptions();view=v;render(true)}
 function step(id,n){
  const p=state.phase, value=levelValue(id,n,p);
  const values=id==='base'?state.bases:state.jobs,i=id==='base'?stateSlot(p):p;
@@ -557,7 +598,12 @@ document.addEventListener('click',e=>{
   else step(id,(id==='base'?v.b:v.j)+Number(d));
   render();return;
  }
+ if(b.dataset.act==='rina-details'){
+  detailOrigin={tab:view,page};render(true);$('screen-title').focus();return;
+ }
+ if(b.dataset.act==='rina-back'){closeRinaDetails();return}
  if(b.dataset.act==='rina-options'){
+  detailOrigin=null;
   if(rinaOptionsOpen)resetRinaOptions();
   else rinaOptionsOpen=true;
   render(true);return;
@@ -598,7 +644,15 @@ document.addEventListener('change',e=>{
  }else return;
  persist();render(true);
 });
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input'))e.target.blur()});
+function closeRinaDetails(){
+ if(!detailOrigin)return;
+ page=detailOrigin.page;detailOrigin=null;render();
+ document.querySelector('#flow [data-act="rina-details"]')?.focus();
+}
+document.addEventListener('keydown',e=>{
+ if(e.key==='Enter'&&e.target.matches('input'))e.target.blur();
+ if(e.key==='Escape'&&detailOrigin){e.preventDefault();closeRinaDetails()}
+});
 function resized(){
  cancelAnimationFrame(fitPending);
  fitPending=requestAnimationFrame(()=>{
@@ -608,6 +662,6 @@ function resized(){
  });
 }
 document.addEventListener('focusout',()=>setTimeout(resized,0));window.addEventListener('resize',resized);window.visualViewport?.addEventListener('resize',resized);
-window.addEventListener('hashchange',()=>{resetRinaOptions();view='now';render(true)});
+window.addEventListener('hashchange',()=>{detailOrigin=null;resetRinaOptions();view='now';render(true)});
 render(true);
 </script></body></html>
