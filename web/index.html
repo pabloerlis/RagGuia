@@ -90,6 +90,10 @@ const LAYOUT_SOURCES={
  shura:'https://ragnaplace.com/pt/ro/wiki/browiki/Mudan%C3%A7a_de_Classe:_Shuras',
  inquisidor:'https://ragnaplace.com/pt/ro/wiki/browiki/Mudan%C3%A7a_de_Classe:_Inquisidores',
  booster:'https://ro.gnjoyamericas.com/pt/news/notice/281',
+ eden:'https://ro.gnjoyamericas.com/pt/news/notice/435',
+ fourth:'https://ro.gnjoyamericas.com/pt/news/update/13',
+ videoEarly:'https://www.youtube.com/watch?v=uMIPdCSFMB8',
+ videoLate:'https://www.youtube.com/watch?v=KbU4_4P84Yo',
 };
 function priorityLate(p,b,j){
  if(p===7)return j<10?['Use Garra enquanto libera a Técnica','Priorize Caminhos da Fé 3 → Oleum Sanctum 1 → Técnica da Mão Explosiva 5.']:['Use Técnica da Mão Explosiva','Ela cobre 11×11. Suba POD e preserve equipamentos úteis para dano físico e sustain.'];
@@ -255,16 +259,17 @@ function zone(v){
  if(v.b<27)return 'Use as caçadas do Éden e o primeiro andar da Caverna de Payon.';
  if(v.b<35)return 'Caverna de Payon: <code>/navi pay_arche 36/131</code>.';
  if(v.b<40)return 'Vila dos Orcs (gef_fild10), um Guerreiro por vez. Se estiver pesado, volte aos Esqueletos Soldados em Payon (pay_dun01).';
- if(v.b<=55)return 'Vila dos Orcs ou Orc Dungeon 1. Pegue Família Orc no Éden. Entrada: <code>/navi orcsdun01 32/170</code>.';
+ if(v.b<=55)return 'Vila dos Orcs ou Orc Dungeon 1. Confira Família Orc no Éden. Ponto no 1º andar: <code>/navi orcsdun01 32/170</code>.';
  if(v.b<80)return 'Faça as caçadas do Éden e confira grupos da sua faixa na Agência de Aventura. Não troque para um mapa onde leve vários golpes para matar.';
  if(v.b<95)return 'Teste Estapos a partir do 85. Até lá, siga as caçadas da sua faixa no Éden.';
  return 'Estapos no solo ou Kobolds em grupo. Se a base chegar a 99 primeiro, continue priorizando XP de Job.';
 }
 function gear(v){
- if(v.p!==2&&v.p!==5)return v.b<45?'Use a Maça do Grupo do Éden. Ela ganha mais 25 ATQ na base 45, sem trocar a arma.':'A Maça do Grupo do Éden já tem o bônus da base 45. A Garra só equipa a partir de Monja.';
- if(v.style==='combo')return 'Confira com o Administrador Michael a arma de classe 2 compatível com seu Combo.';
- if(v.b<45)return 'Na base 45, pegue a Garra de Esferas com o Administrador Michael.';
- return 'Garra de Esferas do Éden. Administrador Michael: <code>/navi moc_para01 110/83</code>.';
+ if(v.b<10)return 'A missão de equipamento básico abre na base 10. Comece com o Instrutor Ur: <code>/navi moc_para01 23/35</code>.';
+ if(v.p!==2&&v.p!==5)return v.b<45?'Maça do Grupo do Éden: ganha mais 25 ATQ na base 45. Comece pelo Instrutor Ur: <code>/navi moc_para01 23/35</code>.':'A Maça do Grupo do Éden ganha 25 ATQ na base 45. A Garra de Esferas exige a linha do Monge.';
+ if(v.style==='combo')return 'Consulte as armas de classe 2 no Éden. Comece pelo Instrutor Ur: <code>/navi moc_para01 23/35</code>.';
+ if(v.b<45)return 'A Garra de Esferas do Éden equipa a partir da base 45 na linha do Monge.';
+ return 'Garra de Esferas do Éden. Para conferir a obtenção, comece pelo Instrutor Ur: <code>/navi moc_para01 23/35</code>.';
 }
 function transition(v){
  if(v.p===0||v.p===3)return 'Complete Habilidades Básicas 9 e mude de classe no job 10.';
@@ -272,8 +277,8 @@ function transition(v){
  if(v.p===4)return 'Complete o job 50 antes de virar Mestre.';
  if(v.p===5){
   if(v.b===99&&v.j===70)return 'Shura disponível pela rota normal: <code>/navi ve_in 241/128</code>.';
-  if(v.j<16)return 'Disparo 5 no Job 16. Depois, Zen no Job 23 e Combo Triplo 5 como pré-requisito de Shura.';
-  return 'Objetivo: base 99 e Job 70. Confira a XP de Job, mesmo depois de chegar à base 99.';
+  if(v.j<16)return 'Disparo 5 no Job 16. Depois, Zen no Job 23 e Combo Triplo 5 para desbloquear Punho do Dragão no Shura.';
+  return 'Meta desta rota: base 99 e Job 70. Confira a XP de Job, mesmo depois de chegar à base 99.';
  }
  if(v.p===2&&v.b===99&&v.j===50)return 'Hora de renascer em Juno. Depois, selecione Aprendiz T. em Base / Job.';
  return v.style==='esferas'?'Disparo 1 no job 12, Disparo 5 no 16 e Absorver Esferas no 17.':'Combo Triplo no 17, Quádruplo no 22 e Último Dragão no 25.';
@@ -282,10 +287,12 @@ function statGrid(a){return `<div class="stat-grid">${a.map((x,i)=>`<span><small
 function links(){return prose('Fontes do guia','<a href="https://latamro.com/habilidades/monge/">Habilidades LATAM</a> · <a href="https://latamro.com/item/560023/">Garra de Esferas</a> · <a href="https://www.youtube.com/watch?v=YTzXMZ9xrV4">Hipnotizadora oficial</a>');}
 function stepsInput(id,value,max,label,min=1){return `<label><span class="label">${label}</span><span class="steps"><button type="button" data-step="${id}:-1" aria-label="Diminuir ${label}" ${value<=min?'disabled':''}>−</button><input id="${id}" data-number="${id}" aria-label="${label}" type="number" min="${min}" max="${max}" value="${value}" inputmode="numeric"><button type="button" data-step="${id}:1" aria-label="Aumentar ${label}" ${value>=max?'disabled':''}>+</button></span></label>`}
 const srcLink=(url,title)=>prose('Fonte',`<a href="${url}">${title}</a>`,'source');
+const edenSource=()=>srcLink(LAYOUT_SOURCES.eden,'Éden atual · Instrutor Ur e missões');
+const buildScope=()=>prose('Sobre a rota','Os guias de referência orientam os mapas e as etapas. As metas de atributos e a ordem dos pontos são uma adaptação do RagGuia, não uma lista oficial nem uma transcrição dos vídeos.');
 function lateGear(v){
  if(v.p===7)return v.j<10?'Mantenha a arma de Garra na transição. Depois, compare o dano da Técnica antes de investir em uma nova arma.':'Prefira equipamentos que ajudem a Técnica, não só bônus exclusivos de Garra. Conserve seus itens de sustain se o abate continuar rápido.';
- if(v.b<100)return 'Na base 100, pegue o Soco-Inglês Afiado do Éden.';
- if(v.b<105)return 'Soco-Inglês Afiado do Éden equipado. Na base 105, ele dá +25% de dano e −1 s de recarga da Garra.';
+ if(v.b<100)return 'O Soco-Inglês Afiado do Éden equipa na base 100. A missão de equipamento avançado começa com Ur.';
+ if(v.b<105)return 'Soco-Inglês Afiado do Éden: na base 105, dá +25% de dano e −1 s de recarga da Garra. Para equipamento avançado, comece com Ur.';
  if(v.b<115)return 'O bônus da Garra já está ativo. A arma ganha outros bônus nas bases 110 e 115.';
  return 'Mantenha a soqueira enquanto mata grupos rápido. Troque pela melhora de dano ou recarga, não apenas porque liberou um mapa.';
 }
@@ -309,8 +316,9 @@ function lateContent(v){
    prose('Mantenha a base física','FOR, DES e VIT seguem úteis. Não precisa resetar apenas por mudar de classe.'),
    srcLink(LAYOUT_SOURCES.patch,'Fórmulas e alcance no patch oficial')];
  if(view==='route'){
-  if(!shura)return [prose('Mudança de classe','A partir do Shura 200/70, comece em <code>/navi prt_in 249/129</code>.','priority'),prose('Encontre Einhar','O teste em Santa Capitolina começa em <code>/navi prt_monk 97/214</code> após a etapa em Prontera.'),prose('No começo da classe 4','Use Garra até liberar a Técnica; só avance o mapa quando estiver limpando os grupos com segurança.'),srcLink(LAYOUT_SOURCES.inquisidor,'Quest completa de Inquisidor'),srcLink(LAYOUT_SOURCES.patch,'Patch que atualizou a Técnica')];
-  return [prose('Agora · '+band[2],band[3],'priority'),...TL.map(([lo,hi,name,desc])=>prose(`${lo}–${hi} · ${name}`,desc)),srcLink(LAYOUT_SOURCES.mid,'Mapas e diárias do 99 ao 149'),srcLink(LAYOUT_SOURCES.high,'Mapas e diárias do 149 ao 200'),srcLink(LAYOUT_SOURCES.inquisidor,'Quest de Inquisidor')];
+  if(!shura)return [prose('Mudança de classe','A partir do Shura 200/70, comece em <code>/navi prt_in 249/129</code>.','priority'),prose('Encontre Einhar','O teste em Santa Capitolina começa em <code>/navi prt_monk 97/214</code> após a etapa em Prontera.'),prose('No começo da classe 4','Use Garra até liberar a Técnica; só avance o mapa quando estiver limpando os grupos com segurança.'),srcLink(LAYOUT_SOURCES.inquisidor,'Quest completa de Inquisidor'),srcLink(LAYOUT_SOURCES.patch,'Patch que atualizou a Técnica'),srcLink(LAYOUT_SOURCES.fourth,'Requisito oficial da classe 4'),buildScope(),srcLink(LAYOUT_SOURCES.videoLate,'Vídeo de referência · Shura a Inquisidor (antes do patch de outubro)')];
+  return [prose('Agora · '+band[2],band[3],'priority'),...TL.map(([lo,hi,name,desc])=>prose(`${lo}–${hi} · ${name}`,desc)),srcLink(LAYOUT_SOURCES.mid,'Mapas e diárias do 99 ao 149'),srcLink(LAYOUT_SOURCES.high,'Mapas e diárias do 149 ao 200'),srcLink(LAYOUT_SOURCES.inquisidor,'Quest de Inquisidor'),
+  prose('Equipamento avançado do Éden','Na base 100, comece com o Instrutor Ur: <code>/navi moc_para01 23/35</code>.'),edenSource(),buildScope(),srcLink(LAYOUT_SOURCES.videoEarly,'Vídeo de referência · Do zero ao Shura')];
  }
  return [prose(...tip,'priority'),shura?prose('Mapa · '+band[2],band[3]):prose('Ataque de área','Técnica da Mão Explosiva 5 cobre 11×11 no LATAM.'),prose('Próximo upgrade',lateGear(v)),prose('Próximo ponto',v.seq[v.j-1]?'Job '+(v.j+1)+' · '+shortSkill(v.seq[v.j-1]):'Núcleo da build pronto.')];
 }
@@ -453,7 +461,7 @@ function content(){
   body=[prose('Onde upar',zone(v),'priority'),prose('Próxima arma',gear(v)),prose('Checkpoint da classe',transition(v)),
   v.p===5?prose('Prepare o Shura','Leve Combo Triplo 5; na classe 3 ele libera Punho do Dragão. Guarde Aqua Benedicta 1 do Noviço para o Inquisidor.'):null,
   state.booster?prose('Atalho Booster','O evento anterior começava como Aprendiz T. Lenore oferecia trocas de classe e caçadas com o Sino. As regras da próxima edição podem mudar.'):null,
-  srcLink(LAYOUT_SOURCES.early,'Rota de up do 1 ao 99'),
+  srcLink(LAYOUT_SOURCES.early,'Rota de up do 1 ao 99'),edenSource(),buildScope(),srcLink(LAYOUT_SOURCES.videoEarly,'Vídeo de referência · Do zero ao Shura'),
   v.p===5?srcLink(LAYOUT_SOURCES.shura,'Quest de Shura'):null,
   state.booster?prose('Consulta offline','<a href="#booster">Abrir caçadas, caixas e trocas do Booster</a>'):null,
   state.booster?srcLink(LAYOUT_SOURCES.booster,'Regulamento oficial da edição anterior'):null].filter(Boolean);
