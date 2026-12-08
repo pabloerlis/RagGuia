@@ -101,33 +101,72 @@ function priorityLate(p,b,j){
  return ['Limpe grupos com Garra de Tigre','Use Ruína → Garra. Se demorar para matar ou tomar muito dano, reduza o tamanho do grupo ou volte um mapa.'];
 }
 </script>
-<script id="dashboard">
-const $=id=>document.getElementById(id),K='ragguia-progress-novica-monja-v1';
+<script id="progress">
+const K='ragguia-progress-novica-monja-v1';
 const clamp=(n,min,max)=>Math.max(min,Math.min(max,Math.trunc(Number(n)||min)));
-const clean=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const CNAME=['Aprendiz','Noviço','Monge','Aprendiz T.','Noviço T.','Mestre',...LATE.map(x=>x.name)];
-const GUIDES=[{id:'aprendiz-inquisidor',server:'Nidhogg',title:'Aprendiz → Inquisidor',detail:'Uma rota: Esferas no Mestre, Garra de Tigre no Shura e Técnica no Inquisidor.'}];
-const currentGuide=()=>location.hash==='#novica-monja'||location.hash==='#aprendiz-inquisidor';
 const stageRanges=p=>p>=6?LATE[p-6]:{min:1,max:99,job:C[p][1]};
 const stateSlot=p=>p>=6?p-4:+(p>=3);
-let state={phase:0,style:'esferas',bases:[1,1,99,200],jobs:[1,1,1,1,1,1,1,1],actual:[null,null],afterReset:null,booster:false};
-try{const old=JSON.parse(localStorage.getItem(K));if(isProgress(old))loadProgress(old)}catch{}
-function cleanActual(a){return Array.isArray(a)&&a.length===6?a.map(x=>clamp(x,1,99)):null}
-function isProgress(x){return x&&[2,4].includes(x.bases?.length)&&Array.isArray(x.bases)&&[6,8].includes(x.jobs?.length)&&Array.isArray(x.jobs)&&Array.isArray(x.actual)&&x.actual.length===2}
-function loadProgress(x){
- state={phase:clamp(x.phase,0,7),style:'esferas',booster:x.booster===true,
- bases:[clamp(x.bases[0],1,99),clamp(x.bases[1],1,99),clamp(x.bases[2],99,200),clamp(x.bases[3],200,250)],
- jobs:CNAME.map((_,i)=>clamp(x.jobs[i],1,stageRanges(i).job)),
- actual:x.actual.map(cleanActual),afterReset:cleanActual(x.afterReset)};
+const baseRanges=[[1,99],[1,99],[99,200],[200,250]];
+const initialProgress=()=>({phase:0,style:'esferas',bases:[1,1,99,200],jobs:[1,1,1,1,1,1,1,1],actual:[null,null],afterReset:null,booster:false});
+const cleanActual=a=>Array.isArray(a)&&a.length===6?a.map(x=>clamp(x,1,99)):null;
+function isProgress(x){
+ return !!x&&Array.isArray(x.bases)&&Array.isArray(x.jobs)&&Array.isArray(x.actual)&&x.actual.length===2&&
+ ((x.bases.length===2&&x.jobs.length===6)||(x.bases.length===4&&x.jobs.length===8));
 }
+function normalizeProgress(x){
+ if(!isProgress(x))return initialProgress();
+ return {
+  phase:clamp(x.phase,0,x.jobs.length-1),style:'esferas',booster:x.booster===true,
+  bases:baseRanges.map(([lo,hi],i)=>clamp(x.bases[i],lo,hi)),
+  jobs:CNAME.map((_,i)=>clamp(x.jobs[i],1,stageRanges(i).job)),
+  actual:x.actual.map(cleanActual),afterReset:cleanActual(x.afterReset)
+ };
+}
+function readProgress(storage){
+ try{return normalizeProgress(JSON.parse(storage.getItem(K)))}catch{return initialProgress()}
+}
+function writeProgress(storage,next){
+ try{storage.setItem(K,JSON.stringify(next));return true}catch{return false}
+}
+function decodeBackup(raw){
+ const code=String(raw??'').trim();
+ if(!/^RG1\.[A-Za-z0-9+/=]{20,2048}$/.test(code))return null;
+ const int=(n,lo,hi)=>Number.isInteger(n)&&n>=lo&&n<=hi;
+ const stats=a=>a===null||(Array.isArray(a)&&a.length===6&&a.every(n=>int(n,1,99)));
+ try{
+  const x=JSON.parse(atob(code.slice(4)));
+  if(!isProgress(x)||!int(x.phase,0,x.jobs.length-1)||
+   !x.bases.every((n,i)=>int(n,...baseRanges[i]))||
+   !x.jobs.every((n,i)=>int(n,1,stageRanges(i).job))||
+   !x.actual.every(stats)||(x.afterReset!==undefined&&!stats(x.afterReset)))return null;
+  return normalizeProgress(x);
+ }catch{return null}
+}
+function levelValue(id,raw,p){
+ if((id!=='base'&&id!=='job')||String(raw).trim()===''||!Number.isFinite(Number(raw)))return null;
+ const limits=stageRanges(p);
+ return id==='base'?clamp(raw,limits.min,limits.max):clamp(raw,1,limits.job);
+}
+</script>
+<script id="dashboard">
+const $=id=>document.getElementById(id);
+const clean=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const GUIDES=[{id:'aprendiz-inquisidor',server:'Nidhogg',title:'Aprendiz → Inquisidor',detail:'Uma rota: Esferas no Mestre, Garra de Tigre no Shura e Técnica no Inquisidor.'}];
+const currentGuide=()=>location.hash==='#novica-monja'||location.hash==='#aprendiz-inquisidor';
+let storage;
+try{storage=window.localStorage}catch{}
+let state=readProgress(storage);
+let view='now',page=0,pages=[],draft=null,previousView='now',fitPending=0,fitSize='',saveOk=true,backupMessage='';
+function persist(){saveOk=writeProgress(storage,state)}
 function backupCode(){return 'RG1.'+btoa(JSON.stringify(state))}
 function restoreCode(raw){
- const code=raw.trim();
- if(!/^RG1\.[A-Za-z0-9+/=]{20,2048}$/.test(code))return false;
- try{const v=JSON.parse(atob(code.slice(4)));if(!isProgress(v))return false;loadProgress(v);persist();return saveOk}catch{return false}
+ const next=decodeBackup(raw);
+ if(!next)return false;
+ saveOk=writeProgress(storage,next);
+ if(saveOk)state=next;
+ return saveOk;
 }
-let view='now',page=0,pages=[],draft=null,previousView='now',fitPending=0,saveOk=true,backupMessage='';
-function persist(){try{localStorage.setItem(K,JSON.stringify(state));saveOk=true}catch{saveOk=false}}
 function actual(){return state.phase===2&&state.style==='esferas'?state.afterReset:state.actual[+(state.phase>=3)]}
 function setActual(a){if(state.phase===2&&state.style==='esferas')state.afterReset=a;else state.actual[+(state.phase>=3)]=a}
 function snapshot(){
@@ -285,13 +324,25 @@ function render(reset=false){
  if(reset)page=0;
  const vp=$('viewport');const items=content(),m=document.createElement('div');m.className='measure';m.setAttribute('aria-hidden','true');m.inert=true;vp.append(m);
  pages=partition(items,vp.clientHeight,x=>{m.innerHTML=x.join('');return m.offsetHeight});
- m.remove();showPage();
+ m.remove();fitSize=viewportSize();showPage();
 }
 function changeView(v){if(view==='character'&&v==='character')v=previousView;else if(v==='character')previousView=view;view=v;draft=null;render(true)}
 function step(id,n){
- const p=state.phase,s=stageRanges(p);
- if(id==='base')state.bases[stateSlot(p)]=clamp(n,s.min,s.max);
- else state.jobs[p]=clamp(n,1,s.job);persist();
+ const p=state.phase, value=levelValue(id,n,p);
+ const values=id==='base'?state.bases:state.jobs,i=id==='base'?stateSlot(p):p;
+ if(value!==null&&value!==values[i]){values[i]=value;persist()}
+ return values[i];
+}
+function commitLevel(input){
+ const id=input.dataset.number, value=step(id,input.value);
+ input.value=value;
+ const group=input.closest('.steps');
+ group.querySelector('[data-step$=":-1"]').disabled=value<=Number(input.min);
+ group.querySelector('[data-step$=":1"]').disabled=value>=Number(input.max);
+ const v=snapshot();$('level-pill').textContent=v.b+' / '+v.j;
+}
+function viewportSize(){
+ const v=$('viewport');return v.clientWidth+'x'+v.clientHeight;
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
@@ -314,10 +365,26 @@ document.addEventListener('click',e=>{
  }
  if(b.dataset.act==='restore-progress'){backupMessage=restoreCode($('import-code').value)?'Progresso restaurado.':'Código inválido ou armazenamento indisponível.';render(true)}
 });
-document.addEventListener('input',e=>{const n=e.target;if(n.dataset.attr!==undefined&&draft&&n.value)draft[+n.dataset.attr]=clamp(n.value,1,99);if(n.dataset.number&&n.value)step(n.dataset.number,n.value)});
-document.addEventListener('change',e=>{const n=e.target;if(n.id==='phase'){state.phase=clamp(n.value,0,7);page=0}else if(n.id==='journey'){state.booster=n.value==='booster';if(state.booster&&state.phase===0&&state.jobs[0]===1&&state.bases[0]===1)state.phase=3;page=0}else if(n.dataset.number){if(n.value)step(n.dataset.number,n.value)}else return;persist();render()});
+document.addEventListener('input',e=>{const n=e.target;if(n.dataset.attr!==undefined&&draft&&n.value)draft[+n.dataset.attr]=clamp(n.value,1,99)});
+document.addEventListener('change',e=>{
+ const n=e.target;
+ if(n.dataset.number){commitLevel(n);return}
+ if(n.id==='phase')state.phase=clamp(n.value,0,7);
+ else if(n.id==='journey'){
+  state.booster=n.value==='booster';
+  if(state.booster&&state.phase===0&&state.jobs[0]===1&&state.bases[0]===1)state.phase=3;
+ }else return;
+ persist();render(true);
+});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input'))e.target.blur()});
-function resized(){cancelAnimationFrame(fitPending);fitPending=requestAnimationFrame(()=>{const focus=document.activeElement,typing=!!focus?.matches?.('input');$('shell').classList.toggle('keyboard',typing&&(window.visualViewport?.height??innerHeight)<330);if(!focus?.matches?.('input,select'))render()})}
+function resized(){
+ cancelAnimationFrame(fitPending);
+ fitPending=requestAnimationFrame(()=>{
+  const focus=document.activeElement,typing=!!focus?.matches?.('input');
+  $('shell').classList.toggle('keyboard',typing&&(window.visualViewport?.height??innerHeight)<330);
+  if(!focus?.matches?.('input,select')&&fitSize!==viewportSize())render();
+ });
+}
 document.addEventListener('focusout',()=>setTimeout(resized,0));window.addEventListener('resize',resized);window.visualViewport?.addEventListener('resize',resized);
 window.addEventListener('hashchange',()=>{view='now';draft=null;render(true)});
 render(true);

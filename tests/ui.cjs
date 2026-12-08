@@ -32,8 +32,10 @@ const key='ragguia-progress-novica-monja-v1';
   }
   await p.locator('#open-levels').click();
   await p.locator('#phase').selectOption('6');
-  await edit('#base','200');await edit('#job','69');
+  await edit('#base','200');
+  await p.locator('#job').fill('69');
   await p.getByRole('tab',{name:'Agora'}).click();
+  a.equal(await p.locator('#level-pill').textContent(),'200 / 69');
   a.match(await p.locator('#flow').innerText(),/Falta completar o Job/);
   await p.locator('#open-levels').click();await edit('#job','70');
   await p.getByRole('tab',{name:'Agora'}).click();
@@ -47,6 +49,13 @@ const key='ragguia-progress-novica-monja-v1';
   const code=await p.evaluate(()=>backupCode());await p.evaluate(k=>localStorage.removeItem(k),key);
   a.equal(await p.evaluate(v=>restoreCode(v),code),true);
   a.equal(await p.evaluate(()=>restoreCode('junk')),false);
+  a.equal(await p.evaluate(()=>{
+   const backup=backupCode();
+   const parsed=JSON.parse(atob(backup.slice(4)));parsed.phase=5;
+   const hide=Storage.prototype.setItem;Storage.prototype.setItem=()=>{throw new Error('Save unavailable')};
+   try{return !restoreCode('RG1.'+btoa(JSON.stringify(parsed)))&&backupCode()===backup}
+   finally{Storage.prototype.setItem=hide}
+  }),true);
   a.equal(JSON.parse(await p.evaluate(k=>localStorage.getItem(k),key)).phase,7);
   a.equal(net.filter(x=>!x.startsWith(url)).length,0);
   a.deepEqual(errors,[]);console.log(width+'x'+height+': nível, Job, guia único, retrato, páginas, migração e backup OK');

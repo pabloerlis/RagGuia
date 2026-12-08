@@ -54,3 +54,21 @@ a.equal(priorityLate(6,199,70)[0],'Falta completar o nível base');
 a.equal(priorityLate(6,200,70)[0],'Pronto para virar Inquisidor');
 `,{a});
 console.log('OK: pré-requisitos da progressão nova, todos os mapas de 99 a 200 e marcos 200/70.');
+const progress=html.match(/<script id="progress">([\s\S]*?)<\/script>/)[1];
+vm.runInNewContext(model+progress+`
+const legacy={phase:5,bases:[99,98],jobs:[10,50,50,10,50,67],actual:[null,[80,60,39,40,62,1]]};
+const migrated=normalizeProgress(legacy);
+const encode=x=>'RG1.'+btoa(JSON.stringify(x));
+a.equal(JSON.stringify(migrated.bases),'[99,98,99,200]');
+a.equal(migrated.jobs[5],67);a.equal(migrated.actual[1][1],60);
+a.equal(JSON.stringify(decodeBackup(encode(legacy))),JSON.stringify(migrated));
+a.equal(JSON.stringify(decodeBackup(encode(migrated))),JSON.stringify(migrated));
+for(const invalid of [{...legacy,phase:7},{...legacy,jobs:[1,1,1,1,1,71]},{...legacy,bases:[1,2,3,4]},{...legacy,bases:[1,'2']},{...legacy,actual:[null,{}]}]){
+ a.equal(decodeBackup(encode(invalid)),null);
+}
+a.equal(decodeBackup('RG1.not-a-code'),null);a.equal(readProgress({getItem(){return '{broken'}}).phase,0);
+a.equal(writeProgress({setItem(){throw Error('disk full')}},migrated),false);
+a.equal(levelValue('base','',6),null);a.equal(levelValue('base','250',6),200);
+a.equal(levelValue('job','0',7),1);a.equal(levelValue('job','999',7),50);
+`,{a,btoa,atob});
+console.log('OK: migração, validação do backup, falha de armazenamento e limites por classe.');
