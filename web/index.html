@@ -323,6 +323,39 @@ function rinaRoute(v){
   rinaSource()
  ];
 }
+let rinaOptionsOpen=false,rinaOptionalSet='',rinaOptionalPosition='';
+const optionalSlotLabels={
+ topo:'Topo',meio:'Meio',baixo:'Baixo',armadura:'Armadura',arma:'Arma',escudo:'Escudo',capa:'Capa',sapatos:'Calçado',
+ acessorio_direito:'Acessório direito',acessorio_esquerdo:'Acessório esquerdo',
+ visual_topo:'Visual topo',visual_meio:'Visual meio',visual_baixo:'Visual baixo',visual_capa:'Visual capa',
+ sombrio_malha:'Malha sombria',sombrio_manopla:'Manopla sombria',sombrio_escudo:'Escudo sombrio',
+ sombrio_greva:'Greva sombria',sombrio_brinco:'Brinco sombrio',sombrio_colar:'Colar sombrio'
+};
+function resetRinaOptions(){rinaOptionsOpen=false;rinaOptionalSet='';rinaOptionalPosition=''}
+function rinaOptionalGear(v){
+ const guideIntro=prose('Só para consulta','Nada aqui substitui a rota F2P nem altera seu progresso.');
+ if(v.p<6)return [
+  guideIntro,
+  prose('Monge de Combo','É a alternativa do Rina ao Disparo. Consulte a árvore e os atributos correspondentes nas respectivas abas.'),
+  prose('Equipamentos fora da rota principal','O autor inclui Maça Aprimorável +7 e caminhos com Impacto Explosivo, bônus de EXP ou Bolas de Fogo. Não são exigências para avançar.'),
+  rinaSource()
+ ];
+ const select=rinaPicker('rina-optional-set','Conjuntos e alternativas do guia',[
+  ['','Escolha só se quiser consultar'],...RINA.sets.map(x=>[x.id,x.label])
+ ],rinaOptionalSet);
+ const set=RINA.sets.find(x=>x.id===rinaOptionalSet);
+ if(!set)return [guideIntro,select,srcLink(RINA.sheet,'Planilha de opções para Shura Booster'),rinaSource()];
+ const isCatalog=set.id.startsWith('gscat');
+ const slots=set.items.map(([id])=>[id,optionalSlotLabels[id]]);
+ const position=slots.some(([id])=>id===rinaOptionalPosition)?rinaOptionalPosition:slots[0][0];
+ const selectPosition=isCatalog?rinaPicker('rina-optional-position','Posição para consultar',slots,position):null;
+ const items=set.items.filter(([id])=>!isCatalog||id===position).flatMap(([slot,entries])=>entries.flatMap((item,i)=>[
+  prose(clean(optionalSlotLabels[slot])+(i?' · alternativa '+i:''),clean([item.refine,item.name,item.grade].filter(Boolean).join(' '))),
+  ...((item.cards||[]).map(x=>prose('Carta',clean(x)))),
+  ...((item.enchants||[]).map(x=>prose('Encanto',clean(x))))
+ ]));
+ return [guideIntro,select,selectPosition,...items,rinaSource()].filter(Boolean);
+}
 const classPalette=['#8999b8','#77c7ad','#81afda','#aa9be0','#76c8d4','#d8aa70','#e8866b','#dca3ec'];
 function portrait(p){
  const color=classPalette[p];
@@ -446,7 +479,11 @@ function content(){
  }else if(view==='skills'){
   label='Habilidades';tag=CNAME[v.p];body=rinaSkills(v);
  }else if(view==='route'){
-  label='Rota F2P';tag=CNAME[v.p];body=rinaRoute(v);
+  label=rinaOptionsOpen?'Opções do Rina':'Rota F2P';tag=CNAME[v.p];
+  extra=rinaOptionsOpen
+   ?'<button type="button" data-act="rina-options" aria-label="Voltar à rota F2P">Voltar à rota</button>'
+   :'<button type="button" data-act="rina-options" aria-label="Opções da rota">Opções</button>';
+  body=rinaOptionsOpen?rinaOptionalGear(v):rinaRoute(v);
  }else{
   label='Seu próximo passo';tag=CNAME[v.p];body=rinaProgress(v,true);
  }
@@ -472,7 +509,7 @@ function render(reset=false){
  pages=partition(items,vp.clientHeight,x=>{m.innerHTML=x.join('');return m.offsetHeight});
  m.remove();fitSize=viewportSize();showPage();
 }
-function changeView(v){if(view==='character'&&v==='character')v=previousView;else if(v==='character')previousView=view;view=v;render(true)}
+function changeView(v){if(view==='character'&&v==='character')v=previousView;else if(v==='character')previousView=view;resetRinaOptions();view=v;render(true)}
 function step(id,n){
  const p=state.phase, value=levelValue(id,n,p);
  const values=id==='base'?state.bases:state.jobs,i=id==='base'?stateSlot(p):p;
@@ -502,6 +539,11 @@ document.addEventListener('click',e=>{
   else step(id,(id==='base'?v.b:v.j)+Number(d));
   render();return;
  }
+ if(b.dataset.act==='rina-options'){
+  if(rinaOptionsOpen)resetRinaOptions();
+  else rinaOptionsOpen=true;
+  render(true);return;
+ }
  if(b.dataset.act==='booster-follow'){boosterLevel=null;render(true);return}
  if(b.dataset.act==='backup'){backupMessage='';changeView('backup')}
  if(b.dataset.act==='back-library'){backupMessage='';changeView('now')}
@@ -519,6 +561,8 @@ document.addEventListener('change',e=>{
  if(n.id==='rina-monk'){rinaMonk=n.value;render(true);return}
  if(n.id==='rina-novice'){rinaNovice=n.value;render(true);return}
  if(n.id==='rina-shura-stat'){rinaShuraStat=n.value;render(true);return}
+ if(n.id==='rina-optional-set'){rinaOptionalSet=n.value;rinaOptionalPosition='';render(true);return}
+ if(n.id==='rina-optional-position'){rinaOptionalPosition=n.value;render(true);return}
  if(n.dataset.number==='boosterBase'){
   if(n.value)boosterLevel=clamp(n.value,1,250);
   n.value=boosterBase(snapshot());
@@ -546,6 +590,6 @@ function resized(){
  });
 }
 document.addEventListener('focusout',()=>setTimeout(resized,0));window.addEventListener('resize',resized);window.visualViewport?.addEventListener('resize',resized);
-window.addEventListener('hashchange',()=>{view='now';render(true)});
+window.addEventListener('hashchange',()=>{resetRinaOptions();view='now';render(true)});
 render(true);
 </script></body></html>
