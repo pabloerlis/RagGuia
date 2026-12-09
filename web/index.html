@@ -163,18 +163,18 @@ const BIO_WIKI='https://browiki.org/wiki/';
 const scientistSources={
  start:['Renascimento','Mudança de Classe: Mercadores','Grupo do Éden','Equipamentos do Éden'],
  merch:['Mercadores','Cavalo-de-Pau','Novas habilidades: Mercadores e evoluções#Cavalo-de-Pau','Grupo do Éden'],
- create:['Criadores','Perícia com Machado e Espada','Equipamentos do Éden','Mudança de Classe: Bioquímicos'],
+ create:['Criadores','Perícia com Machado e Espada','Pesquisa de Poções','Equipamentos do Éden','Mudança de Classe: Bioquímicos'],
  cannon:['Bioquímicos','Canhão de Prótons','Aprimorar Carrinho','Propulsão do Carrinho'],
  road:['Grupo do Éden','Mapas','Além do Limite'],
  newclass:['Mudança de Classe: Cientistas','Cientistas'],
- powder:['Cientistas','Botânica','Pólen Explosivo','Espinhos Furiosos'],
+ latecannon:['Cientistas','Botânica','Cultivar Vinha','Cultivar Bárbaro','Canhão de Prótons'],
  optional:['Cultivar Vinha','Cultivar Bárbaro','Eureka','Espinhos Furiosos'],
 };
 const scientistOrders={
  merch:[['Aumentar Capacidade de Carga',5],['Usar Carrinho',10],['Aumentar Capacidade de Carga',10],['Desconto',10],['Superfaturar',10],['Comércio',9]],
- creator:[['Perícia com Machado e Espada',10]],
+ creator:[['Perícia com Machado e Espada',10],['Pesquisa de Poções',10]],
  bio:[['Aprimorar Carrinho',2],['Canhão de Prótons',5],['Aprimorar Carrinho',5],['Propulsão do Carrinho',5]],
- scientist:[['Botânica',3],['Pólen Explosivo',5],['Botânica',5]],
+ scientist:[['Botânica',5],['Cultivar Vinha',3],['Cultivar Bárbaro',1],['Cultivar Bárbaro',5]],
 };
 const SCIENTIST=[
  {title:'Aprendiz T.',level:'Base 1 · Job 1–10',key:'start',
@@ -212,16 +212,16 @@ const SCIENTIST=[
  {title:'Bioquímico · Canhão',level:'Base 99–129',key:'cannon',order:'bio',
   goal:'Aprimorar Carrinho 2 → Canhão de Prótons 5. São 7 pontos de Job; o núcleo cabe no Job 8.',
   stat:'Priorize DES e INT: meta inicial DES 70–80 e INT 60–80, conforme os pontos couberem. Ponha VIT se estiver morrendo ao agrupar.',
-  gear:'Base 100: Maça Bioquímica do Éden. Primeira arma de classe 3: 15 Picaretas Velhas. /navi moc_para01 110/83',
+  gear:'Base 100: pegue a Maça Bioquímica do Éden com 15 Picaretas Velhas. Se tiver o Ticket do Booster, prefira a Clava de Apoio Químico.',
   hunt:'Base 100–109: comece no Magma 2 com as caçadas do Éden. /navi mag_dun02 48/37',
   change:'Equipe Carrinho e Bala de Canhão. O Canhão é físico, ignora DEF e usa a propriedade da bala equipada.',
-  extra:'110+: Santuário de Freya (/navi ra_temple 119/179). 122+: Rudus 1 (/navi ein_fild05 156/288), após liberar o acesso.',
+  extra:'Arma do Éden: /navi moc_para01 110/83. No 110+, Santuário de Freya; no 122+, Rudus 1 (/navi ein_fild05 156/288).',
   extra2:'Bala básica: /navi prt_in 175/137. Use a bala mais barata que mantém o mesmo número de disparos por grupo.',
   task:'Liberar Canhão 5 e pegar a maça'},
  {title:'Bioquímico · Ilusión',level:'Base 130–159',key:'road',order:'bio',
   goal:'Feche Aprimorar Carrinho 5 e Propulsão 5. Abra Ilusión e avance nas novas caçadas do Éden.',
   stat:'Mire DES 90–100 e INT 80–100. VIT ganha prioridade quando o dano e a conjuração já permitem limpar o grupo.',
-  gear:'Mantenha a Maça Bioquímica. Evolua para o conjunto Ilusión; priorize redução de conjuração variável e dano físico à distância.',
+  gear:'Mantenha a Maça Bioquímica ou a Clava. Evolua para Ilusión: priorize dano físico à distância e conjuração variável.',
   hunt:'Base 130: Ninho do Dragão I no Éden. Base 140: faça Ninho do Dragão II; ele dá EXP de classe para completar a árvore.',
   change:'Abra o episódio 17.1 (Ilusión) pra fazer as diárias e farmar as peças. Não precisa de itens de ROPs.',
   task:'Abrir Ilusión e manter Canhão 5'},
@@ -247,28 +247,30 @@ const SCIENTIST=[
   change:'Fale com Aldina. /navi verus04 157/165. Retire a montaria e reduza o peso antes da troca.',
   extra:'Separe 20 Retalhos Negros, 1 Almofada de Alfinetes, 10 Carvões Negros, 10 Correntes e 10 Corais.',
   task:'Concluir a mudança para Cientista'},
- {title:'Cientista · Pólen',level:'Base 200–214',key:'powder',order:'scientist',
-  goal:'Continue de Canhão no começo. Botânica 3 → Pólen Explosivo 5. O núcleo cabe no Job 9.',
-  stat:'Talento: comece pelo POD, que entra na fórmula do Pólen. FOR sustenta o dano físico e VIT ajuda porque o Pólen bate ao seu redor.',
-  stat2:'Mantenha sua INT e DES do Canhão nesta transição. Só avalie reset depois de testar se vai mesmo abandonar o Canhão.',
-  gear:'Pode estrear Pólen com sua arma física atual. Para escolher elemento do Pólen, muda-se o elemento da arma, não da bala.',
-  hunt:'No 200+, inicie as diárias do Além do Limite. Abra o Salão dos Mortos com o Velho Professor (/navi moc_para01 14/19). Diária: /navi niflheim 164/102.',
-  change:'Pólen acerta em 7×7 ao seu redor e não gasta munição. Use o Canhão para atacar de longe quando não for seguro chegar perto.',
-  task:'Maximizar Pólen e testar a transição'},
- {title:'Cientista · Amicitia',level:'Base 215–239',key:'powder',order:'scientist',
-  goal:'Siga de Pólen em Amicitia. Faça as diárias e só mude pro 2º piso no 230 se limpar com segurança.',
-  stat:'Priorize POD até 100. Depois CON serve se faltar precisão; FOR e VIT continuam importantes para dano e sobreviver no corpo a corpo.',
-  gear:'Base 215: Espada Celestial é um alvo de farm para Pólen. Nos Invernais, procure a linha Biologia para essa habilidade.',
-  hunt:'Amicitia 1 a partir do 215; entrada /navi ein_fild08 158/96. No 230, Amicitia 2. Diárias: /navi pub_cat 86/33 e /navi pub_cat 89/32.',
-  change:'A rota não exige Eureka, build crítica, cash ou reset. Ajustes opcionais ficam em Rota → Opções.',
+ {title:'Cientista · Canhão + Bárbaro',level:'Base 200–214',key:'latecannon',order:'scientist',
+  goal:'Continue de Canhão. Faça Botânica 5 → Cultivar Vinha 3 → Cultivar Bárbaro 1 no Job 10.',
+  stat:'Mantenha INT, DES e VIT: dano do Canhão, conjuração e sobrevivência. Não redistribua atributos só porque virou Cientista.',
+  stat2:'Talento: POD é o primeiro alvo pelo ATQ físico; não é um multiplicador direto da fórmula do Canhão como acontece com Espinhos.',
+  gear:'Mantenha sua arma de Canhão. Se ganhou a Clava de Apoio Químico e os refinadores, use nela. Não é obrigatório comprar outra arma.',
+  hunt:'Abra o Salão dos Mortos com o Velho Professor (/navi moc_para01 14/19). Diária: /navi niflheim 164/102.',
+  change:'Cultive o Bárbaro antes de puxar os grupos. Ele custa 2 Frascos de Terrário por invocação e faz o Canhão acertar duas vezes, com animação menor.',
+  extra:'Consiga Frascos de Terrário com outros jogadores ou fabrique com Manipular Poção.',
+  task:'Liberar Cultivar Bárbaro e testar o Canhão'},
+ {title:'Cientista · Amicitia',level:'Base 215–239',key:'latecannon',order:'scientist',
+  goal:'Faça Amicitia de Canhão com Bárbaro. Passe ao 2º piso no 230 se estiver limpando bem.',
+  stat:'Suba POD e mantenha INT/DES. Use VIT e equipamentos defensivos se estiver perdendo tempo por morrer ou não conseguir juntar os grupos.',
+  gear:'Mantenha a arma se ela limpa bem. Para melhorar Canhão com equipamento de farm, procure linha Física nos Invernais.',
+  hunt:'Amicitia 1 no 215, via /navi ein_fild08 158/96. No 230, Amicitia 2.',
+  change:'Diárias: /navi pub_cat 86/33 no primeiro piso e /navi pub_cat 89/32 no segundo.',
   task:'Conseguir limpar os grupos em Amicitia'},
- {title:'Cientista · Teatro',level:'Base 240–250',key:'powder',order:'scientist',
-  goal:'Faça a diária do Teatro em Ruínas (Niflheim 2) e continue de Pólen em grupos controlados.',
-  stat:'Depois do POD, mantenha a precisão suficiente para acertar os monstros. Priorize sobrevivência antes de subir a densidade dos grupos.',
-  gear:'Melhore a Espada Celestial e a linha Invernal de Pólen sem sacrificar resistência nem recuperação.',
-  hunt:'O Teatro fica depois do Salão dos Mortos. Pegue a diária com a Morta Exausta. /navi niflheim 164/102',
-  change:'Não precisa mudar para uma build de MVP para concluir a rota de up.',
+ {title:'Cientista · Teatro',level:'Base 240–250',key:'latecannon',order:'scientist',
+  goal:'Faça a diária do Teatro em Ruínas (Niflheim 2) de Canhão com Bárbaro.',
+  stat:'Mantenha INT para Canhão e VIT para aguentar o mapa. Não invista em crítico sem decidir que vai migrar de habilidade.',
+  gear:'Priorize um conjunto que mantenha o número de disparos baixo. Se ainda mata no mesmo número de Canhões, invista em conjuração ou resistência.',
+  hunt:'O Teatro fica depois do Salão dos Mortos. Diária: /navi niflheim 164/102.',
+  change:'Se o Teatro estiver pesado, continue as diárias anteriores. Não precisa trocar para uma build de MVP.',
   task:'Concluir a rota de up até a base 250'},
+
 ];
 </script>
 <script id="dashboard">
@@ -276,7 +278,7 @@ const $=id=>document.getElementById(id);
 const clean=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const GUIDES=[{id:'aprendiz-inquisidor',server:'Nidhogg',title:'A Inquisição · RinaQuests',detail:'Aprendiz → Inquisidor de Fogueira Espiritual. Consulte as metas e alternativas do guia original.'}];
 GUIDES.push({id:'cardeal-booster',server:'Nidhogg',title:'Cardeal · Booster · Tezone Joga',detail:'Jornada F2P killer em 8 etapas, do Noviço ao Cardeal. Estratégia e economia do vídeo original.'});
-GUIDES.push({id:'aprendiz-cientista',server:'Nidhogg',title:'Cientista · Up F2P',detail:'Aprendiz T. → Criador → Bioquímico de Canhão → Cientista de Pólen.'});
+GUIDES.push({id:'aprendiz-cientista',server:'Nidhogg',title:'Cientista · Up F2P',detail:'Aprendiz T. → Criador → Canhão de Prótons → Cientista com Bárbaro.'});
 const currentGuide=()=>location.hash==='#novica-monja'||location.hash==='#aprendiz-inquisidor';
 let storage;
 try{storage=window.localStorage}catch{}
@@ -699,7 +701,7 @@ function scientistContent(){
   if(s.order==='bio'){
    out.push(blurb('DES · acertar e conjurar','Reduz cast variável e aumenta a precisão.'),blurb('INT · Canhão e SP','Entra na fórmula do Canhão de Prótons e ajuda no SP, embora o golpe seja físico.'),blurb('FOR e VIT','FOR ajuda no ATQ físico; VIT sustenta os grupos. AGI não é prioridade desta rota e SOR fica para depois.'));
   }
-  if(s.order==='scientist')out.push(blurb('POD e CON','POD aumenta o dano do Pólen; CON é uma opção para precisão após o foco em POD.'));
+  if(s.order==='scientist')out.push(blurb('Aproveite os mesmos atributos','A build mantém INT/DES do Canhão. POD ajuda no ataque físico; Espinhos, ao contrário, inclui POD diretamente na fórmula.'));
   out.push(ref(s.order==='bio'?'cannon':s.key));
   if(s.order==='bio')out.push(scientistHelp('Vídeo complementar','https://youtu.be/THSJpJ1Tp1s?t=396','Atributos do Canhão · Ice Zone'));
   return out;
@@ -714,7 +716,8 @@ function scientistContent(){
   });
   if(s.order==='merch'||s.order==='creator')out.push(blurb('Ataque em área','Cavalo-de-Pau não gasta pontos. Equipe e carregue o carrinho.'));
   if(s.order==='bio')out.push(blurb('Primeiro objetivo','No Job 8 você já pode ter Canhão 5. Aprimorar Carrinho 5 e Propulsão 5 fecham no Job 16. Guarde pontos sem função nesta rota até decidir o restante.'));
-  if(s.order==='scientist')out.push(blurb('Não precisa de Eureka para começar','Pólen 5 fecha no Job 9; depois complete Botânica 5. Espinhos e outros caminhos estão em Rota → Opções.'));
+  if(s.order==='creator')out.push(blurb('Pesquisa de Poções 10','Deixe pronta no Criador: a Clava de Apoio Químico +7 ou superior dá +2% de dano à distância por nível aprendido.'));
+  if(s.order==='scientist')out.push(blurb('Destrave primeiro, maximize depois','Bárbaro 1 cabe no Job 10. No Job 14 você pode ter Bárbaro 5 para durar mais. Espinhos não é obrigatório.'));
   out.push(ref(s.order==='bio'?'cannon':s.key));
   if(s.order==='bio')out.push(scientistHelp('Vídeo complementar','https://youtu.be/THSJpJ1Tp1s?t=588','Árvore do Bioquímico · Ice Zone'));
   return out;
@@ -722,12 +725,18 @@ function scientistContent(){
  if(view==='route'&&scientistOptions){
   return [
    blurb('Opções, não requisitos','A rota principal funciona sem reset, ROPs, build de MVP ou dependência de homúnculo.','priority'),
-   blurb('Sem gastar em bala no começo','Se o gasto travar o up, Tornado de Carrinho é a alternativa física em área: pede Aprimorar 1, usa FOR e o peso do carrinho. Não gaste os primeiros pontos nele se já pode usar Canhão.'),
-   blurb('Já tem equipamento de Canhão?','No Cientista, mantenha o Canhão e abra Botânica 5 → Cultivar Vinha 3 → Cultivar Bárbaro. Consome 2 Frascos de Terrário e melhora os disparos.'),
-   blurb('Quer manter distância?','Botânica 5 + Pólen Explosivo 3 liberam Espinhos Furiosos. É área à distância que pode critar e tem conjuração fixa.'),
-   blurb('Booster · edição anterior','A caixa 100 da edição de março incluía Ticket de Armas de Apoio para a Clava de Apoio Químico. Confirme o prêmio da sua edição.'),
+   blurb('Espinhos Furiosos · quando testar','Só no Cientista. É à distância ao redor do alvo, pode critar e chega a 9×9 no nível 6. Tem 0,5 s de conjuração fixa.'),
+   blurb('Espinhos · sequência','Botânica 5 → Pólen Explosivo 3 → Espinhos 6, depois 10. Se for direto, cabe nos Jobs 15 e 19; some os pontos que usou em outras habilidades.'),
+   blurb('Espinhos · equipamento','A Rapieira Infernal no 215 e os Invernais da linha Química dão suporte à build. A Clava de Apoio Químico não dá bônus específico a Espinhos.'),
+   blurb('Quando mudar','Compare no mesmo mapa: quantos golpes e quanto tempo para matar um grupo? Só mude se Espinhos limpar melhor ou com mais segurança. Não precisa resetar para testar a habilidade.'),
+   blurb('Pólen · alternativa corpo a corpo','Botânica 3 → Pólen Explosivo 5. Atinge em 7×7 ao seu redor e não usa bala. É uma alternativa, não uma evolução obrigatória do Canhão.'),
+   blurb('Booster · arma da edição anterior','No 100, use o Ticket de Armas de Apoio na Clava de Apoio Químico. Ela ganha bônus específicos para Canhão no +9 e no +13.'),
+   blurb('Booster · refinos históricos','Na edição de março: +9 na caixa 115, +11 na 145 e +13 na 175. Confirme as caixas da edição em que estiver jogando.'),
+   blurb('Booster · conjunto sombrio','A Manopla Sombria de Apoio Químico dá +15% de Canhão no conjunto com Greva, Malha, Colar e Brinco Sombrios de Apoio, não sozinha.'),
    blurb('Reset · edição anterior','Rezy Tah Dorah: /navi prontera 168/300. A primeira troca de atributos e habilidades era grátis para os personagens inscritos. Não é garantia para a próxima edição.'),
    ref('optional'),
+   scientistHelp('Arma · GNJoy','https://ro.gnjoyamericas.com/pt/intro/database/weapon/detail/590009','Clava de Apoio Químico'),
+   scientistHelp('Conjunto · GNJoy','https://ro.gnjoyamericas.com/pt/intro/database/weapon/detail/24592','Manopla Sombria de Apoio Químico'),
    scientistHelp('Booster · regras oficiais','https://ro.gnjoyamericas.com/pt/news/notice/281','Edição do Nidhogg de março de 2026'),
    scientistHelp('Atualização oficial','https://ro.gnjoyamericas.com/pt/news/notice/446','Rebalanceamento do Cientista · outubro de 2026'),
    scientistHelp('Índice bROWiki',BIO_WIKI+'Guias_de_Classe','Guia de Bio de Ice Zone e materiais da comunidade')
@@ -739,6 +748,9 @@ function scientistContent(){
   if(s.extra2)out.push(blurb('Na missão',s.extra2));
   out.push(ref());
   if(s.key==='road'||s.key==='newclass')out.push(ref('road'));
+  if(s.key==='cannon')out.push(blurb('Booster, se disponível','Escolha a Clava de Apoio Químico para o Canhão. Os níveis dos refinadores e o conjunto sombrio estão em Opções.'));
+  if(s.key==='latecannon')out.push(ref('road'));
+  if(scientistStage===9)out.push(prose('Frascos de Terrário',wikiScientist('Manipular Poção'),'source'));
   if(scientistStage<=3)out.push(scientistHelp('Vídeo complementar','https://youtu.be/XKK6Y81RIRo?t=339','Pós-renascimento · CerosPhantom'));
   else if(scientistStage<=8)out.push(scientistHelp('Vídeo complementar','https://youtu.be/THSJpJ1Tp1s?t=34','Up do Bioquímico · Ice Zone'));
   else out.push(scientistHelp('Vídeo complementar','https://youtu.be/FvKa7mRongM?t=386','Mapas 200–250 · Ice Zone (antes do rebalanceamento)'));

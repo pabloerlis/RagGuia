@@ -203,17 +203,20 @@ const key='ragguia-progress-novica-monja-v1';
    await p.locator('#scientist-stage').selectOption(String(stage));
    const nowText=await verifyPages();
    if(stage===4)a.match(nowText,/Canhão de Prótons 5/);
-   if(stage===9)a.match(nowText,/Pólen Explosivo 5/);
+   if(stage===9)a.match(nowText,/Cultivar Bárbaro 1/);
    for(const name of ['Atributos','Habilidades','Rota']){
     await p.getByRole('tab',{name,exact:true}).click();
     const body=await verifyPages();
     if(name==='Habilidades'&&stage===4)a.match(body,/Canhão de Prótons 5\s*Job 8/);
-    if(name==='Habilidades'&&stage===9)a.match(body,/Pólen Explosivo 5\s*Job 9/);
+    if(name==='Habilidades'&&stage===9)a.match(body,/Cultivar Bárbaro 1\s*Job 10/);
     if(name==='Rota'&&stage===8)a.match(body,/verus04 157\/165/);
    }
   }
   await p.getByRole('button',{name:'Opções',exact:true}).click();
-  a.match(await verifyPages(),/primeira troca de atributos e habilidades era grátis/);
+  const scientistOptions=await verifyPages();
+  a.match(scientistOptions,/primeira troca de atributos e habilidades era grátis/);
+  a.match(scientistOptions,/Espinhos Furiosos/);
+  a.match(scientistOptions,/Clava de Apoio Químico/);
   await p.getByRole('button',{name:'Voltar à rota',exact:true}).click();
   a.doesNotMatch(await verifyPages(),/primeira troca/);
   await p.getByRole('tab',{name:'Agora',exact:true}).click();

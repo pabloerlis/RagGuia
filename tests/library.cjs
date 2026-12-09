@@ -76,6 +76,6 @@ vm.runInNewContext(scientist+`
   if(s.order)a.ok(scientistOrders[s.order].length);
  }
  a.equal(JSON.stringify(scientistOrders.bio.slice(0,2)),JSON.stringify([['Aprimorar Carrinho',2],['Canhão de Prótons',5]]));
- a.equal(JSON.stringify(scientistOrders.scientist.slice(0,2)),JSON.stringify([['Botânica',3],['Pólen Explosivo',5]]));
+ a.equal(JSON.stringify(scientistOrders.scientist.slice(0,2)),JSON.stringify([['Botânica',5],['Cultivar Vinha',3]]));
 `,{a});
 console.log('OK: Cientista do Aprendiz T. ao 250, rotas e pré-requisitos.');
