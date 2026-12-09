@@ -18,19 +18,19 @@ h1,h2,h3,p{margin:0}small,.label,.muted{font-size:.875rem;color:var(--muted)}h1{
 [aria-current=step]{font-weight:700}.milestone{color:var(--mint);font-variant-numeric:tabular-nums}
 @media(max-height:410px){.card.priority h3{font-size:.99rem}.guide-meta{display:none}.controls{gap:2px 5px}}
 [data-native-update] .legacy-update,body:not([data-native-update]) .native-update{display:none!important}
-.library-utilities{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.library-utilities{display:flex;gap:4px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:.84rem}.library-utilities .library-link{margin:0;padding:3px 5px}#screen.is-library{grid-template-rows:auto auto minmax(0,1fr)}#scientist-stage{max-width:100%;width:100%;padding:4px}
 .avatar{width:46px;height:46px;flex:none;display:block}.screen-heading{display:flex;gap:8px;align-items:center;min-width:0}.screen-heading h2{overflow-wrap:anywhere}
 .backup-code{width:100%;padding:5px 8px}.compact-action{padding:4px 8px;font-size:.84rem}
 @media(max-height:490px){.avatar{width:32px;height:32px}}
 .details-button{background:#1b3331;border-color:#5b8276;color:var(--mint);font-weight:700}
-.card input[data-cardinal-check]{min-height:22px;width:22px;flex:none;accent-color:var(--mint)}
+.scientist-check{display:flex;align-items:flex-start;gap:.65rem}.card input[data-scientist-check],.card input[data-cardinal-check]{min-height:22px;width:22px;flex:none;accent-color:var(--mint)}
 .card .details-button{margin-top:9px}.paging.quiet{visibility:hidden}
 @media(max-height:490px){.card.has-details{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;column-gap:7px;row-gap:4px}.card.has-details h3{grid-area:1/1;margin:0}.card.has-details p{grid-area:2/1/3/-1}.card.has-details .details-button{grid-area:1/2;margin:0}}
 </style></head><body>
 <main id="shell">
 <header class="top"><div class="brand"><span class="rune" aria-hidden="true">R</span><div><div class="eyebrow">Ragnarok Online LATAM</div><h1>RagGuia</h1></div></div><div class="tools" id="tools" hidden><button id="library-home" type="button" aria-label="Voltar à biblioteca">Guias</button><button id="open-levels" class="levels-button" type="button" aria-label="Alterar classe, nível base e job"><span>Base / Job</span><b id="level-pill"></b></button></div></header>
 <nav class="nav" id="navigation" aria-label="Seções do guia" role="tablist" hidden><button data-view="now" role="tab" aria-controls="screen">Agora</button><button data-view="stats" role="tab" aria-controls="screen">Atributos</button><button data-view="skills" role="tab" aria-controls="screen">Habilidades</button><button data-view="route" role="tab" aria-controls="screen">Rota</button></nav>
-<section id="screen" aria-labelledby="screen-title"><div class="screen-head" id="screen-head"></div><div id="viewport"><div id="flow"></div></div></section>
+<section id="screen" aria-labelledby="screen-title"><div class="screen-head" id="screen-head"></div><div id="library-utilities" class="library-utilities" hidden><a class="library-link" href="#booster">Booster</a><a class="library-link native-update" href="/__ragguia_update">Buscar atualização</a><button class="legacy-update compact-action" data-act="legacy-update">Atualização</button><button class="compact-action" data-act="backup">Backup</button></div><div id="viewport"><div id="flow"></div></div></section>
 <footer class="paging" id="paging" aria-label="Paginação"><button id="previous" type="button">Anterior</button><span id="counter" aria-live="polite">1 / 1</span><button id="next" type="button">Próxima</button></footer>
 </main>
 <script id="model">
@@ -158,11 +158,125 @@ function levelValue(id,raw,p){
  return id==='base'?clamp(raw,limits.min,limits.max):clamp(raw,1,limits.job);
 }
 </script>
+<script id="scientist-data">
+const BIO_WIKI='https://browiki.org/wiki/';
+const scientistSources={
+ start:['Renascimento','Mudança de Classe: Mercadores','Grupo do Éden','Equipamentos do Éden'],
+ merch:['Mercadores','Cavalo-de-Pau','Novas habilidades: Mercadores e evoluções#Cavalo-de-Pau','Grupo do Éden'],
+ create:['Criadores','Perícia com Machado e Espada','Equipamentos do Éden','Mudança de Classe: Bioquímicos'],
+ cannon:['Bioquímicos','Canhão de Prótons','Aprimorar Carrinho','Propulsão do Carrinho'],
+ road:['Grupo do Éden','Mapas','Além do Limite'],
+ newclass:['Mudança de Classe: Cientistas','Cientistas'],
+ powder:['Cientistas','Botânica','Pólen Explosivo','Espinhos Furiosos'],
+ optional:['Cultivar Vinha','Cultivar Bárbaro','Eureka','Espinhos Furiosos'],
+};
+const scientistOrders={
+ merch:[['Aumentar Capacidade de Carga',5],['Usar Carrinho',10],['Aumentar Capacidade de Carga',10],['Desconto',10],['Superfaturar',10],['Comércio',9]],
+ creator:[['Perícia com Machado e Espada',10]],
+ bio:[['Aprimorar Carrinho',2],['Canhão de Prótons',5],['Aprimorar Carrinho',5],['Propulsão do Carrinho',5]],
+ scientist:[['Botânica',3],['Pólen Explosivo',5],['Botânica',5]],
+};
+const SCIENTIST=[
+ {title:'Aprendiz T.',level:'Base 1 · Job 1–10',key:'start',
+  goal:'Faça o tutorial e pegue Habilidades Básicas 9. No Job 10, vire Mercador T.',
+  stat:'Comece com FOR para o ataque básico e DES se estiver errando. Guarde o restante para a próxima etapa.',
+  gear:'Fale com o Especialista BK para pegar a espada inicial. Use a faca do Aprendiz até poder equipar a espada. /navi moc_para01 110/79',
+  hunt:'Comece pela missão Trabalho Braçal em Payon. /navi payon 173/77',
+  change:'No Job 10, fale com o Mercador da Guilda. /navi alberta_in 56/43',
+  task:'Virar Mercador T. no Job 10'},
+ {title:'Mercador T. · início',level:'Base inicial · Job 1–35',key:'merch',order:'merch',
+  goal:'Equipe um carrinho e confira se Cavalo-de-Pau já aparece nas suas habilidades.',
+  stat:'Metas iniciais da rota: DES 25–30 e FOR 40. Depois suba VIT se os grupos já estiverem machucando.',
+  gear:'Use a espada inicial do Éden. Alugue o carrinho na Kafra e coloque itens baratos no próprio carrinho.',
+  hunt:'A partir da base 15, faça Cogumelo Estranho em Payon e depois Guerra aos Mortos na Vila dos Arqueiros.',
+  change:'Cavalo-de-Pau não gasta ponto de Job. Se já estiver na árvore, use desde agora; só siga a missão se estiver ausente.',
+  task:'Equipar carrinho e começar a upar'},
+ {title:'Mercador T. · área',level:'Job 35–50',key:'merch',order:'merch',
+  goal:'Use Cavalo-de-Pau em grupos pequenos. Feche Job 50 antes de virar Criador.',
+  stat:'Mantenha DES perto de 30 enquanto acerta bem. Suba FOR para dano e VIT para aguentar mais de um monstro.',
+  gear:'Cavalo-de-Pau fica mais forte com o carrinho carregado. Peso no inventário não conta.',
+  hunt:'Na base 40, pegue Família Orc no Éden. Mapa gef_fild10',
+  change:'Só se a habilidade não apareceu: a missão da wiki pede Job 35. Gusangs: /navi alberta 232/106.',
+  extra:'Para a missão, leve 1 Suco de Banana por conversa, 2 Sucos de Uva, 25 Ferros, 6 Tentáculos, 30 Mucos Pegajosos e 20 Asas de Mosca.',
+  task:'Aprender Cavalo-de-Pau e fechar Job 50'},
+ {title:'Criador · 99/70',level:'Classe 2 trans',key:'create',order:'creator',
+  goal:'Equipe a Espada Alquímica do Éden e use Cavalo-de-Pau até base 99 / Job 70.',
+  stat:'Referência do Criador Lenhador no bROWiki: FOR 70–80, AGI 80–90, VIT 1–20, INT 1–10, DES 30 e SOR 1.',
+  stat2:'Sem reset garantido: não copie a AGI alta da referência. Nesta rota, reserve pontos para INT e DES do Canhão; FOR e VIT ajudam até lá.',
+  gear:'Base 45 e já Criador: escolha Espada Alquímica com Michael. /navi moc_para01 110/83',
+  hunt:'Orcs até a base 50; siga nas caçadas do Éden de 50–69 (Verit/Minorous) e de 70–99 (Petites 75+, Einbroch 80+).',
+  change:'Mercador T. Job 50: vá ao Livro de Ymir. /navi yuno_in02 93/204',
+  extra:'Criador 99/70: comece com o Membro Alquimista. /navi alde_alche 35/186',
+  extra2:'A missão passa por Devries, em Lighthalzen, e pede 100 Esporos Venenosos no teste.',
+  task:'Virar Bioquímico no 99/70'},
+ {title:'Bioquímico · Canhão',level:'Base 99–129',key:'cannon',order:'bio',
+  goal:'Aprimorar Carrinho 2 → Canhão de Prótons 5. São 7 pontos de Job; o núcleo cabe no Job 8.',
+  stat:'Priorize DES e INT: meta inicial DES 70–80 e INT 60–80, conforme os pontos couberem. Ponha VIT se estiver morrendo ao agrupar.',
+  gear:'Base 100: Maça Bioquímica do Éden. Primeira arma de classe 3: 15 Picaretas Velhas. /navi moc_para01 110/83',
+  hunt:'Base 100–109: comece no Magma 2 com as caçadas do Éden. /navi mag_dun02 48/37',
+  change:'Equipe Carrinho e Bala de Canhão. O Canhão é físico, ignora DEF e usa a propriedade da bala equipada.',
+  extra:'110+: Santuário de Freya (/navi ra_temple 119/179). 122+: Rudus 1 (/navi ein_fild05 156/288), após liberar o acesso.',
+  extra2:'Bala básica: /navi prt_in 175/137. Use a bala mais barata que mantém o mesmo número de disparos por grupo.',
+  task:'Liberar Canhão 5 e pegar a maça'},
+ {title:'Bioquímico · Ilusión',level:'Base 130–159',key:'road',order:'bio',
+  goal:'Feche Aprimorar Carrinho 5 e Propulsão 5. Abra Ilusión e avance nas novas caçadas do Éden.',
+  stat:'Mire DES 90–100 e INT 80–100. VIT ganha prioridade quando o dano e a conjuração já permitem limpar o grupo.',
+  gear:'Mantenha a Maça Bioquímica. Evolua para o conjunto Ilusión; priorize redução de conjuração variável e dano físico à distância.',
+  hunt:'Base 130: Ninho do Dragão I no Éden. Base 140: faça Ninho do Dragão II; ele dá EXP de classe para completar a árvore.',
+  change:'Abra o episódio 17.1 (Ilusión) pra fazer as diárias e farmar as peças. Não precisa de itens de ROPs.',
+  task:'Abrir Ilusión e manter Canhão 5'},
+ {title:'Bioquímico · Verus',level:'Base 160–174',key:'road',order:'bio',
+  goal:'Continue de Canhão; abra Verus agora pra não chegar no 200 sem acesso à troca.',
+  stat:'DES e INT ainda ajudam a conjurar; VIT ajuda nos grupos. Suba FOR depois que estiver confortável com cast e sobrevivência.',
+  gear:'Se o Ilusión ainda limpa bem, mantenha. Automatron é melhoria, não obrigação para avançar.',
+  hunt:'Faça as caçadas de Torre Distorcida no Éden. Em Verus, conclua Investigações para abrir as diárias.',
+  change:'Use Propulsão para juntar grupos pequenos, solte Canhão no centro e recue se o grupo não cair.',
+  task:'Abrir Verus e preparar o nível 175'},
+ {title:'Bioquímico · Além do Limite',level:'Base 175–189',key:'road',order:'bio',
+  goal:'Pegue Além do Limite: comece no Porão de Glast Heim; no 180, avance para a Mina de Einbech 3.',
+  stat:'Referência da rota, não exigência da wiki: DES 100, INT 100–110 e VIT 80–100 conforme o orçamento de pontos.',
+  gear:'Só troque a arma se diminuir o número de Canhões por grupo. Mantenha HP/SP suficientes para concluir a diária.',
+  hunt:'Porão: /navi glast_01 191/273. Mina: pegue a diária com Sally a partir do 180. /navi einbech 143/244',
+  change:'Use o nível 175 para estabilizar o dano e a sobrevivência antes de ir para uma caça mais pesada.',
+  task:'Completar diárias até o 190'},
+ {title:'Bioquímico · 200/70',level:'Base 190–200',key:'newclass',order:'bio',
+  goal:'Faça Lago do Abismo 4 até base 200 / Job 70. Depois vá a Verus virar Cientista.',
+  stat:'Complete VIT e mantenha INT/DES para o Canhão. Não reinicie a build só por mudar de classe: ela continua útil no começo.',
+  gear:'Equipamentos Cinzentos começam no 190; não troque todo o conjunto se o atual já entrega a caçada.',
+  hunt:'Lago do Abismo 4, com a diária Além do Limite. Acesso: /navi hu_fild05 168/302.',
+  change:'Fale com Aldina. /navi verus04 157/165. Retire a montaria e reduza o peso antes da troca.',
+  extra:'Separe 20 Retalhos Negros, 1 Almofada de Alfinetes, 10 Carvões Negros, 10 Correntes e 10 Corais.',
+  task:'Concluir a mudança para Cientista'},
+ {title:'Cientista · Pólen',level:'Base 200–214',key:'powder',order:'scientist',
+  goal:'Continue de Canhão no começo. Botânica 3 → Pólen Explosivo 5. O núcleo cabe no Job 9.',
+  stat:'Talento: comece pelo POD, que entra na fórmula do Pólen. FOR sustenta o dano físico e VIT ajuda porque o Pólen bate ao seu redor.',
+  stat2:'Mantenha sua INT e DES do Canhão nesta transição. Só avalie reset depois de testar se vai mesmo abandonar o Canhão.',
+  gear:'Pode estrear Pólen com sua arma física atual. Para escolher elemento do Pólen, muda-se o elemento da arma, não da bala.',
+  hunt:'No 200+, inicie as diárias do Além do Limite. Abra o Salão dos Mortos com o Velho Professor (/navi moc_para01 14/19). Diária: /navi niflheim 164/102.',
+  change:'Pólen acerta em 7×7 ao seu redor e não gasta munição. Use o Canhão para atacar de longe quando não for seguro chegar perto.',
+  task:'Maximizar Pólen e testar a transição'},
+ {title:'Cientista · Amicitia',level:'Base 215–239',key:'powder',order:'scientist',
+  goal:'Siga de Pólen em Amicitia. Faça as diárias e só mude pro 2º piso no 230 se limpar com segurança.',
+  stat:'Priorize POD até 100. Depois CON serve se faltar precisão; FOR e VIT continuam importantes para dano e sobreviver no corpo a corpo.',
+  gear:'Base 215: Espada Celestial é um alvo de farm para Pólen. Nos Invernais, procure a linha Biologia para essa habilidade.',
+  hunt:'Amicitia 1 a partir do 215; entrada /navi ein_fild08 158/96. No 230, Amicitia 2. Diárias: /navi pub_cat 86/33 e /navi pub_cat 89/32.',
+  change:'A rota não exige Eureka, build crítica, cash ou reset. Ajustes opcionais ficam em Rota → Opções.',
+  task:'Conseguir limpar os grupos em Amicitia'},
+ {title:'Cientista · Teatro',level:'Base 240–250',key:'powder',order:'scientist',
+  goal:'Faça a diária do Teatro em Ruínas (Niflheim 2) e continue de Pólen em grupos controlados.',
+  stat:'Depois do POD, mantenha a precisão suficiente para acertar os monstros. Priorize sobrevivência antes de subir a densidade dos grupos.',
+  gear:'Melhore a Espada Celestial e a linha Invernal de Pólen sem sacrificar resistência nem recuperação.',
+  hunt:'O Teatro fica depois do Salão dos Mortos. Pegue a diária com a Morta Exausta. /navi niflheim 164/102',
+  change:'Não precisa mudar para uma build de MVP para concluir a rota de up.',
+  task:'Concluir a rota de up até a base 250'},
+];
+</script>
 <script id="dashboard">
 const $=id=>document.getElementById(id);
 const clean=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const GUIDES=[{id:'aprendiz-inquisidor',server:'Nidhogg',title:'A Inquisição · RinaQuests',detail:'Aprendiz → Inquisidor de Fogueira Espiritual. Consulte as metas e alternativas do guia original.'}];
 GUIDES.push({id:'cardeal-booster',server:'Nidhogg',title:'Cardeal · Booster · Tezone Joga',detail:'Jornada F2P killer em 8 etapas, do Noviço ao Cardeal. Estratégia e economia do vídeo original.'});
+GUIDES.push({id:'aprendiz-cientista',server:'Nidhogg',title:'Cientista · Up F2P',detail:'Aprendiz T. → Criador → Bioquímico de Canhão → Cientista de Pólen.'});
 const currentGuide=()=>location.hash==='#novica-monja'||location.hash==='#aprendiz-inquisidor';
 let storage;
 try{storage=window.localStorage}catch{}
@@ -553,15 +667,101 @@ function cardinalContent(){
  return out;
 }
 
+const onScientist=()=>location.hash==='#aprendiz-cientista';
+const SCIENTIST_KEY='ragguia-cientista-v1';
+let scientistStage=0,scientistOptions=false,scientistChecks={};
+try{
+ const saved=JSON.parse(storage?.getItem(SCIENTIST_KEY)||'{}');
+ scientistStage=clamp(saved.stage,0,SCIENTIST.length-1);
+ scientistChecks=saved.checks&&typeof saved.checks==='object'&&!Array.isArray(saved.checks)?saved.checks:{};
+}catch{}
+function saveScientist(){
+ try{storage?.setItem(SCIENTIST_KEY,JSON.stringify({stage:scientistStage,checks:scientistChecks}))}catch{}
+}
+function wikiScientist(title){
+ const [name,anchor]=title.split('#'),slug=x=>encodeURIComponent(x.replaceAll(' ','_'));
+ return '<a href="'+BIO_WIKI+slug(name)+(anchor?'#'+slug(anchor):'')+'">'+clean(anchor||name)+'</a>';
+}
+function scientistHelp(title,url,label){
+ return prose(title,'<a href="'+url+'">'+clean(label)+'</a>','source');
+}
+function scientistContent(){
+ const s=SCIENTIST[scientistStage], out=[];
+ const blurb=(title,body,kind)=>prose(title,clean(body),kind);
+ const ref=(key=s.key)=>prose('Fonte · bROWiki',scientistSources[key].map(wikiScientist).join(' · '),'source');
+ const nextBtn='<button type="button" data-act="scientist-next" '+(scientistStage===SCIENTIST.length-1?'disabled':'')+'>Próxima etapa</button>';
+ if(view==='character'){
+  return [card('Etapa do guia','<label><span class="label">Classe e faixa de nível</span><select id="scientist-stage">'+SCIENTIST.map((x,i)=>'<option value="'+i+'" '+(i===scientistStage?'selected':'')+'>'+clean(x.title+' · '+x.level)+'</option>').join('')+'</select></label>'),blurb('Progresso independente','A etapa é escolhida por você e fica salva neste aparelho. Não altera os outros guias.')];
+ }
+ if(view==='stats'){
+  out.push(blurb('Onde pôr os pontos agora',s.stat,'priority'));
+  if(s.stat2)out.push(blurb('Ajuste sem reset',s.stat2));
+  if(s.order==='bio'){
+   out.push(blurb('DES · acertar e conjurar','Reduz cast variável e aumenta a precisão.'),blurb('INT · Canhão e SP','Entra na fórmula do Canhão de Prótons e ajuda no SP, embora o golpe seja físico.'),blurb('FOR e VIT','FOR ajuda no ATQ físico; VIT sustenta os grupos. AGI não é prioridade desta rota e SOR fica para depois.'));
+  }
+  if(s.order==='scientist')out.push(blurb('POD e CON','POD aumenta o dano do Pólen; CON é uma opção para precisão após o foco em POD.'));
+  out.push(ref(s.order==='bio'?'cannon':s.key));
+  if(s.order==='bio')out.push(scientistHelp('Vídeo complementar','https://youtu.be/THSJpJ1Tp1s?t=396','Atributos do Canhão · Ice Zone'));
+  return out;
+ }
+ if(view==='skills'){
+  const tree=scientistOrders[s.order]||[['Habilidades Básicas',9]], count={};
+  let spent=0;
+  out.push(blurb('Ordem de investimento','Siga de cima para baixo. Os jobs são o mínimo se você não gastar pontos fora desta sequência.','priority'));
+  tree.forEach(([name,target])=>{
+   spent+=target-(count[name]||0);count[name]=target;
+   out.push(row(clean(name)+' '+target,'Job '+(spent+1)));
+  });
+  if(s.order==='merch'||s.order==='creator')out.push(blurb('Ataque em área','Cavalo-de-Pau não gasta pontos. Equipe e carregue o carrinho.'));
+  if(s.order==='bio')out.push(blurb('Primeiro objetivo','No Job 8 você já pode ter Canhão 5. Aprimorar Carrinho 5 e Propulsão 5 fecham no Job 16. Guarde pontos sem função nesta rota até decidir o restante.'));
+  if(s.order==='scientist')out.push(blurb('Não precisa de Eureka para começar','Pólen 5 fecha no Job 9; depois complete Botânica 5. Espinhos e outros caminhos estão em Rota → Opções.'));
+  out.push(ref(s.order==='bio'?'cannon':s.key));
+  if(s.order==='bio')out.push(scientistHelp('Vídeo complementar','https://youtu.be/THSJpJ1Tp1s?t=588','Árvore do Bioquímico · Ice Zone'));
+  return out;
+ }
+ if(view==='route'&&scientistOptions){
+  return [
+   blurb('Opções, não requisitos','A rota principal funciona sem reset, ROPs, build de MVP ou dependência de homúnculo.','priority'),
+   blurb('Sem gastar em bala no começo','Se o gasto travar o up, Tornado de Carrinho é a alternativa física em área: pede Aprimorar 1, usa FOR e o peso do carrinho. Não gaste os primeiros pontos nele se já pode usar Canhão.'),
+   blurb('Já tem equipamento de Canhão?','No Cientista, mantenha o Canhão e abra Botânica 5 → Cultivar Vinha 3 → Cultivar Bárbaro. Consome 2 Frascos de Terrário e melhora os disparos.'),
+   blurb('Quer manter distância?','Botânica 5 + Pólen Explosivo 3 liberam Espinhos Furiosos. É área à distância que pode critar e tem conjuração fixa.'),
+   blurb('Booster · edição anterior','A caixa 100 da edição de março incluía Ticket de Armas de Apoio para a Clava de Apoio Químico. Confirme o prêmio da sua edição.'),
+   blurb('Reset · edição anterior','Rezy Tah Dorah: /navi prontera 168/300. A primeira troca de atributos e habilidades era grátis para os personagens inscritos. Não é garantia para a próxima edição.'),
+   ref('optional'),
+   scientistHelp('Booster · regras oficiais','https://ro.gnjoyamericas.com/pt/news/notice/281','Edição do Nidhogg de março de 2026'),
+   scientistHelp('Atualização oficial','https://ro.gnjoyamericas.com/pt/news/notice/446','Rebalanceamento do Cientista · outubro de 2026'),
+   scientistHelp('Índice bROWiki',BIO_WIKI+'Guias_de_Classe','Guia de Bio de Ice Zone e materiais da comunidade')
+  ];
+ }
+ if(view==='route'){
+  out.push(blurb('Equipamento F2P',s.gear,'priority'),blurb('Onde upar',s.hunt),blurb('Como avançar',s.change));
+  if(s.extra)out.push(blurb('Confira antes',s.extra));
+  if(s.extra2)out.push(blurb('Na missão',s.extra2));
+  out.push(ref());
+  if(s.key==='road'||s.key==='newclass')out.push(ref('road'));
+  if(scientistStage<=3)out.push(scientistHelp('Vídeo complementar','https://youtu.be/XKK6Y81RIRo?t=339','Pós-renascimento · CerosPhantom'));
+  else if(scientistStage<=8)out.push(scientistHelp('Vídeo complementar','https://youtu.be/THSJpJ1Tp1s?t=34','Up do Bioquímico · Ice Zone'));
+  else out.push(scientistHelp('Vídeo complementar','https://youtu.be/FvKa7mRongM?t=386','Mapas 200–250 · Ice Zone (antes do rebalanceamento)'));
+  return out;
+ }
+ const key=String(scientistStage);
+ return [blurb('Seu próximo passo',s.goal,'priority'),
+  card('', '<div class="controls"><button type="button" data-act="scientist-prev" '+(scientistStage===0?'disabled':'')+'>Etapa anterior</button>'+nextBtn+'</div>'),
+  card('Seu progresso','<label class="scientist-check"><input type="checkbox" data-scientist-check="'+key+'" '+(scientistChecks[key]?'checked':'')+'><span>'+clean(s.task)+'</span></label>'),
+  blurb('Faixa deste marco',s.level+' · Veja os mapas, equipamentos e comandos em Rota.')];
+}
+
 function content(){
- const boost=onBooster(),cardinal=onCardinal(),active=currentGuide()||boost||cardinal;
+ const boost=onBooster(),cardinal=onCardinal(),scientist=onScientist(),active=currentGuide()||boost||cardinal||scientist;
  const v=snapshot(); let label='',tag='',body=[],extra='';
  $('tools').hidden=!active;$('navigation').hidden=!active;
- $('level-pill').textContent=cardinal?(cardinalStage+1)+' / 8':boost?boosterBase(v):v.b+' / '+v.j;
- $('open-levels').querySelector('span').textContent=cardinal?'Etapa atual':boost?'Nível da consulta':'Base / Job';
- $('open-levels').setAttribute('aria-label',cardinal?'Alterar etapa do Cardeal':boost?'Alterar nível da consulta do Booster':'Alterar classe, nível base e job');
+ const libraryOpen=!active&&view!=='backup';
+ $('library-utilities').hidden=!libraryOpen;$('screen').classList.toggle('is-library',libraryOpen);
+ $('level-pill').textContent=scientist?(scientistStage+1)+' / '+SCIENTIST.length:cardinal?(cardinalStage+1)+' / 8':boost?boosterBase(v):v.b+' / '+v.j;
+ $('open-levels').querySelector('span').textContent=cardinal||scientist?'Etapa atual':boost?'Nível da consulta':'Base / Job';
+ $('open-levels').setAttribute('aria-label',scientist?'Alterar etapa do Cientista':cardinal?'Alterar etapa do Cardeal':boost?'Alterar nível da consulta do Booster':'Alterar classe, nível base e job');
  document.querySelectorAll('[data-view]').forEach((b,i)=>{
-  b.textContent=(cardinal?cardinalTabs:boost?boosterTabs:normalTabs)[i];
+  b.textContent=(cardinal||scientist?cardinalTabs:boost?boosterTabs:normalTabs)[i];
   b.setAttribute('aria-selected',b.dataset.view===view?'true':'false');
  });
  if(!active&&view==='backup'){
@@ -574,8 +774,11 @@ function content(){
  }else if(!active){
   label='Biblioteca';tag=GUIDES.length+' guia'+(GUIDES.length===1?'':'s');
   body=GUIDES.map(g=>card(clean(g.title),`<p>${clean(g.detail)}</p><p class="muted">${clean(g.server)} · LATAM</p><a class="library-link" href="#${g.id}">Abrir guia</a>`,'priority'));
-  body.push(card('', '<div class="library-utilities"><a class="library-link" href="#booster">Booster</a><a class="library-link native-update" href="/__ragguia_update">Buscar atualização</a><button class="legacy-update compact-action" data-act="legacy-update">Atualização</button><button class="compact-action" data-act="backup">Backup</button></div>'));
   if(backupMessage)body.push(prose('Atualização',clean(backupMessage),'priority'));
+ }else if(scientist){
+  label=view==='character'?'Seu marco':view==='route'&&scientistOptions?'Opções':SCIENTIST[scientistStage].title;
+  tag='Etapa '+(scientistStage+1)+' / '+SCIENTIST.length;body=scientistContent();
+  if(view==='route')extra='<button type="button" data-act="scientist-options">'+(scientistOptions?'Voltar à rota':'Opções')+'</button>';
  }else if(cardinal){
   label=view==='character'?'Seu marco':view==='route'&&cardinalOptional?'Mega Booster':CARDINAL[cardinalStage].label;tag='Etapa '+(cardinalStage+1)+' / 8';body=cardinalContent();
   if(view==='route')extra='<button type="button" data-act="cardinal-options">'+(cardinalOptional?'Voltar F2P':'Mega Booster')+'</button>';
@@ -604,7 +807,7 @@ function content(){
  }else{
   label='Seu próximo passo';tag=CNAME[v.p];body=rinaProgress(v);
  }
- $('screen-head').innerHTML=`<div class="screen-heading">${active&&!boost&&!cardinal&&!detailOrigin&&view==='now'?portrait(v.p):''}<div class="heading-copy"><h2 id="screen-title" tabindex="-1">${label}</h2>${active&&!detailOrigin&&view==='now'?'<p class="guide-meta">'+(cardinal?'Nidhogg · Guia de Tezone Joga':boost?'Nidhogg · Referência offline':'Nidhogg · Guia do RinaQuests')+'</p>':''}</div></div>${extra||`<span class="badge">${tag}</span>`}`;
+ $('screen-head').innerHTML=`<div class="screen-heading">${active&&!boost&&!cardinal&&!scientist&&!detailOrigin&&view==='now'?portrait(v.p):''}<div class="heading-copy"><h2 id="screen-title" tabindex="-1">${label}</h2>${active&&!detailOrigin&&view==='now'?'<p class="guide-meta">'+(scientist?'Nidhogg · Rota F2P · bROWiki':cardinal?'Nidhogg · Guia de Tezone Joga':boost?'Nidhogg · Referência offline':'Nidhogg · Guia do RinaQuests')+'</p>':''}</div></div>${extra||`<span class="badge">${tag}</span>`}`;
  return body;
 }
 // Fit semantic cards into the actual viewport; fixed controls don't consume the reading area.
@@ -627,7 +830,7 @@ function render(reset=false){
  pages=partition(items,vp.clientHeight,x=>{m.innerHTML=x.join('');return m.offsetHeight});
  m.remove();fitSize=viewportSize();showPage();
 }
-function changeView(v){if(view==='character'&&v==='character')v=previousView;else if(v==='character')previousView=view;detailOrigin=null;resetRinaOptions();view=v;render(true)}
+function changeView(v){scientistOptions=false;if(view==='character'&&v==='character')v=previousView;else if(v==='character')previousView=view;detailOrigin=null;resetRinaOptions();view=v;render(true)}
 function step(id,n){
  const p=state.phase, value=levelValue(id,n,p);
  const values=id==='base'?state.bases:state.jobs,i=id==='base'?stateSlot(p):p;
@@ -657,6 +860,10 @@ document.addEventListener('click',e=>{
   else step(id,(id==='base'?v.b:v.j)+Number(d));
   render();return;
  }
+ if(b.dataset.act==='scientist-prev'||b.dataset.act==='scientist-next'){
+  scientistStage=clamp(scientistStage+(b.dataset.act==='scientist-next'?1:-1),0,SCIENTIST.length-1);saveScientist();render(true);return;
+ }
+ if(b.dataset.act==='scientist-options'){scientistOptions=!scientistOptions;render(true);return}
  if(b.dataset.act==='cardinal-prev'||b.dataset.act==='cardinal-next'){cardinalStage=clamp(cardinalStage+(b.dataset.act==='cardinal-next'?1:-1),0,7);saveCardinal();render(true);return}
  if(b.dataset.act==='cardinal-options'){cardinalOptional=!cardinalOptional;render(true);return}
  if(b.dataset.act==='rina-details'){
@@ -682,6 +889,8 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('change',e=>{
  const n=e.target;
+ if(n.id==='scientist-stage'){scientistStage=clamp(n.value,0,SCIENTIST.length-1);saveScientist();view='now';render(true);return}
+ if(n.dataset.scientistCheck){scientistChecks[n.dataset.scientistCheck]=n.checked;saveScientist();return}
  if(n.id==='cardinal-stage'){cardinalStage=clamp(n.value,0,7);saveCardinal();view='now';render(true);return}
  if(n.dataset.cardinalCheck){cardinalChecks[n.dataset.cardinalCheck]=n.checked;saveCardinal();return}
  if(n.id==='booster-category'){boosterSection=n.value;render(true);return}
@@ -725,6 +934,6 @@ function resized(){
  });
 }
 document.addEventListener('focusout',()=>setTimeout(resized,0));window.addEventListener('resize',resized);window.visualViewport?.addEventListener('resize',resized);
-window.addEventListener('hashchange',()=>{cardinalOptional=false;detailOrigin=null;resetRinaOptions();view='now';render(true)});
+window.addEventListener('hashchange',()=>{scientistOptions=false;cardinalOptional=false;detailOrigin=null;resetRinaOptions();view='now';render(true)});
 render(true);
 </script></body></html>

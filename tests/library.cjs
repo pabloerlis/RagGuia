@@ -64,3 +64,18 @@ a.deepEqual(stages.filter(x=>x.budget).map(x=>{const b=x.budget,total=b.prev+b.b
 a.ok(html.includes("ragguia-cardeal-v1"));
 a.ok(html.includes("S7VOW0TEfns?t="));
 console.log('OK: marcos, atributos e balanços do Cardeal do Tezone Joga.');
+const scientist=html.match(/<script id="scientist-data">([\s\S]*?)<\/script>/)[1];
+vm.runInNewContext(scientist+`
+ a.equal(SCIENTIST.length,12);
+ a.equal(SCIENTIST[0].title,'Aprendiz T.');
+ a.match(SCIENTIST[3].goal,/99 \\/ Job 70/);
+ a.match(SCIENTIST[8].goal,/200 \\/ Job 70/);
+ a.match(SCIENTIST[11].level,/240–250/);
+ for(const s of SCIENTIST){
+  a.ok(scientistSources[s.key].length);
+  if(s.order)a.ok(scientistOrders[s.order].length);
+ }
+ a.equal(JSON.stringify(scientistOrders.bio.slice(0,2)),JSON.stringify([['Aprimorar Carrinho',2],['Canhão de Prótons',5]]));
+ a.equal(JSON.stringify(scientistOrders.scientist.slice(0,2)),JSON.stringify([['Botânica',3],['Pólen Explosivo',5]]));
+`,{a});
+console.log('OK: Cientista do Aprendiz T. ao 250, rotas e pré-requisitos.');

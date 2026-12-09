@@ -12,7 +12,7 @@ const key='ragguia-progress-novica-monja-v1';
   await p.addInitScript(k=>{if(!localStorage[k])localStorage[k]=JSON.stringify({phase:5,bases:[99,98],jobs:[10,50,50,10,50,67],actual:[null,null]})},key);
   await p.goto(url);
   await p.evaluate(()=>{document.body.setAttribute('data-native-update','');render()});
-  a.equal(await p.evaluate(()=>GUIDES.length),2);
+  a.equal(await p.evaluate(()=>GUIDES.length),3);
   a.equal(await p.getByRole('link',{name:'Buscar atualização'}).getAttribute('href'),'/__ragguia_update');
   await p.locator('a[href="#aprendiz-inquisidor"]').click();
   a.equal(await p.locator('#level-pill').textContent(),'98 / 67');
@@ -192,8 +192,43 @@ const key='ragguia-progress-novica-monja-v1';
   a.equal(await p.locator('#level-pill').textContent(),'6 / 8');
   await p.goto(url+'#aprendiz-inquisidor');
   a.equal(await p.locator('#level-pill').textContent(),'200 / 10');
+  // The new guide operates offline and does not reuse or overwrite other progress.
+  const cardinalState=await p.evaluate(()=>localStorage.getItem('ragguia-cardeal-v1'));
+  await p.goto(url+'#aprendiz-cientista');
+  a.equal(await p.locator('#level-pill').textContent(),'1 / 12');
+  await p.getByRole('button',{name:'Próxima etapa',exact:true}).click();
+  a.equal(await p.locator('#level-pill').textContent(),'2 / 12');
+  for(const stage of Array.from({length:12},(_,i)=>i)){
+   await p.locator('#open-levels').click();
+   await p.locator('#scientist-stage').selectOption(String(stage));
+   const nowText=await verifyPages();
+   if(stage===4)a.match(nowText,/Canhão de Prótons 5/);
+   if(stage===9)a.match(nowText,/Pólen Explosivo 5/);
+   for(const name of ['Atributos','Habilidades','Rota']){
+    await p.getByRole('tab',{name,exact:true}).click();
+    const body=await verifyPages();
+    if(name==='Habilidades'&&stage===4)a.match(body,/Canhão de Prótons 5\s*Job 8/);
+    if(name==='Habilidades'&&stage===9)a.match(body,/Pólen Explosivo 5\s*Job 9/);
+    if(name==='Rota'&&stage===8)a.match(body,/verus04 157\/165/);
+   }
+  }
+  await p.getByRole('button',{name:'Opções',exact:true}).click();
+  a.match(await verifyPages(),/primeira troca de atributos e habilidades era grátis/);
+  await p.getByRole('button',{name:'Voltar à rota',exact:true}).click();
+  a.doesNotMatch(await verifyPages(),/primeira troca/);
+  await p.getByRole('tab',{name:'Agora',exact:true}).click();
+  const check=p.locator('[data-scientist-check="11"]');
+  while(!await check.count())await p.locator('#next').click({timeout:1000});
+  await check.check();
+  await p.reload();
+  a.equal(await p.locator('#level-pill').textContent(),'12 / 12');
+  while(!await check.count())await p.locator('#next').click({timeout:1000});
+  a.equal(await check.isChecked(),true);
+  a.equal(await p.evaluate(()=>localStorage.getItem('ragguia-cardeal-v1')),cardinalState);
+  await p.goto(url+'#aprendiz-inquisidor');
+  a.equal(await p.locator('#level-pill').textContent(),'200 / 10');
   a.equal(net.filter(x=>!x.startsWith(url)).length,0);
-  a.deepEqual(errors,[]);console.log(width+'x'+height+': nível, Job, rota F2P e opções separadas, retrato, páginas, migração, backup e Booster offline OK');
+  a.deepEqual(errors,[]);console.log(width+'x'+height+': nível, Job, rota F2P e opções separadas, retrato, páginas, migração, backup e três guias offline OK');
   await p.close();
  }
  await browser.close();
