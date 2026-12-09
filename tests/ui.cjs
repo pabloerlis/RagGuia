@@ -28,7 +28,9 @@ const key='ragguia-progress-novica-monja-v1';
     const dims=await p.evaluate(()=>{const v=document.querySelector('#viewport');const f=document.querySelector('#flow');return [f.offsetHeight,v.clientHeight,document.documentElement.scrollHeight,innerHeight]});
     a.ok(dims[0]<=dims[1]+1,`${width}x${height} ${dims} ${await p.locator('#flow').innerText()}`);
     all.push(await p.locator('#flow').innerText());
-    a.ok(dims[2]<=dims[3]);if(await p.locator('#next').isDisabled())break;
+    a.ok(dims[2]<=dims[3]);
+    a.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    if(await p.locator('#quick-base').isVisible())a.ok(await p.locator('#quick-base').evaluate(x=>x.getBoundingClientRect().right<=innerWidth));if(await p.locator('#next').isDisabled())break;
     await p.locator('#next').click();
    }while(true);
    return all.join('\n');
@@ -175,8 +177,10 @@ const key='ragguia-progress-novica-monja-v1';
   await p.getByRole('tab',{name:'Agora',exact:true}).waitFor();
   a.match(await verifyPages(),/Noviço|ataque básico/i);
   await p.locator('#open-levels').click();
-  await p.locator('#cardinal-stage').selectOption('5');
-  a.equal(await p.locator('#level-pill').textContent(),'6 / 8');
+  await p.locator('#player-class').selectOption('2');
+  await edit('#base','174');
+  await p.getByRole('button',{name:'Aumentar nível base em um'}).click();
+  a.equal(await p.locator('#level-pill').textContent(),'175 / 1');
   await p.getByRole('tab',{name:'Atributos',exact:true}).click();
   a.match(await verifyPages(),/SOR\s*76/);
   await p.getByRole('tab',{name:'Habilidades',exact:true}).click();
@@ -189,25 +193,34 @@ const key='ragguia-progress-novica-monja-v1';
   a.match(await verifyPages(),/Colete Automatron/);
   await p.getByRole('button',{name:'Voltar F2P',exact:true}).click();
   await p.reload();
-  a.equal(await p.locator('#level-pill').textContent(),'6 / 8');
+  a.equal(await p.locator('#level-pill').textContent(),'175 / 1');
   await p.goto(url+'#aprendiz-inquisidor');
   a.equal(await p.locator('#level-pill').textContent(),'200 / 10');
   // The new guide operates offline and does not reuse or overwrite other progress.
   const cardinalState=await p.evaluate(()=>localStorage.getItem('ragguia-cardeal-v1'));
   await p.goto(url+'#aprendiz-cientista');
-  a.equal(await p.locator('#level-pill').textContent(),'1 / 12');
-  await p.getByRole('button',{name:'Próxima etapa',exact:true}).click();
-  a.equal(await p.locator('#level-pill').textContent(),'2 / 12');
-  for(const stage of Array.from({length:12},(_,i)=>i)){
+  a.equal(await p.locator('#level-pill').textContent(),'1 / 1');
+  await p.getByRole('button',{name:'Aumentar nível de classe em um'}).click();
+  a.equal(await p.locator('#level-pill').textContent(),'1 / 2');
+  const milestones=[[0,1,1],[1,30,1],[1,40,35],[2,99,1],[3,99,7],[3,130,1],[3,160,1],[3,175,1],[3,190,1],[4,200,1],[4,215,1],[4,240,1]];
+  for(const [stage,[clazz,base,job]] of milestones.entries()){
    await p.locator('#open-levels').click();
-   await p.locator('#scientist-stage').selectOption(String(stage));
+   await p.locator('#player-class').selectOption(String(clazz));
+   await edit('#base',String(base));await edit('#job',String(job));
+   await now.click();
    const nowText=await verifyPages();
    if(stage===4)a.match(nowText,/Canhão de Prótons 5/);
    if(stage===9)a.match(nowText,/Cultivar Bárbaro 1/);
    for(const name of ['Atributos','Habilidades','Rota']){
     await p.getByRole('tab',{name,exact:true}).click();
     const body=await verifyPages();
-    if(name==='Habilidades'&&stage===4)a.match(body,/Canhão de Prótons 5\s*Job 8/);
+    if(name==='Habilidades'&&stage===4){
+     a.match(body,/Canhão de Prótons 5\s*Job 8/);
+     a.match(body,/cabe até 4/);
+     await p.getByRole('button',{name:'Aumentar nível de classe em um'}).click();
+     a.equal(await p.locator('#level-pill').textContent(),'99 / 8');
+     a.match(await p.locator('#flow').innerText(),/Aprimorar Carrinho 5 no Job 11/);
+    }
     if(name==='Habilidades'&&stage===9)a.match(body,/Cultivar Bárbaro 1\s*Job 10/);
     if(name==='Rota'&&stage===8)a.match(body,/verus04 157\/165/);
    }
@@ -224,12 +237,25 @@ const key='ragguia-progress-novica-monja-v1';
   while(!await check.count())await p.locator('#next').click({timeout:1000});
   await check.check();
   await p.reload();
-  a.equal(await p.locator('#level-pill').textContent(),'12 / 12');
+  a.equal(await p.locator('#level-pill').textContent(),'240 / 1');
   while(!await check.count())await p.locator('#next').click({timeout:1000});
   a.equal(await check.isChecked(),true);
   a.equal(await p.evaluate(()=>localStorage.getItem('ragguia-cardeal-v1')),cardinalState);
   await p.goto(url+'#aprendiz-inquisidor');
   a.equal(await p.locator('#level-pill').textContent(),'200 / 10');
+  if(width===360){
+   await p.evaluate(()=>{localStorage.setItem('ragguia-cientista-v1',JSON.stringify({stage:2,checks:{2:true}}));localStorage.setItem('ragguia-cardeal-v1',JSON.stringify({stage:5,checks:{'5:0':true}}))});
+   await p.goto(url+'#aprendiz-cientista');await p.reload();
+   a.equal(await p.locator('#level-pill').textContent(),'1 / 35');
+   a.match(await verifyPages(),/Cavalo-de-Pau em grupos/);
+   await p.goto(url+'#cardeal-booster');
+   a.equal(await p.locator('#level-pill').textContent(),'175 / 1');
+   await p.locator('#open-levels').click();await p.locator('#player-class').selectOption('2');
+   await edit('#base','189');await route.click();
+   await p.getByRole('button',{name:'Aumentar nível base em um'}).click();
+   a.equal(await p.locator('#level-pill').textContent(),'190 / 1');
+   a.match(await p.locator('#screen-title').innerText(),/190/);
+  }
   a.equal(net.filter(x=>!x.startsWith(url)).length,0);
   a.deepEqual(errors,[]);console.log(width+'x'+height+': nível, Job, rota F2P e opções separadas, retrato, páginas, migração, backup e três guias offline OK');
   await p.close();

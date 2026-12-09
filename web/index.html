@@ -26,9 +26,42 @@ h1,h2,h3,p{margin:0}small,.label,.muted{font-size:.875rem;color:var(--muted)}h1{
 .scientist-check{display:flex;align-items:flex-start;gap:.65rem}.card input[data-scientist-check],.card input[data-cardinal-check]{min-height:22px;width:22px;flex:none;accent-color:var(--mint)}
 .card .details-button{margin-top:9px}.paging.quiet{visibility:hidden}
 @media(max-height:490px){.card.has-details{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;column-gap:7px;row-gap:4px}.card.has-details h3{grid-area:1/1;margin:0}.card.has-details p{grid-area:2/1/3/-1}.card.has-details .details-button{grid-area:1/2;margin:0}}
+/* Each section has a recognizable accent and a different reading pattern. */
+:root{--bg:#101521;--panel:#181f30;--tile:#20293b;--line:#394761;--ink:#f3f5ff;--muted:#c2cbe1;--mint:#9cbcff;--amber:#ffd092;--accent:#9cbcff;--accent-ink:#171d36;--accent-deep:#283557}
+body{background:radial-gradient(ellipse at 15% 0,#283253,transparent 62%),var(--bg)}
+body[data-section="now"]{--accent:#ffd092;--accent-ink:#34210d;--accent-deep:#483323}
+body[data-section="stats"]{--accent:#a9c9ff;--accent-ink:#132440;--accent-deep:#253d61}
+body[data-section="skills"]{--accent:#dfb9ff;--accent-ink:#312044;--accent-deep:#3c2c57}
+body[data-section="route"]{--accent:#8fe7d5;--accent-ink:#143331;--accent-deep:#1d4247}
+.top{background:linear-gradient(108deg,#2b3558,#20273d 73%);border-color:#4a5776}
+.rune{background:#34436a;border-color:#63749b;color:#dee7ff}.eyebrow{color:#bccbf5}
+.top .tools{flex:none}.top button{background:#242f49;border-color:#495a7c}
+#open-levels{font-variant-numeric:tabular-nums;color:#f3f5ff}
+.quick-level{padding-inline:7px;font-size:.78rem;font-weight:750}
+.top button.quick-level:not(:disabled){border-color:#647aaa;color:#dbe6ff}
+.nav{background:#151a28}
+.nav button[data-view=now]{--tab:#ffd092;--tab-bg:#493526;--tab-ink:#34210d}
+.nav button[data-view=stats]{--tab:#a9c9ff;--tab-bg:#253d61;--tab-ink:#132440}
+.nav button[data-view=skills]{--tab:#dfb9ff;--tab-bg:#402f58;--tab-ink:#312044}
+.nav button[data-view=route]{--tab:#8fe7d5;--tab-bg:#20454a;--tab-ink:#143331}
+.nav button{color:var(--tab);background:var(--tab-bg)}
+.nav [aria-selected=true]{color:var(--tab-ink);background:var(--tab)}
+#screen{border-top:3px solid var(--accent)}
+.badge,.details-button,.paging button{background:var(--accent-deep);color:var(--accent);border-color:var(--line)}
+.card h3,.card code,.milestone{color:var(--accent)}
+.card.priority{border-color:var(--line);border-left-color:var(--accent);background:linear-gradient(120deg,var(--accent-deep),var(--tile) 85%)}
+.stat-grid span{background:#151f33;border-top:2px solid var(--accent)}
+.card.skill-row{background:#211e36}.skill-row b{color:var(--accent);border-radius:6px;padding:2px 6px;background:var(--accent-deep);font-size:.83rem;text-align:right}
+.skill-row.is-future{background:#202737}.skill-row.is-future b{color:var(--muted);background:#2b3448}
+.card.route-step:not(.priority):not(.source){background:#1d2e3b;border-left:3px solid var(--accent)}
+.card[data-guide="aprendiz-inquisidor"]{--accent:#ffd092;--accent-deep:#473229}
+.card[data-guide="cardeal-booster"]{--accent:#dfb9ff;--accent-deep:#39294e}
+.card[data-guide="aprendiz-cientista"]{--accent:#8fe7d5;--accent-deep:#22424b}
+@media(max-width:480px){body[data-player] .top .rune,body[data-player] .top .eyebrow{display:none}body[data-player] .top h1{font-size:1rem}}
+@media(max-width:350px){body[data-player] .top{justify-content:center}body[data-player] .top .brand{display:none}body[data-player] .tools{width:100%;display:grid;grid-template-columns:auto minmax(70px,1fr) auto auto}.top .quick-level{padding-inline:6px}}
 </style></head><body>
 <main id="shell">
-<header class="top"><div class="brand"><span class="rune" aria-hidden="true">R</span><div><div class="eyebrow">Ragnarok Online LATAM</div><h1>RagGuia</h1></div></div><div class="tools" id="tools" hidden><button id="library-home" type="button" aria-label="Voltar à biblioteca">Guias</button><button id="open-levels" class="levels-button" type="button" aria-label="Alterar classe, nível base e job"><span>Base / Job</span><b id="level-pill"></b></button></div></header>
+<header class="top"><div class="brand"><span class="rune" aria-hidden="true">R</span><div><div class="eyebrow">Ragnarok Online LATAM</div><h1>RagGuia</h1></div></div><div class="tools" id="tools" hidden><button id="library-home" type="button" aria-label="Voltar à biblioteca">Guias</button><button id="open-levels" class="levels-button" type="button" aria-label="Alterar classe, nível base e job"><span>Base / Job</span><b id="level-pill"></b></button><button class="quick-level" id="quick-base" type="button" aria-label="Aumentar nível base em um" hidden>+ Base</button><button class="quick-level" id="quick-job" type="button" aria-label="Aumentar nível de classe em um" hidden>+ Job</button></div></header>
 <nav class="nav" id="navigation" aria-label="Seções do guia" role="tablist" hidden><button data-view="now" role="tab" aria-controls="screen">Agora</button><button data-view="stats" role="tab" aria-controls="screen">Atributos</button><button data-view="skills" role="tab" aria-controls="screen">Habilidades</button><button data-view="route" role="tab" aria-controls="screen">Rota</button></nav>
 <section id="screen" aria-labelledby="screen-title"><div class="screen-head" id="screen-head"></div><div id="library-utilities" class="library-utilities" hidden><a class="library-link" href="#booster">Booster</a><a class="library-link native-update" href="/__ragguia_update">Buscar atualização</a><button class="legacy-update compact-action" data-act="legacy-update">Atualização</button><button class="compact-action" data-act="backup">Backup</button></div><div id="viewport"><div id="flow"></div></div></section>
 <footer class="paging" id="paging" aria-label="Paginação"><button id="previous" type="button">Anterior</button><span id="counter" aria-live="polite">1 / 1</span><button id="next" type="button">Próxima</button></footer>
@@ -299,7 +332,7 @@ function snapshot(){
 }
 const card=(title,body,cls='')=>`<article class="card ${cls}">${title?`<h3>${title}</h3>`:''}${body}</article>`;
 const prose=(title,body,cls='')=>card(title,`<p>${body}</p>`,cls);
-const row=(name,rank)=>card('',`<span>${name}</span><b>${rank}</b>`,'skill-row');
+const row=(name,rank,cls='')=>card('',`<span>${name}</span><b>${rank}</b>`,'skill-row '+cls);
 function stepsInput(id,value,max,label,min=1){return `<label><span class="label">${label}</span><span class="steps"><button type="button" data-step="${id}:-1" aria-label="Diminuir ${label}" ${value<=min?'disabled':''}>−</button><input id="${id}" data-number="${id}" aria-label="${label}" type="number" min="${min}" max="${max}" value="${value}" inputmode="numeric"><button type="button" data-step="${id}:1" aria-label="Aumentar ${label}" ${value>=max?'disabled':''}>+</button></span></label>`}
 const srcLink=(url,title)=>prose('Fonte',`<a href="${url}">${title}</a>`,'source');
 let rinaMonk='monkSpheres',rinaNovice='noviceBeginner',rinaShuraStat='main';
@@ -343,6 +376,8 @@ function rinaStats(v){
  const idx=rinaStatIndex(v.p);
  if(idx===undefined)return [prose('Sem tabela própria','O guia descreve as missões iniciais. O primeiro exemplo de atributos é o do Noviço, no base 60 e Job 50.'),rinaSource()];
  const [name,values]=RINA.stats[idx];
+ const goalBase=[60,99,99,99,200,200,228][idx], goalJob=[50,50,50,70][idx];
+ const context=v.b<goalBase||v.b===goalBase&&goalJob&&v.j<goalJob?'Meta da etapa':'Referência do autor';
  const pick=v.p===2?rinaMonkSelect():v.p===6?rinaStatSelect():null;
  const rest=v.p===6?[
   ...rinaAttributeOrder.flatMap(([title,body],i)=>[
@@ -355,7 +390,7 @@ function rinaStats(v){
  ]:v.p===5?[prose('Já mirando Garra de Tigre','O exemplo do Mestre leva VIT 83 antes da transição para Shura.')]:
  v.p===2?[prose('Duas alternativas do autor','Disparo é a opção preferida do Rina para up. O exemplo de Combo tem AGI 80. Use o seletor acima para comparar.')]:
  [prose('Alternativa com Bolas de Fogo','Para esse estilo de up, o Rina admite subir INT até cerca de 80.')];
- return [pick,card(clean(name),rinaGrid(ATTR,values),'priority'),...rest,...rinaAttributeRoles(v.p),...(v.p===7?rinaTalentRoles():[]),prose('Referência do autor','O guia dá exemplos e prioridades por fase, não uma planilha de pontos para cada nível.'),rinaSource()].filter(Boolean);
+ return [pick,card(context+' · '+clean(name),rinaGrid(ATTR,values),'priority'),...rest,...rinaAttributeRoles(v.p),...(v.p===7?rinaTalentRoles():[]),prose('Referência do autor','O guia dá exemplos e prioridades por fase, não uma planilha de pontos para cada nível.'),rinaSource()].filter(Boolean);
 }
 function rinaTree(title,key,note){
  return [prose(title,note,'priority'),...RINA.trees[key].map(([n,l])=>row(n,'Nv. '+l))];
@@ -368,7 +403,7 @@ const rinaInqOrder=()=>[
  prose('Pontos futuros','O Rina cogita Veredicto 5 para trocar dano por recuperação em situações específicas.')
 ];
 function rinaSkills(v){
- if(v.p===0||v.p===3)return [row('Habilidades Básicas','Nv. 9'),prose('Nesta etapa','Faça o tutorial inicial e siga para Noviço. O guia não dá uma sequência ponto a ponto do Aprendiz.'),rinaSource()];
+ if(v.p===0||v.p===3)return [row('Habilidades Básicas',v.j<10?'Meta · Nv. 9':'Nv. 9'),prose('Nesta etapa','Faça o tutorial inicial e siga para Noviço. O guia não dá uma sequência ponto a ponto do Aprendiz.'),rinaSource()];
  if(v.p===1||v.p===4)return [rinaNoviceSelect(),...rinaTree(
   rinaNovice==='noviceBeginner'?'Noviço iniciante':'Noviço avançado',rinaNovice,'Distribuição do print do guia · 49 pontos.'
  ),rinaSource()];
@@ -404,6 +439,9 @@ function rinaProgress(v){
  5:['Mestre','Disparo de Esferas 5 → Zen → Passo Etéreo. Prepare os atributos e a árvore definitiva para o Shura.'],
  6:['Monte o combo de Garra','Comece com Ruína 3, Dragão Ascendente 10 e Absorção Espiritual, nessa ordem.'],
  7:['Inquisidor de Fogueira','O primeiro alvo é Técnica 1; depois Auréola das Chamas 5 e as três habilidades do combo subindo em paralelo.']})[v.p];
+ if((v.p===0||v.p===3)&&v.j===10)return [nextCard('Hora da troca de classe',v.p===0?'Com Job 10, siga para a igreja de Prontera e vire Noviço.':'Com Job 10, faça a troca para Noviço T.')];
+ if(v.p===2&&v.b===99)return [nextCard('Prepare o renascimento','Guarde o equipamento do Éden para reaproveitar. Consulte a rota para voltar como Aprendiz T.')];
+ if(v.p===5&&v.b===99&&v.j===70)return [nextCard('Prepare a troca para Shura','Você chegou ao 99/70. Confira a árvore definitiva de Mestre antes da troca.')];
  return [nextCard(...common)];
 }
 const rinaPhaseNotes=[
@@ -484,8 +522,7 @@ function rinaRoute(v){
   return [nextCard('Agora · '+title,body),prose(next,detail),rinaSource()];
  }
  if(v.p===6){
-  const start=v.j<=5?nextCard('Agora · Ruína 3','É a primeira meta de habilidade no Shura. Depois, o Rina prioriza Dragão Ascendente 10.'):
-   nextCard('Agora · Garra de Tigre','Siga a ordem do Rina na aba Habilidades. O combo é Punho do Dragão → Ruína → Garra de Tigre.');
+  const start=nextCard('Agora · Ruína 3','É a primeira meta da sequência do Rina. Se já concluiu, siga para Dragão Ascendente 10 e confira os próximos alvos em Habilidades.');
   return [start,...(state.booster?simpleBoosterGear(v.b):simpleNormalGear(v.b)),rinaSource()];
  }
  return [
@@ -621,26 +658,29 @@ const CARDINAL=[{"lv":1,"label":"Noviço · até 60","time":130,"objective":"Evo
 
 const onCardinal=()=>location.hash==='#cardeal-booster';
 const CARDINAL_KEY='ragguia-cardeal-v1';
-let cardinalStage=0,cardinalOptional=false,cardinalChecks={};
-try{const saved=JSON.parse(storage?.getItem(CARDINAL_KEY)||'{}');cardinalStage=clamp(saved.stage,0,7);cardinalChecks=saved.checks&&typeof saved.checks==='object'?saved.checks:{}}catch{}
-function saveCardinal(){try{storage?.setItem(CARDINAL_KEY,JSON.stringify({stage:cardinalStage,checks:cardinalChecks}))}catch{}}
+const CARDINAL_CLASSES=[
+ ['Noviço',1,99,50,[[0,1]]],['Sumo Sacerdote',60,99,70,[[1,60]]],
+ ['Arcebispo',99,200,70,[[2,99],[3,130],[4,150],[5,175],[6,190]]],['Cardeal',200,250,50,[[7,200]]]
+];
+let cardinalOptional=false;
 const cardinalLink=(t,label)=>'<a href="https://youtu.be/S7VOW0TEfns?t='+t+'">'+clean(label)+'</a>';
 const cardinalSource=(t,label)=>prose('Fonte · Tezone Joga',cardinalLink(t,label),'source');
 const cardinalTabs=['Agora','Atributos','Habilidades','Rota'];
-function cardinalContent(){
- const a=CARDINAL[cardinalStage], out=[];
- if(view==='character'){
-  return [card('Marco atual','<div class="controls"><label style="grid-column:1/-1"><span class="label">Etapa do guia</span><select id="cardinal-stage">'+CARDINAL.map((x,i)=>'<option value="'+i+'" '+(i===cardinalStage?'selected':'')+'>'+clean(x.label)+'</option>').join('')+'</select></label></div>'),prose('Progresso independente','A seleção do Cardeal não altera o Shura. O marco é selecionado manualmente; não equivale a um nível ou job medido no jogo.')];
- }
+function cardinalContent(v){
+ const cardinalStage=v.stage, a=CARDINAL[cardinalStage], out=[];
+ if(view==='character')return playerEditor(v);
  if(view==='stats'){
   out.push(prose('Prioridade',clean(a.stats),'priority'));
-  if(a.values)out.push(card('Exemplo do autor · pontos base',rinaGrid(ATTR,a.values)));
+  if(a.values)out.push(card('Referência do autor · Base '+cardinalExamples[cardinalStage],rinaGrid(ATTR,a.values), 'stat-panel'));
   if(a.traits)out.push(card('Exemplo visual · traços',rinaGrid(['POD','STA','SAB','FEI','CON','CRV'],a.traits)));
   out.push(cardinalSource(a.st,'Ver painel original de atributos no vídeo'));
   return out;
  }
  if(view==='skills'){
-  out.push(prose('Prioridades de habilidades',clean(a.skills),'priority'),cardinalSource(a.tree,'Abrir árvore de habilidades exata no vídeo'),prose('Fidelidade','A distribuição completa permanece no quadro original. Os níveis não legíveis não foram inventados.'));
+  out.push(prose('Prioridades de habilidades',clean(a.skills),'priority'));
+  const goalJob=cardinalJobExamples[cardinalStage];
+  if(goalJob)out.push(prose('Seu Job '+v.j,v.j<goalJob?'O quadro do autor serve de meta para o Job '+goalJob+'. Não é a sua árvore atual.':'Você já atingiu o Job '+goalJob+'. Use o quadro do autor para conferir o que falta na sua árvore.'));
+  out.push(cardinalSource(a.tree,'Abrir árvore de habilidades exata no vídeo'),prose('Fidelidade','A distribuição completa permanece no quadro original. Os níveis não legíveis não foram inventados.'));
   return out;
  }
  if(view==='route'&&cardinalOptional){
@@ -659,10 +699,9 @@ function cardinalContent(){
   return out;
  }
  out.push(prose('Objetivo',clean(a.objective),'priority'));
- out.push(card('', '<div class="controls"><button data-act="cardinal-prev" '+(cardinalStage===0?'disabled':'')+'>Etapa anterior</button><button data-act="cardinal-next" '+(cardinalStage===7?'disabled':'')+'>Próxima etapa</button></div>'));
  if(cardinalStage===0)out.push(prose('Antes de começar','Rota F2P killer do autor, não build Full Support. O vídeo considera o Booster anterior: reset de atributos e habilidades liberado, builds ajustáveis ao estilo de jogo e recompensas sujeitas à edição. Confirme essas regras antes de investir.'));
  const tasks=[a.gear,a.skills,a.stats,a.play];
- tasks.forEach((t,i)=>{const key=cardinalStage+':'+i;out.push(card('', '<label style="display:flex;align-items:flex-start;gap:.65rem"><input type="checkbox" data-cardinal-check="'+key+'" '+(cardinalChecks[key]?'checked':'')+'><span>'+clean(t)+'</span></label>'))});
+ tasks.forEach((t,i)=>{const key=cardinalStage+':'+i;out.push(card('', '<label style="display:flex;align-items:flex-start;gap:.65rem"><input type="checkbox" data-cardinal-check="'+key+'" '+(cardinalProgress.checks[key]?'checked':'')+'><span>'+clean(t)+'</span></label>'))});
  out.push(prose('Próximo marco',clean(a.next)));
 
  out.push(cardinalSource(a.time,'Ver trecho do guia'));
@@ -671,14 +710,50 @@ function cardinalContent(){
 
 const onScientist=()=>location.hash==='#aprendiz-cientista';
 const SCIENTIST_KEY='ragguia-cientista-v1';
-let scientistStage=0,scientistOptions=false,scientistChecks={};
-try{
- const saved=JSON.parse(storage?.getItem(SCIENTIST_KEY)||'{}');
- scientistStage=clamp(saved.stage,0,SCIENTIST.length-1);
- scientistChecks=saved.checks&&typeof saved.checks==='object'&&!Array.isArray(saved.checks)?saved.checks:{};
-}catch{}
-function saveScientist(){
- try{storage?.setItem(SCIENTIST_KEY,JSON.stringify({stage:scientistStage,checks:scientistChecks}))}catch{}
+const SCIENTIST_CLASSES=[
+ ['Aprendiz T.',1,99,10,[[0,1]]],['Mercador T.',1,99,50,[[1,1],[2,1,35]]],
+ ['Criador',1,99,70,[[3,1]]],['Bioquímico',99,200,70,[[4,99],[5,130],[6,160],[7,175],[8,190]]],
+ ['Cientista',200,250,50,[[9,200],[10,215],[11,240]]]
+];
+const cardinalExamples=['60','99','115','130','150','175','190','200+'];
+const cardinalJobExamples=[null,null,16,35,47,60,65,50];
+const cardinalProgress=readClassProgress(CARDINAL_KEY,CARDINAL_CLASSES);
+const scientistProgress=readClassProgress(SCIENTIST_KEY,SCIENTIST_CLASSES);
+function readClassProgress(key,classes){
+ let saved={};
+ try{saved=JSON.parse(storage?.getItem(key)||'{}')||{}}catch{}
+ const legacy=classes.findIndex(c=>c[4].some(([stage])=>stage===saved.stage));
+ const p=clamp(saved.p??Math.max(0,legacy),0,classes.length-1);
+ const levels=classes.map((c,i)=>{
+  const mark=c[4].find(([stage])=>stage===saved.stage);
+  return [clamp(saved.levels?.[i]?.[0]??mark?.[1],c[1],c[2]),clamp(saved.levels?.[i]?.[1]??mark?.[2],1,c[3])];
+ });
+ return {key,classes,p,levels,checks:saved.checks&&typeof saved.checks==='object'&&!Array.isArray(saved.checks)?saved.checks:{}};
+}
+function classSnapshot(progress){
+ const {p,classes,levels}=progress,[name,min,max,job,stages]=classes[p],[b,j]=levels[p];
+ const stage=stages.filter(([,base,job=1])=>b>=base&&j>=job).at(-1)[0];
+ return {p,b,j,name,min,max,job,stage,progress};
+}
+function saveClassProgress(progress){
+ const {key,p,levels,checks}=progress;
+ const stage=classSnapshot(progress).stage;
+ try{storage?.setItem(key,JSON.stringify({stage,p,levels,checks}));saveOk=true}catch{saveOk=false}
+}
+function selectedProgress(){
+ return onScientist()?scientistProgress:onCardinal()?cardinalProgress:null;
+}
+function playerSnapshot(){
+ const progress=selectedProgress();
+ if(progress)return classSnapshot(progress);
+ const v=snapshot();
+ return {...v,...stageRanges(v.p),name:CNAME[v.p]};
+}
+function playerEditor(v){
+ const classes=v.progress.classes;
+ return [card('',`<div class="controls"><label style="grid-column:1/-1"><span class="label">Classe atual</span><select id="player-class">${classes.map(([n],i)=>`<option value="${i}" ${v.p===i?'selected':''}>${n}</option>`).join('')}</select></label></div>`),
+ card('',`<div class="controls">${stepsInput('base',v.b,v.max,'Nível base',v.min)}${stepsInput('job',v.j,v.job,'Job')}</div>`),
+ prose('Progresso',saveOk?'O guia acompanha seus níveis. Escolha a classe manualmente quando fizer a troca no jogo.':'O aparelho não permitiu salvar.')];
 }
 function wikiScientist(title){
  const [name,anchor]=title.split('#'),slug=x=>encodeURIComponent(x.replaceAll(' ','_'));
@@ -687,14 +762,11 @@ function wikiScientist(title){
 function scientistHelp(title,url,label){
  return prose(title,'<a href="'+url+'">'+clean(label)+'</a>','source');
 }
-function scientistContent(){
- const s=SCIENTIST[scientistStage], out=[];
+function scientistContent(v){
+ const scientistStage=v.stage, s=SCIENTIST[scientistStage], out=[];
  const blurb=(title,body,kind)=>prose(title,clean(body),kind);
  const ref=(key=s.key)=>prose('Fonte · bROWiki',scientistSources[key].map(wikiScientist).join(' · '),'source');
- const nextBtn='<button type="button" data-act="scientist-next" '+(scientistStage===SCIENTIST.length-1?'disabled':'')+'>Próxima etapa</button>';
- if(view==='character'){
-  return [card('Etapa do guia','<label><span class="label">Classe e faixa de nível</span><select id="scientist-stage">'+SCIENTIST.map((x,i)=>'<option value="'+i+'" '+(i===scientistStage?'selected':'')+'>'+clean(x.title+' · '+x.level)+'</option>').join('')+'</select></label>'),blurb('Progresso independente','A etapa é escolhida por você e fica salva neste aparelho. Não altera os outros guias.')];
- }
+ if(view==='character')return playerEditor(v);
  if(view==='stats'){
   out.push(blurb('Onde pôr os pontos agora',s.stat,'priority'));
   if(s.stat2)out.push(blurb('Ajuste sem reset',s.stat2));
@@ -708,12 +780,15 @@ function scientistContent(){
  }
  if(view==='skills'){
   const tree=scientistOrders[s.order]||[['Habilidades Básicas',9]], count={};
-  let spent=0;
-  out.push(blurb('Ordem de investimento','Siga de cima para baixo. Os jobs são o mínimo se você não gastar pontos fora desta sequência.','priority'));
-  tree.forEach(([name,target])=>{
-   spent+=target-(count[name]||0);count[name]=target;
-   out.push(row(clean(name)+' '+target,'Job '+(spent+1)));
+  let spent=0, next=null;
+  const ranks=tree.map(([name,target])=>{
+   const previous=count[name]||0, available=Math.max(0,Math.min(target-previous,v.j-1-spent));
+   spent+=target-previous;count[name]=target;
+   if(!next&&available<target-previous)next={name,target,possible:previous+available,at:spent+1};
+   return row(clean(name)+' '+target,'Job '+(spent+1),v.j<spent+1?'is-future':'');
   });
+  const nextSkill=next?(next.possible>0?'Nesta sequência, '+next.name+' cabe até '+next.possible+' com os pontos de agora. ':'')+'Meta seguinte: '+next.name+' '+next.target+' no Job '+next.at+'.':'Todos os alvos desta sequência já cabem no Job atual.';
+  out.push(blurb('Job '+v.j+' · '+(next?'Próxima meta':'Ordem completa'),nextSkill+' Isso considera só os pontos desta rota, não o que você já investiu.','priority'),...ranks);
   if(s.order==='merch'||s.order==='creator')out.push(blurb('Ataque em área','Cavalo-de-Pau não gasta pontos. Equipe e carregue o carrinho.'));
   if(s.order==='bio')out.push(blurb('Primeiro objetivo','No Job 8 você já pode ter Canhão 5. Aprimorar Carrinho 5 e Propulsão 5 fecham no Job 16. Guarde pontos sem função nesta rota até decidir o restante.'));
   if(s.order==='creator')out.push(blurb('Pesquisa de Poções 10','Deixe pronta no Criador: a Clava de Apoio Químico +7 ou superior dá +2% de dano à distância por nível aprendido.'));
@@ -743,7 +818,14 @@ function scientistContent(){
   ];
  }
  if(view==='route'){
-  out.push(blurb('Equipamento F2P',s.gear,'priority'),blurb('Onde upar',s.hunt),blurb('Como avançar',s.change));
+  const hunts={
+   4:[[122,'Rudus 1. /navi ein_fild05 156/288'],[110,'Santuário de Freya.'],[100,s.hunt]],
+   5:[[140,'Ninho do Dragão II pelo Éden.'],[130,'Ninho do Dragão I pelo Éden.']],
+   7:[[180,'Mina de Einbech 3. Pegue a diária com Sally. /navi einbech 143/244'],[175,'Porão de Glast Heim. /navi glast_01 191/273']],
+   10:[[230,'Amicitia 2 se estiver limpando bem. Diária: /navi pub_cat 89/32.'],[215,'Amicitia 1. /navi ein_fild08 158/96. Diária: /navi pub_cat 86/33.']]
+  };
+  const currentHunt=scientistStage===4&&v.b<100?'Equipe o carrinho e prepare o Canhão. No base 100, comece as caçadas do Éden em Magma 2.':hunts[scientistStage]?.find(([base])=>v.b>=base)?.[1];
+  out.push(blurb('Onde upar · Base '+v.b,currentHunt||s.hunt,'priority route-step'),blurb('Equipamento F2P',s.gear,'route-step'),blurb('Como avançar',s.change,'route-step'));
   if(s.extra)out.push(blurb('Confira antes',s.extra));
   if(s.extra2)out.push(blurb('Na missão',s.extra2));
   out.push(ref());
@@ -758,20 +840,25 @@ function scientistContent(){
  }
  const key=String(scientistStage);
  return [blurb('Seu próximo passo',s.goal,'priority'),
-  card('', '<div class="controls"><button type="button" data-act="scientist-prev" '+(scientistStage===0?'disabled':'')+'>Etapa anterior</button>'+nextBtn+'</div>'),
-  card('Seu progresso','<label class="scientist-check"><input type="checkbox" data-scientist-check="'+key+'" '+(scientistChecks[key]?'checked':'')+'><span>'+clean(s.task)+'</span></label>'),
+  card('Seu progresso','<label class="scientist-check"><input type="checkbox" data-scientist-check="'+key+'" '+(scientistProgress.checks[key]?'checked':'')+'><span>'+clean(s.task)+'</span></label>'),
   blurb('Faixa deste marco',s.level+' · Veja os mapas, equipamentos e comandos em Rota.')];
 }
 
 function content(){
  const boost=onBooster(),cardinal=onCardinal(),scientist=onScientist(),active=currentGuide()||boost||cardinal||scientist;
- const v=snapshot(); let label='',tag='',body=[],extra='';
+ const player=!!(currentGuide()||cardinal||scientist);
+ const v=playerSnapshot(); let label='',tag='',body=[],extra='';
+ document.body.toggleAttribute('data-player',player);
+ document.body.dataset.section=active?view:'library';
+ for(const [id,max,value] of [['quick-base',v.max,v.b],['quick-job',v.job,v.j]]){
+  $(id).hidden=!player;$(id).disabled=!player||value>=max;
+ }
  $('tools').hidden=!active;$('navigation').hidden=!active;
  const libraryOpen=!active&&view!=='backup';
  $('library-utilities').hidden=!libraryOpen;$('screen').classList.toggle('is-library',libraryOpen);
- $('level-pill').textContent=scientist?(scientistStage+1)+' / '+SCIENTIST.length:cardinal?(cardinalStage+1)+' / 8':boost?boosterBase(v):v.b+' / '+v.j;
- $('open-levels').querySelector('span').textContent=cardinal||scientist?'Etapa atual':boost?'Nível da consulta':'Base / Job';
- $('open-levels').setAttribute('aria-label',scientist?'Alterar etapa do Cientista':cardinal?'Alterar etapa do Cardeal':boost?'Alterar nível da consulta do Booster':'Alterar classe, nível base e job');
+ $('level-pill').textContent=boost?boosterBase(v):v.b+' / '+v.j;
+ $('open-levels').querySelector('span').textContent=boost?'Nível da consulta':'Base / Job';
+ $('open-levels').setAttribute('aria-label',boost?'Alterar nível da consulta do Booster':'Alterar classe, nível base e job');
  document.querySelectorAll('[data-view]').forEach((b,i)=>{
   b.textContent=(cardinal||scientist?cardinalTabs:boost?boosterTabs:normalTabs)[i];
   b.setAttribute('aria-selected',b.dataset.view===view?'true':'false');
@@ -785,14 +872,14 @@ function content(){
   if(backupMessage)body.unshift(prose('Backup',clean(backupMessage),'priority'));
  }else if(!active){
   label='Biblioteca';tag=GUIDES.length+' guia'+(GUIDES.length===1?'':'s');
-  body=GUIDES.map(g=>card(clean(g.title),`<p>${clean(g.detail)}</p><p class="muted">${clean(g.server)} · LATAM</p><a class="library-link" href="#${g.id}">Abrir guia</a>`,'priority'));
+  body=GUIDES.map(g=>card(clean(g.title),`<p>${clean(g.detail)}</p><p class="muted">${clean(g.server)} · LATAM</p><a class="library-link" href="#${g.id}">Abrir guia</a>`,'priority').replace('<article ','<article data-guide="'+g.id+'" '));
   if(backupMessage)body.push(prose('Atualização',clean(backupMessage),'priority'));
  }else if(scientist){
-  label=view==='character'?'Seu marco':view==='route'&&scientistOptions?'Opções':SCIENTIST[scientistStage].title;
-  tag='Etapa '+(scientistStage+1)+' / '+SCIENTIST.length;body=scientistContent();
+  label=view==='character'?'Seu personagem':view==='route'&&scientistOptions?'Opções':SCIENTIST[v.stage].title;
+  tag='F2P';body=scientistContent(v);
   if(view==='route')extra='<button type="button" data-act="scientist-options">'+(scientistOptions?'Voltar à rota':'Opções')+'</button>';
  }else if(cardinal){
-  label=view==='character'?'Seu marco':view==='route'&&cardinalOptional?'Mega Booster':CARDINAL[cardinalStage].label;tag='Etapa '+(cardinalStage+1)+' / 8';body=cardinalContent();
+  label=view==='character'?'Seu personagem':view==='route'&&cardinalOptional?'Mega Booster':CARDINAL[v.stage].label;tag='F2P';body=cardinalContent(v);
   if(view==='route')extra='<button type="button" data-act="cardinal-options">'+(cardinalOptional?'Voltar F2P':'Mega Booster')+'</button>';
  }else if(boost){
   label=({now:'Guia do Booster',stats:'Caçadas diárias',skills:'Caixas e recompensas',route:'Loja e serviços',character:'Nível da consulta'})[view];
@@ -810,6 +897,7 @@ function content(){
   label='Atributos';tag=CNAME[v.p];body=rinaStats(v);
  }else if(view==='skills'){
   label='Habilidades';tag=CNAME[v.p];body=rinaSkills(v);
+  if(v.p!==0&&v.p!==3)body.unshift(prose('Job '+v.j+' · '+(v.j>=v.job?'Referência final':'Prioridades e metas'),'Você acumulou '+(v.j-1)+' ponto'+(v.j===2?'':'s')+' nesta classe. O Rina não fixa o Job de cada habilidade; as árvores abaixo são metas, não pontos já distribuídos.','priority'));
  }else if(view==='route'){
   label=rinaOptionsOpen?'Opções do Rina':'Rota F2P';tag=CNAME[v.p];
   extra=rinaOptionsOpen
@@ -819,6 +907,7 @@ function content(){
  }else{
   label='Seu próximo passo';tag=CNAME[v.p];body=rinaProgress(v);
  }
+ if(view==='character'&&active)extra='<button type="button" data-act="done-levels">Concluir</button>';
  $('screen-head').innerHTML=`<div class="screen-heading">${active&&!boost&&!cardinal&&!scientist&&!detailOrigin&&view==='now'?portrait(v.p):''}<div class="heading-copy"><h2 id="screen-title" tabindex="-1">${label}</h2>${active&&!detailOrigin&&view==='now'?'<p class="guide-meta">'+(scientist?'Nidhogg · Rota F2P · bROWiki':cardinal?'Nidhogg · Guia de Tezone Joga':boost?'Nidhogg · Referência offline':'Nidhogg · Guia do RinaQuests')+'</p>':''}</div></div>${extra||`<span class="badge">${tag}</span>`}`;
  return body;
 }
@@ -839,11 +928,20 @@ function showPage(){
 function render(reset=false){
  if(reset)page=0;
  const vp=$('viewport');const items=content(),m=document.createElement('div');m.className='measure';m.setAttribute('aria-hidden','true');m.inert=true;vp.append(m);
- pages=partition(items,vp.clientHeight,x=>{m.innerHTML=x.join('');return m.offsetHeight});
+ pages=partition(view==='route'?items.map(i=>i.replace('class="card ','class="card route-step ')):items,vp.clientHeight,x=>{m.innerHTML=x.join('');return m.offsetHeight});
  m.remove();fitSize=viewportSize();showPage();
 }
 function changeView(v){scientistOptions=false;if(view==='character'&&v==='character')v=previousView;else if(v==='character')previousView=view;detailOrigin=null;resetRinaOptions();view=v;render(true)}
 function step(id,n){
+ const current=selectedProgress();
+ if(current){
+  const v=classSnapshot(current),i=id==='base'?0:1;
+  if(String(n).trim()!==''&&Number.isFinite(Number(n))){
+   const value=clamp(n,id==='base'?v.min:1,id==='base'?v.max:v.job);
+   if(current.levels[v.p][i]!==value){current.levels[v.p][i]=value;saveClassProgress(current)}
+  }
+  return current.levels[v.p][i];
+ }
  const p=state.phase, value=levelValue(id,n,p);
  const values=id==='base'?state.bases:state.jobs,i=id==='base'?stateSlot(p):p;
  if(value!==null&&value!==values[i]){values[i]=value;persist()}
@@ -855,7 +953,8 @@ function commitLevel(input){
  const group=input.closest('.steps');
  group.querySelector('[data-step$=":-1"]').disabled=value<=Number(input.min);
  group.querySelector('[data-step$=":1"]').disabled=value>=Number(input.max);
- const v=snapshot();$('level-pill').textContent=v.b+' / '+v.j;
+ const v=playerSnapshot();$('level-pill').textContent=v.b+' / '+v.j;
+ $('quick-base').disabled=v.b>=v.max;$('quick-job').disabled=v.j>=v.job;
 }
 function viewportSize(){
  const v=$('viewport');return v.clientWidth+'x'+v.clientHeight;
@@ -865,18 +964,19 @@ document.addEventListener('click',e=>{
  if(b.id==='next'||b.id==='previous'){page+=b.id==='next'?1:-1;showPage();return}
  if(b.id==='library-home'){location.hash='biblioteca';return}
  if(b.id==='open-levels'){changeView('character');return}
+ if(b.id==='quick-base'||b.id==='quick-job'){
+  const v=playerSnapshot(),base=b.id==='quick-base';
+  step(base?'base':'job',(base?v.b:v.j)+1);
+  detailOrigin=null;scientistOptions=false;cardinalOptional=false;resetRinaOptions();render(true);return;
+ }
  if(b.dataset.view){changeView(b.dataset.view);return}
  if(b.dataset.step){
-  const [id,d]=b.dataset.step.split(':'),v=snapshot();
+  const [id,d]=b.dataset.step.split(':'),v=playerSnapshot();
   if(id==='boosterBase')boosterLevel=clamp(boosterBase(v)+Number(d),1,250);
   else step(id,(id==='base'?v.b:v.j)+Number(d));
   render();return;
  }
- if(b.dataset.act==='scientist-prev'||b.dataset.act==='scientist-next'){
-  scientistStage=clamp(scientistStage+(b.dataset.act==='scientist-next'?1:-1),0,SCIENTIST.length-1);saveScientist();render(true);return;
- }
  if(b.dataset.act==='scientist-options'){scientistOptions=!scientistOptions;render(true);return}
- if(b.dataset.act==='cardinal-prev'||b.dataset.act==='cardinal-next'){cardinalStage=clamp(cardinalStage+(b.dataset.act==='cardinal-next'?1:-1),0,7);saveCardinal();render(true);return}
  if(b.dataset.act==='cardinal-options'){cardinalOptional=!cardinalOptional;render(true);return}
  if(b.dataset.act==='rina-details'){
   detailOrigin={tab:view,page};render(true);$('screen-title').focus();return;
@@ -888,6 +988,7 @@ document.addEventListener('click',e=>{
   else rinaOptionsOpen=true;
   render(true);return;
  }
+ if(b.dataset.act==='done-levels'){changeView(previousView);return}
  if(b.dataset.act==='booster-follow'){boosterLevel=null;render(true);return}
  if(b.dataset.act==='backup'){backupMessage='';changeView('backup')}
  if(b.dataset.act==='back-library'){backupMessage='';changeView('now')}
@@ -901,10 +1002,16 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('change',e=>{
  const n=e.target;
- if(n.id==='scientist-stage'){scientistStage=clamp(n.value,0,SCIENTIST.length-1);saveScientist();view='now';render(true);return}
- if(n.dataset.scientistCheck){scientistChecks[n.dataset.scientistCheck]=n.checked;saveScientist();return}
- if(n.id==='cardinal-stage'){cardinalStage=clamp(n.value,0,7);saveCardinal();view='now';render(true);return}
- if(n.dataset.cardinalCheck){cardinalChecks[n.dataset.cardinalCheck]=n.checked;saveCardinal();return}
+ if(n.id==='player-class'){
+  const progress=selectedProgress(), old=classSnapshot(progress);
+  progress.p=clamp(n.value,0,progress.classes.length-1);
+  const current=classSnapshot(progress);
+  // Carry the base level when advancing, but retain the class's own Job and allow correction.
+  if(current.p>old.p&&current.b===current.min)progress.levels[current.p][0]=clamp(old.b,current.min,current.max);
+  saveClassProgress(progress);render(true);return;
+ }
+ if(n.dataset.scientistCheck){scientistProgress.checks[n.dataset.scientistCheck]=n.checked;saveClassProgress(scientistProgress);return}
+ if(n.dataset.cardinalCheck){cardinalProgress.checks[n.dataset.cardinalCheck]=n.checked;saveClassProgress(cardinalProgress);return}
  if(n.id==='booster-category'){boosterSection=n.value;render(true);return}
  if(n.id==='rina-monk'){rinaMonk=n.value;render(true);return}
  if(n.id==='rina-novice'){rinaNovice=n.value;render(true);return}
