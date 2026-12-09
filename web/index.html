@@ -762,6 +762,42 @@ function wikiScientist(title){
 function scientistHelp(title,url,label){
  return prose(title,'<a href="'+url+'">'+clean(label)+'</a>','source');
 }
+// Both panels use the same Job budget. Nothing here assumes points were actually spent.
+function scientistSkillProgress(order,job){
+ const tree=scientistOrders[order]||[['Habilidades Básicas',9]], count={};
+ let spent=0,next=null,ready=null;
+ const milestones=tree.map(([name,target])=>{
+  const previous=count[name]||0,available=Math.max(0,Math.min(target-previous,job-1-spent));
+  spent+=target-previous;count[name]=target;
+  const rank={name,target,at:spent+1,possible:previous+available,gained:available};
+  if(!next&&rank.at>job)next=rank;
+  if(rank.at<=job)ready=rank;
+  return rank;
+ });
+ return {milestones,next,ready};
+}
+function scientistHunt(v,s){
+ const scientistStage=v.stage;
+  const hunts={
+   4:[[122,'Rudus 1. /navi ein_fild05 156/288'],[110,'Santuário de Freya.'],[100,s.hunt]],
+   5:[[140,'Ninho do Dragão II pelo Éden.'],[130,'Ninho do Dragão I pelo Éden.']],
+   7:[[180,'Mina de Einbech 3. Pegue a diária com Sally. /navi einbech 143/244'],[175,'Porão de Glast Heim. /navi glast_01 191/273']],
+   10:[[230,'Amicitia 2 se estiver limpando bem. Diária: /navi pub_cat 89/32.'],[215,'Amicitia 1. /navi ein_fild08 158/96. Diária: /navi pub_cat 86/33.']]
+  };
+  return scientistStage===4&&v.b<100?'Equipe o carrinho e prepare o Canhão. No base 100, comece as caçadas do Éden em Magma 2.':hunts[scientistStage]?.find(([base])=>v.b>=base)?.[1]??s.hunt;
+}
+function scientistNow(v,s){
+ if(s.order!=='bio'&&s.order!=='scientist')return s.goal;
+ const {next,ready}=scientistSkillProgress(s.order,v.j);
+ if(!next){
+  if(v.stage>=8&&v.stage!==9)return s.goal;
+  const attack=s.order==='bio'?'Canhão de Prótons 5':'Canhão com Cultivar Bárbaro 5';
+  return 'Se já completou a sequência, use '+attack+' no mapa da faixa atual: '+scientistHunt(v,s);
+ }
+ const current=next.gained?next.name+' '+next.possible:ready?ready.name+' '+ready.target:'';
+ return (current?'Com os pontos desta rota, já dá para ter '+current+'. ':'Primeiro ponto no Job 2. ')+
+   'Próxima meta: '+next.name+' '+next.target+' no Job '+next.at+' (aba Habilidades).';
+}
 function scientistContent(v){
  const scientistStage=v.stage, s=SCIENTIST[scientistStage], out=[];
  const blurb=(title,body,kind)=>prose(title,clean(body),kind);
@@ -779,14 +815,8 @@ function scientistContent(v){
   return out;
  }
  if(view==='skills'){
-  const tree=scientistOrders[s.order]||[['Habilidades Básicas',9]], count={};
-  let spent=0, next=null;
-  const ranks=tree.map(([name,target])=>{
-   const previous=count[name]||0, available=Math.max(0,Math.min(target-previous,v.j-1-spent));
-   spent+=target-previous;count[name]=target;
-   if(!next&&available<target-previous)next={name,target,possible:previous+available,at:spent+1};
-   return row(clean(name)+' '+target,'Job '+(spent+1),v.j<spent+1?'is-future':'');
-  });
+  const {next,milestones}=scientistSkillProgress(s.order,v.j);
+  const ranks=milestones.map(({name,target,at})=>row(clean(name)+' '+target,'Job '+at,v.j<at?'is-future':''));
   const nextSkill=next?(next.possible>0?'Nesta sequência, '+next.name+' cabe até '+next.possible+' com os pontos de agora. ':'')+'Meta seguinte: '+next.name+' '+next.target+' no Job '+next.at+'.':'Todos os alvos desta sequência já cabem no Job atual.';
   out.push(blurb('Job '+v.j+' · '+(next?'Próxima meta':'Ordem completa'),nextSkill+' Isso considera só os pontos desta rota, não o que você já investiu.','priority'),...ranks);
   if(s.order==='merch'||s.order==='creator')out.push(blurb('Ataque em área','Cavalo-de-Pau não gasta pontos. Equipe e carregue o carrinho.'));
@@ -818,14 +848,7 @@ function scientistContent(v){
   ];
  }
  if(view==='route'){
-  const hunts={
-   4:[[122,'Rudus 1. /navi ein_fild05 156/288'],[110,'Santuário de Freya.'],[100,s.hunt]],
-   5:[[140,'Ninho do Dragão II pelo Éden.'],[130,'Ninho do Dragão I pelo Éden.']],
-   7:[[180,'Mina de Einbech 3. Pegue a diária com Sally. /navi einbech 143/244'],[175,'Porão de Glast Heim. /navi glast_01 191/273']],
-   10:[[230,'Amicitia 2 se estiver limpando bem. Diária: /navi pub_cat 89/32.'],[215,'Amicitia 1. /navi ein_fild08 158/96. Diária: /navi pub_cat 86/33.']]
-  };
-  const currentHunt=scientistStage===4&&v.b<100?'Equipe o carrinho e prepare o Canhão. No base 100, comece as caçadas do Éden em Magma 2.':hunts[scientistStage]?.find(([base])=>v.b>=base)?.[1];
-  out.push(blurb('Onde upar · Base '+v.b,currentHunt||s.hunt,'priority route-step'),blurb('Equipamento F2P',s.gear,'route-step'),blurb('Como avançar',s.change,'route-step'));
+  out.push(blurb('Onde upar · Base '+v.b,scientistHunt(v,s),'priority route-step'),blurb('Equipamento F2P',s.gear,'route-step'),blurb('Como avançar',s.change,'route-step'));
   if(s.extra)out.push(blurb('Confira antes',s.extra));
   if(s.extra2)out.push(blurb('Na missão',s.extra2));
   out.push(ref());
@@ -839,7 +862,7 @@ function scientistContent(v){
   return out;
  }
  const key=String(scientistStage);
- return [blurb('Seu próximo passo',s.goal,'priority'),
+ return [blurb('Seu próximo passo · Job '+v.j,scientistNow(v,s),'priority'),
   card('Seu progresso','<label class="scientist-check"><input type="checkbox" data-scientist-check="'+key+'" '+(scientistProgress.checks[key]?'checked':'')+'><span>'+clean(s.task)+'</span></label>'),
   blurb('Faixa deste marco',s.level+' · Veja os mapas, equipamentos e comandos em Rota.')];
 }

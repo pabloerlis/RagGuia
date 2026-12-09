@@ -210,7 +210,7 @@ const key='ragguia-progress-novica-monja-v1';
    await now.click();
    const nowText=await verifyPages();
    if(stage===4)a.match(nowText,/Canhão de Prótons 5/);
-   if(stage===9)a.match(nowText,/Cultivar Bárbaro 1/);
+   if(stage===9)a.match(nowText,/Botânica 5 no Job 6/);
    for(const name of ['Atributos','Habilidades','Rota']){
     await p.getByRole('tab',{name,exact:true}).click();
     const body=await verifyPages();
@@ -225,6 +225,20 @@ const key='ragguia-progress-novica-monja-v1';
     if(name==='Rota'&&stage===8)a.match(body,/verus04 157\/165/);
    }
   }
+  for(const [clazz,base,job,expected] of [
+   [3,130,8,/Canhão de Prótons 5.*Aprimorar Carrinho 5 no Job 11/],
+   [3,130,11,/Aprimorar Carrinho 5.*Propulsão do Carrinho 5 no Job 16/],
+   [3,130,16,/Canhão de Prótons 5.*Ninho do Dragão I/],
+   [4,200,9,/Cultivar Vinha 3.*Cultivar Bárbaro 1 no Job 10/],
+   [4,200,10,/Cultivar Bárbaro 1.*Cultivar Bárbaro 5 no Job 14/],
+   [4,200,14,/Canhão com Cultivar Bárbaro 5.*Salão dos Mortos/]
+  ]){
+   await p.locator('#open-levels').click();await p.locator('#player-class').selectOption(String(clazz));
+   await edit('#base',String(base));await edit('#job',String(job));await now.click();
+   a.match(await p.locator('#flow .priority').innerText(),expected);
+   await verifyPages();
+  }
+  await p.locator('#open-levels').click();await edit('#base','240');await edit('#job','1');await route.click();
   await p.getByRole('button',{name:'Opções',exact:true}).click();
   const scientistOptions=await verifyPages();
   a.match(scientistOptions,/primeira troca de atributos e habilidades era grátis/);
