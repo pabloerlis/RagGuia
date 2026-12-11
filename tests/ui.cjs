@@ -210,7 +210,7 @@ const key='ragguia-progress-novica-monja-v1';
    await now.click();
    const nowText=await verifyPages();
    if(stage===4)a.match(nowText,/Canhão de Prótons 5/);
-   if(stage===9)a.match(nowText,/Botânica 5 no Job 6/);
+   if(stage===9)a.match(nowText,/Botânica 3 no Job 4/);
    for(const name of ['Atributos','Habilidades','Rota']){
     await p.getByRole('tab',{name,exact:true}).click();
     const body=await verifyPages();
@@ -221,17 +221,17 @@ const key='ragguia-progress-novica-monja-v1';
      a.equal(await p.locator('#level-pill').textContent(),'99 / 8');
      a.match(await p.locator('#flow').innerText(),/Aprimorar Carrinho 5 no Job 11/);
     }
-    if(name==='Habilidades'&&stage===9)a.match(body,/Cultivar Bárbaro 1\s*Job 10/);
+    if(name==='Habilidades'&&stage===9)a.match(body,/Pólen Explosivo 5\s*Job 9/);
     if(name==='Rota'&&stage===8)a.match(body,/verus04 157\/165/);
    }
   }
   for(const [clazz,base,job,expected] of [
    [3,130,8,/Canhão de Prótons 5.*Aprimorar Carrinho 5 no Job 11/],
    [3,130,11,/Aprimorar Carrinho 5.*Propulsão do Carrinho 5 no Job 16/],
-   [3,130,16,/Canhão de Prótons 5.*Ninho do Dragão I/],
-   [4,200,9,/Cultivar Vinha 3.*Cultivar Bárbaro 1 no Job 10/],
-   [4,200,10,/Cultivar Bárbaro 1.*Cultivar Bárbaro 5 no Job 14/],
-   [4,200,14,/Canhão com Cultivar Bárbaro 5.*Salão dos Mortos/]
+   [3,130,16,/Use Canhão 5.*Farmacologia Avançada 5 no Job 21/],
+   [4,200,9,/Use Pólen ou Canhão.*Botânica 5 no Job 11/],
+   [4,200,21,/Use Espinhos ou Canhão.*Manipular Poção 5 no Job 26/],
+   [4,200,35,/Use Espinhos ou Canhão.*Cultivar Vinha 3 no Job 38/]
   ]){
    await p.locator('#open-levels').click();await p.locator('#player-class').selectOption(String(clazz));
    await edit('#base',String(base));await edit('#job',String(job));await now.click();
@@ -240,12 +240,16 @@ const key='ragguia-progress-novica-monja-v1';
   }
   await p.locator('#open-levels').click();await edit('#base','240');await edit('#job','1');await route.click();
   await p.getByRole('button',{name:'Opções',exact:true}).click();
-  const scientistOptions=await verifyPages();
-  a.match(scientistOptions,/primeira troca de atributos e habilidades era grátis/);
-  a.match(scientistOptions,/Espinhos Furiosos/);
-  a.match(scientistOptions,/Clava de Apoio Químico/);
+  const topics=[['booster',/Aprendiz comum/],['pet',/Dieter.*230/],['gear',/Clava de Apoio Químico/],['solo',/Dor Máxima/],['patch',/Mystery Powder/],['legacy',/Bárbaro 1 \(Job 10\)/]];
+  for(const [id,phrase] of topics){
+   const button=p.locator('[data-scientist-section="'+id+'"]');
+   for(let i=0;i<6&&!await button.count();i++)await p.locator('#next').click();
+   await button.click();
+   a.match(await verifyPages(),phrase);
+   await p.getByRole('button',{name:'Voltar',exact:true}).click();
+  }
   await p.getByRole('button',{name:'Voltar à rota',exact:true}).click();
-  a.doesNotMatch(await verifyPages(),/primeira troca/);
+  a.doesNotMatch(await verifyPages(),/Mystery Powder/);
   await p.getByRole('tab',{name:'Agora',exact:true}).click();
   const check=p.locator('[data-scientist-check="11"]');
   while(!await check.count())await p.locator('#next').click({timeout:1000});

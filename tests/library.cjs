@@ -76,6 +76,19 @@ vm.runInNewContext(scientist+`
   if(s.order)a.ok(scientistOrders[s.order].length);
  }
  a.equal(JSON.stringify(scientistOrders.bio.slice(0,2)),JSON.stringify([['Aprimorar Carrinho',2],['Canhão de Prótons',5]]));
- a.equal(JSON.stringify(scientistOrders.scientist.slice(0,2)),JSON.stringify([['Botânica',5],['Cultivar Vinha',3]]));
+ 
+ const finalRanks=order=>Object.fromEntries(scientistOrders[order]);
+ const total=order=>Object.values(finalRanks(order)).reduce((s,n)=>s+n,0);
+ a.deepEqual(['merch','creator','bio','scientist'].map(total),[49,69,69,49]);
+ a.equal(finalRanks('creator')['Pesquisa de Poções'],10);
+ a.equal(finalRanks('bio')['Farmacologia Avançada'],5);
+ a.equal(finalRanks('scientist')['Pólen Explosivo'],5);
+ a.equal(finalRanks('scientist')['Espinhos Furiosos'],10);
+ a.equal(finalRanks('scientist')['Eureka'],1);
+ a.equal(SCIENTIST_STATS.length,4);
+ a.equal(Object.keys(SCIENTIST_EXTRAS).length,6);
+ a.ok(SCIENTIST_EXTRAS.pet.cards.some(([_,text])=>text.includes('job3_gen01 12/44')));
+ a.ok(SCIENTIST_EXTRAS.patch.cards.some(([_,text])=>text.includes('Mystery Powder')));
+
 `,{a});
 console.log('OK: Cientista do Aprendiz T. ao 250, rotas e pré-requisitos.');
