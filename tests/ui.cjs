@@ -168,7 +168,7 @@ const key='ragguia-progress-novica-monja-v1';
   await p.getByRole('tab',{name:'Missões',exact:true}).click();
   a.match(await p.locator('#flow').innerText(),/Base 100/);
   a.match(await verifyPages(),/Memórias de Sarah/);
-  for(const [category,match] of [['hunt',/Fabres/],['challenge',/Torre da Constelação/],['marks',/110 Vales Varmida/]]){
+  for(const [category,match] of [['hunt',/10 Fabre/],['challenge',/Torre da Constelação/],['marks',/110 Vales Varmida/]]){
    await p.getByRole('tab',{name:'Missões',exact:true}).click();
    while(!await p.locator('#booster-missions').count())await p.locator('#next').click();
    await p.locator('#booster-missions').selectOption(category);
