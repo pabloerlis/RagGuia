@@ -92,3 +92,20 @@ vm.runInNewContext(scientist+`
 
 `,{a});
 console.log('OK: Cientista do Aprendiz T. ao 250, rotas e pré-requisitos.');
+
+
+const dec=html.match(/const BOOSTER_DEC=([\s\S]*?);\n\nconst boosterTabs/);
+a.ok(dec,'dados de dezembro');
+const b=JSON.parse(dec[1]);
+a.deepEqual(b.boxes.map(x=>x[0]),[1,15,30,45,60,75,90,100,110,120,130,140,150,160,170,180,190,200,210,220,230,240,250]);
+for(let i=0;i<b.boxes.length-1;i++){
+ const next=b.boxes[i+1][0];
+ a.ok(b.boxes[i][2].some(([q,s])=>q===1&&s.toLowerCase()==='caixa evolutiva (nv.'+next+')'));
+}
+a.equal(b.boxes.find(x=>x[0]===100)[1],108841);
+a.ok(b.boxes.find(x=>x[0]===100)[2].some(([q,s])=>q===40&&s==='Moeda de Apoio'));
+a.deepEqual(b.boxes.at(-1)[2],[[3,'Ticket de Missão do Booster']]);
+a.equal(b.hunts.length,7);a.equal(b.challenges.length,22);
+a.deepEqual(b.milestones.map(x=>x[0]),[130,160,180,210,230,250]);
+a.equal(b.gear.length,19);a.deepEqual(b.coins.map(x=>x[0]),[5,5,15,10,150,300]);
+console.log('OK: progressão de dezembro da base 1 à 250.');

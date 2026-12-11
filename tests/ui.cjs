@@ -150,24 +150,37 @@ const key='ragguia-progress-novica-monja-v1';
   a.equal(JSON.parse(await p.evaluate(k=>localStorage.getItem(k),key)).phase,7);
   await p.context().setOffline(true);
   await p.locator('#library-home').click();
-  await p.getByRole('link',{name:'Booster',exact:true}).click();
-  await p.getByRole('tab',{name:'Início',exact:true}).waitFor();
-  a.match(await verifyPages(),/17.03 a 13.04.2026/);
+  await p.getByRole('link',{name:'Mega Booster',exact:true}).click();
+  await p.getByRole('tab',{name:'Agora',exact:true}).waitFor();
+  a.match(await verifyPages(),/04\/01\/2027/);
   await p.locator('#open-levels').click();
-  await edit('#boosterBase','100');
+  await edit('#boosterBase','99');
+  await p.getByRole('button',{name:'Concluir',exact:true}).click();
+  await p.locator('#quick-base').click();
+  a.equal(await p.locator('#level-pill').textContent(),'100');
   await p.getByRole('tab',{name:'Caixas',exact:true}).click();
-  const boxes=await p.locator('#flow').innerText();
-  a.match(boxes,/Última caixa liberada: 100/);
-  a.match(await verifyPages(),/Recompensa de Apoio 2026/);
-  await p.getByRole('tab',{name:'Caçadas',exact:true}).click();
-  a.match(await p.locator('#flow').innerText(),/base 99/);
-  a.match(await verifyPages(),/Geodoliant/);
+  a.match(await p.locator('#flow').innerText(),/Última caixa liberada: 100/);
+  a.match(await verifyPages(),/Refinador de Apoio \+13/);
+  await p.getByRole('tab',{name:'Caixas',exact:true}).click();
+  while(!await p.locator('#booster-box').count())await p.locator('#next').click();
+  await p.locator('#booster-box').selectOption('230');
+  a.match(await verifyPages(),/Saltador de Níveis \(230~239\)/);
+  await p.getByRole('tab',{name:'Missões',exact:true}).click();
+  a.match(await p.locator('#flow').innerText(),/Base 100/);
+  a.match(await verifyPages(),/Memórias de Sarah/);
+  for(const [category,match] of [['hunt',/Fabres/],['challenge',/Torre da Constelação/],['marks',/110 Vales Varmida/]]){
+   await p.getByRole('tab',{name:'Missões',exact:true}).click();
+   while(!await p.locator('#booster-missions').count())await p.locator('#next').click();
+   await p.locator('#booster-missions').selectOption(category);
+   a.match(await verifyPages(),match);
+  }
   const trade=p.getByRole('tab',{name:'Trocas',exact:true});
-  for(const [category,match] of [['coins',/20 moedas/],['zento',/Rabo-de-Gato/],['class',/Soqueira de Apoio Espiritual/],['illusion',/sp_cor 98\/136/],['cosmetic',/1.000.000/]]){
+  for(const [category,match] of [['center',/prt_in 37\/95/],['shop',/Certificados de Missão/],['class',/Soqueira de Apoio Espiritual/],['sets',/Automatron \+11/],['enhance',/sp_cor 98\/136/],['premium',/150 MiauMiau/]]){
    await trade.click();
    await p.locator('#booster-category').selectOption(category);
    a.match(await verifyPages(),match);
   }
+  a.equal(await p.evaluate(()=>localStorage.getItem('ragguia-megabooster-dec26-base')),'100');
   await p.locator('#library-home').click();
   await p.locator('a[href="#aprendiz-inquisidor"]').click();
   await p.getByRole('tab',{name:'Agora',exact:true}).waitFor();

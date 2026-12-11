@@ -63,7 +63,7 @@ body[data-section="route"]{--accent:#8fe7d5;--accent-ink:#143331;--accent-deep:#
 <main id="shell">
 <header class="top"><div class="brand"><span class="rune" aria-hidden="true">R</span><div><div class="eyebrow">Ragnarok Online LATAM</div><h1>RagGuia</h1></div></div><div class="tools" id="tools" hidden><button id="library-home" type="button" aria-label="Voltar à biblioteca">Guias</button><button id="open-levels" class="levels-button" type="button" aria-label="Alterar classe, nível base e job"><span>Base / Job</span><b id="level-pill"></b></button><button class="quick-level" id="quick-base" type="button" aria-label="Aumentar nível base em um" hidden>+ Base</button><button class="quick-level" id="quick-job" type="button" aria-label="Aumentar nível de classe em um" hidden>+ Job</button></div></header>
 <nav class="nav" id="navigation" aria-label="Seções do guia" role="tablist" hidden><button data-view="now" role="tab" aria-controls="screen">Agora</button><button data-view="stats" role="tab" aria-controls="screen">Atributos</button><button data-view="skills" role="tab" aria-controls="screen">Habilidades</button><button data-view="route" role="tab" aria-controls="screen">Rota</button></nav>
-<section id="screen" aria-labelledby="screen-title"><div class="screen-head" id="screen-head"></div><div id="library-utilities" class="library-utilities" hidden><a class="library-link" href="#booster">Booster</a><a class="library-link native-update" href="/__ragguia_update">Buscar atualização</a><button class="legacy-update compact-action" data-act="legacy-update">Atualização</button><button class="compact-action" data-act="backup">Backup</button></div><div id="viewport"><div id="flow"></div></div></section>
+<section id="screen" aria-labelledby="screen-title"><div class="screen-head" id="screen-head"></div><div id="library-utilities" class="library-utilities" hidden><a class="library-link" href="#booster">Mega Booster</a><a class="library-link native-update" href="/__ragguia_update">Buscar atualização</a><button class="legacy-update compact-action" data-act="legacy-update">Atualização</button><button class="compact-action" data-act="backup">Backup</button></div><div id="viewport"><div id="flow"></div></div></section>
 <footer class="paging" id="paging" aria-label="Paginação"><button id="previous" type="button">Anterior</button><span id="counter" aria-live="polite">1 / 1</span><button id="next" type="button">Próxima</button></footer>
 </main>
 <script id="model">
@@ -877,82 +877,1510 @@ function portrait(p){
 }
 const onBooster=()=>location.hash==='#booster';
 const normalTabs=['Agora','Atributos','Habilidades','Rota'];
-const boosterTabs=['Início','Caçadas','Caixas','Trocas'];
-const boosterSections=[['coins','Moedas da Lenore'],['zento','Tickets e sombrios'],['class','Armas por classe'],['illusion','Ilusión'],['cosmetic','Visuais e reset']];
-let boosterLevel=null,boosterSection='coins';
-const boosterBase=v=>boosterLevel??v.b;
-const bLink=(url,label)=>'<a href="'+url+'">'+label+'</a>';
-const bCard=(title,parts,cls='')=>prose(title,parts.join('<br>'),cls);
+const BOOSTER_DEC={
+ "hunts": [
+  [
+   1,
+   3159,
+   1299,
+   "10 Fabres"
+  ],
+  [
+   11,
+   10760,
+   7378,
+   "10 Esporos · 10 Jiboias · 10 Rabos-de-Verme"
+  ],
+  [
+   20,
+   39420,
+   10260,
+   "30 Besouros-Ladrões Fêmea · 30 Machos · 20 Esporos Venenosos"
+  ],
+  [
+   35,
+   47980,
+   36738,
+   "30 Martins · 30 Esqueletos Operários · 10 Giearths"
+  ],
+  [
+   50,
+   94380,
+   36740,
+   "30 Peixes-Espada · 30 Tritões · 30 Stroufs"
+  ],
+  [
+   65,
+   114540,
+   94760,
+   "30 Munaks · 30 Bonguns · 40 Sohees"
+  ],
+  [
+   80,
+   165060,
+   150840,
+   "20 Relógios · 20 Punks · 20 Ridewords"
+  ]
+ ],
+ "challenges": [
+  [
+   80,
+   "Quarto Crescente (Fácil)",
+   1,
+   "3 Sonhos Congelados"
+  ],
+  [
+   90,
+   "Torneio de Magia",
+   1,
+   "50 Moedas Mágicas de Geffen"
+  ],
+  [
+   100,
+   "Memórias de Sarah",
+   1
+  ],
+  [
+   100,
+   "Cadastro na Agência Ilusional",
+   1
+  ],
+  [
+   100,
+   "Ilusão da Lua",
+   1,
+   2
+  ],
+  [
+   120,
+   "Ilusão do Gelo",
+   1,
+   2
+  ],
+  [
+   120,
+   "Palácio das Mágoas",
+   1,
+   "25 Fragmentos de Cinzas"
+  ],
+  [
+   130,
+   "Maldição de Glastheim",
+   1,
+   "25 Cristais Temporais · 10 Manas Coaguladas"
+  ],
+  [
+   130,
+   "Ilusão do Vampiro",
+   1,
+   2
+  ],
+  [
+   150,
+   "Ilusão da Tartaruga",
+   1,
+   2
+  ],
+  [
+   150,
+   "Ilusão do Ursinho",
+   1,
+   2
+  ],
+  [
+   160,
+   "Ilusão das Gêmeas",
+   1,
+   2
+  ],
+  [
+   160,
+   "Ilusão de Luanda",
+   1,
+   2
+  ],
+  [
+   160,
+   "Glastheim Sombria",
+   1,
+   "25 Cristais Temporais · 10 Manas Sombrias"
+  ],
+  [
+   170,
+   "Ilusão do Labirinto",
+   1
+  ],
+  [
+   170,
+   "Ruína de Glastheim",
+   1,
+   "50 Gemas Corrompidas"
+  ],
+  [
+   170,
+   "Edda do Biolaboratório",
+   1,
+   "30 Fragmentos de Experimento · 10 Arquivos de Biopesquisa"
+  ],
+  [
+   170,
+   "Glastheim Infernal",
+   2,
+   "2 Gemas Temporais · 1 Poder Temporal"
+  ],
+  [
+   180,
+   "Ilusão do Mar",
+   1,
+   2
+  ],
+  [
+   210,
+   "Arena Noturna · chegue à rodada 3",
+   2,
+   "2 Moedas Noturnas de Geffen"
+  ],
+  [
+   220,
+   "Mausoléu das Mágoas",
+   2,
+   "20 Mineas"
+  ],
+  [
+   240,
+   "Torre da Constelação",
+   3
+  ]
+ ],
+ "milestones": [
+  [
+   130,
+   "Concluir episódio 17.1 · Ilusión",
+   "8.056.742 EXP base · 5 Tickets de Ilusión",
+   "80 Núcleos COR · 50 Chips Misteriosos"
+  ],
+  [
+   160,
+   "Concluir episódio 17.2 · Legado do Sábio",
+   "18.517.460 EXP base",
+   "110 Vales Varmida · 5 Tickets de Automatron"
+  ],
+  [
+   180,
+   "Concluir episódio 18",
+   "844.635.696 EXP base",
+   "660 Fragmentos de Ametista"
+  ],
+  [
+   210,
+   "Concluir episódio 19 · Issgard",
+   "2.604.376.656 EXP base",
+   "370 Pétalas de Flor Invernal"
+  ],
+  [
+   230,
+   "Atingir base 230",
+   "1 Recompensa de Apoio",
+   "1 Recompensa de Apoio Premium"
+  ],
+  [
+   250,
+   "Atingir base 250",
+   "1 Recompensa de Apoio Premium · 10 Certificados de Missão",
+   "1 Melhoria de Carga"
+  ]
+ ],
+ "coins": [
+  [
+   5,
+   "Arma Metálica Selecionável"
+  ],
+  [
+   5,
+   "Ticket de Armas de Apoio"
+  ],
+  [
+   15,
+   "Refinador de Apoio +13"
+  ],
+  [
+   10,
+   "Encantador de Visual"
+  ],
+  [
+   150,
+   "Máscaras Dínamo Selecionáveis"
+  ],
+  [
+   300,
+   "Cachecóis Dínamo Selecionáveis"
+  ]
+ ],
+ "certs": [
+  [
+   1,
+   "Recursos Selecionáveis"
+  ],
+  [
+   7,
+   "Bênção do Ferreiro (3)"
+  ],
+  [
+   7,
+   "Caixa de Martelos Sombrios"
+  ],
+  [
+   20,
+   "Visual Aura da Luz e Escuridão"
+  ]
+ ],
+ "coupons": [
+  80,
+  90,
+  150,
+  170,
+  230
+ ],
+ "gear": [
+  [
+   "Cavaleiro Rúnico",
+   [
+    "Espada de Apoio Crítico",
+    "Lança de Apoio Draconiano"
+   ],
+   "Manopla Sombria de Apoio Rúnico"
+  ],
+  [
+   "Guardião Real",
+   [
+    "Lança de Apoio Hoplita",
+    "Espada de Apoio Divino"
+   ],
+   "Manopla Sombria de Apoio Real"
+  ],
+  [
+   "Arcano",
+   [
+    "Báculo de Apoio Místico",
+    "Báculo de Apoio Mágico"
+   ],
+   "Manopla Sombria de Apoio Arcano"
+  ],
+  [
+   "Feiticeiro",
+   [
+    "Livro de Apoio Mágico",
+    "Cetro de Apoio Elemental"
+   ],
+   "Manopla Sombria de Apoio Mágico"
+  ],
+  [
+   "Sentinela",
+   [
+    "Arco de Apoio de Elite",
+    "Arco de Apoio Certeiro"
+   ],
+   "Manopla Sombria de Apoio Certeiro"
+  ],
+  [
+   "Trovador",
+   [
+    "Violino de Apoio Temporal",
+    "Violino de Apoio Musical"
+   ],
+   "Manopla Sombria de Apoio Musical"
+  ],
+  [
+   "Musa",
+   [
+    "Chicote de Apoio Temporal",
+    "Chicote de Apoio Musical"
+   ],
+   "Manopla Sombria de Apoio Musical"
+  ],
+  [
+   "Mecânico",
+   [
+    "Machado de Apoio Corporal",
+    "Maça de Apoio Mecânico"
+   ],
+   "Manopla Sombria de Apoio Mecânico"
+  ],
+  [
+   "Bioquímico",
+   [
+    "Clava de Apoio Químico",
+    "Espada de Apoio Botânico"
+   ],
+   "Manopla Sombria de Apoio Químico"
+  ],
+  [
+   "Sicário",
+   [
+    "Katar de Apoio Crítico",
+    "Katar de Apoio Corporal"
+   ],
+   "Manopla Sombria de Apoio Mortal"
+  ],
+  [
+   "Renegado",
+   [
+    "Arco de Apoio Triplo",
+    "Adaga de Apoio Versátil"
+   ],
+   "Manopla Sombria de Apoio Sinistro"
+  ],
+  [
+   "Arcebispo",
+   [
+    "Cajado de Apoio Exorcista",
+    "Maça de Apoio Divino"
+   ],
+   "Manopla Sombria de Apoio Divino"
+  ],
+  [
+   "Shura",
+   [
+    "Soqueira de Apoio Espiritual",
+    "Punho de Apoio Corporal"
+   ],
+   "Manopla Sombria de Apoio Corporal"
+  ],
+  [
+   "Mestre Estelar",
+   [
+    "Grimório de Apoio Lunar",
+    "Grimório de Apoio Solar"
+   ],
+   "Manopla Sombria de Apoio Estelar"
+  ],
+  [
+   "Ceifador de Almas",
+   [
+    "Bastão de Apoio Ceifeiro",
+    "Bastão de Apoio Necromante"
+   ],
+   "Manopla Sombria de Apoio Xamânico"
+  ],
+  [
+   "Insurgente",
+   [
+    "Revólver de Apoio",
+    "Gatling de Apoio"
+   ],
+   "Manopla Sombria de Apoio Rebelde"
+  ],
+  [
+   "Kagerou / Oboro",
+   [
+    "Huuma de Apoio Ninpou",
+    "Huuma de Apoio Ninja"
+   ],
+   "Manopla Sombria de Apoio Ninja"
+  ],
+  [
+   "Superaprendiz",
+   [
+    "Varinha de Apoio",
+    "Espadim de Apoio"
+   ],
+   "Manopla Sombria de Apoio Aprendiz"
+  ],
+  [
+   "Invocador",
+   [
+    "Cauda de Gato de Apoio Florestal",
+    "Cauda de Gato de Apoio Animal"
+   ],
+   "Manopla Sombria de Apoio Doram"
+  ]
+ ],
+ "boxes": [
+  [
+   1,
+   100029,
+   [
+    [
+     200,
+     "[Evento] Poção de Aprendiz"
+    ],
+    [
+     30,
+     "Asa de Borboleta de Iniciante"
+    ],
+    [
+     30,
+     "Lupa de Iniciante"
+    ],
+    [
+     5,
+     "Aljava Comum"
+    ],
+    [
+     5,
+     "Cartucho Comum"
+    ],
+    [
+     2,
+     "[Evento] Kit de Poção Azul"
+    ],
+    [
+     2,
+     "[Evento] Poção da Concentração"
+    ],
+    [
+     1,
+     "[Conquista] Cx. Asa de Mosca (7 dias)"
+    ],
+    [
+     1,
+     "[Visual] Capuz de Coelhinho Carinhoso"
+    ],
+    [
+     1,
+     "[Visual] Mochila Estudantil Vermelha"
+    ],
+    [
+     1,
+     "Baú Vanguardista"
+    ],
+    [
+     1,
+     "Ticket de Arma Metálica"
+    ],
+    [
+     1,
+     "Sino de Apoio"
+    ],
+    [
+     1,
+     "Caixa Evolutiva (Nv.15)"
+    ]
+   ]
+  ],
+  [
+   15,
+   100030,
+   [
+    [
+     200,
+     "[Evento] Poção de Aprendiz"
+    ],
+    [
+     5,
+     "[Evento] Poção da Concentração"
+    ],
+    [
+     5,
+     "Aljava Comum"
+    ],
+    [
+     5,
+     "Cartucho Comum"
+    ],
+    [
+     4,
+     "Moeda de Apoio"
+    ],
+    [
+     3,
+     "[Evento] Kit de Poção Azul"
+    ],
+    [
+     1,
+     "[Evento] Caixa de Rédea (30 dias)"
+    ],
+    [
+     1,
+     "Caixa Evolutiva (nv.30)"
+    ]
+   ]
+  ],
+  [
+   30,
+   100031,
+   [
+    [
+     10,
+     "Passaporte"
+    ],
+    [
+     8,
+     "[Evento] Kit de Poção Laranja"
+    ],
+    [
+     8,
+     "Moeda de Apoio"
+    ],
+    [
+     5,
+     "Elixir Menor de EXP"
+    ],
+    [
+     5,
+     "Elixir Menor de EXP de Classe"
+    ],
+    [
+     5,
+     "Aljava Comum"
+    ],
+    [
+     5,
+     "Cartucho Comum"
+    ],
+    [
+     4,
+     "[Evento] Kit de Poção Azul"
+    ],
+    [
+     1,
+     "Refinador de Arma Metálica"
+    ],
+    [
+     1,
+     "Caixa Evolutiva (Nv.45)"
+    ]
+   ]
+  ],
+  [
+   45,
+   100032,
+   [
+    [
+     10,
+     "Passaporte"
+    ],
+    [
+     10,
+     "Moeda de Apoio"
+    ],
+    [
+     8,
+     "[Evento] Kit de Poção Laranja"
+    ],
+    [
+     5,
+     "[Evento] Kit de Poção Azul"
+    ],
+    [
+     5,
+     "Aljava Comum"
+    ],
+    [
+     5,
+     "Cartucho Comum"
+    ],
+    [
+     2,
+     "[Evento] Poção do Despertar"
+    ],
+    [
+     1,
+     "Caixa Evolutiva (Nv.60)"
+    ]
+   ]
+  ],
+  [
+   60,
+   100033,
+   [
+    [
+     15,
+     "Moeda de Apoio"
+    ],
+    [
+     10,
+     "Passaporte"
+    ],
+    [
+     8,
+     "[Evento] Kit de Poção Amarela"
+    ],
+    [
+     6,
+     "[Evento] Kit de Poção Azul"
+    ],
+    [
+     5,
+     "[Evento] Bolinho Divino"
+    ],
+    [
+     5,
+     "[Evento] Poção Ilimitada"
+    ],
+    [
+     5,
+     "[Evento] Poção Infinita"
+    ],
+    [
+     1,
+     "Caixa de Sombrios Transcendentes"
+    ],
+    [
+     1,
+     "Caixa Evolutiva (Nv.75)"
+    ]
+   ]
+  ],
+  [
+   75,
+   100034,
+   [
+    [
+     20,
+     "[Evento] Elixir Rubro"
+    ],
+    [
+     20,
+     "Moeda de Apoio"
+    ],
+    [
+     10,
+     "Passaporte"
+    ],
+    [
+     8,
+     "[Evento] Kit de Poção Amarela"
+    ],
+    [
+     7,
+     "[Evento] Kit de Poção Azul"
+    ],
+    [
+     5,
+     "Elixir Médio de EXP"
+    ],
+    [
+     5,
+     "Elixir Menor de EXP de Classe"
+    ],
+    [
+     1,
+     "[Evento] Poções de Vida [20]"
+    ],
+    [
+     1,
+     "Caixa Evolutiva (Nv.90)"
+    ]
+   ]
+  ],
+  [
+   90,
+   100035,
+   [
+    [
+     22,
+     "Moeda de Apoio"
+    ],
+    [
+     10,
+     "Passaporte"
+    ],
+    [
+     8,
+     "[Evento] Kit de Poção Branca"
+    ],
+    [
+     8,
+     "[Evento] Kit de Poção Azul"
+    ],
+    [
+     5,
+     "[Evento] Bolinho Divino"
+    ],
+    [
+     5,
+     "[Evento] Poção Ilimitada"
+    ],
+    [
+     5,
+     "[Evento] Poção Infinita"
+    ],
+    [
+     1,
+     "[Conquista] Cx. Asa de Mosca (7 dias)"
+    ],
+    [
+     1,
+     "Caixa Evolutiva (Nv.100)"
+    ]
+   ]
+  ],
+  [
+   100,
+   108841,
+   [
+    [
+     1,
+     "[Evento] Poções de Vida [20]"
+    ],
+    [
+     1,
+     "[Evento] Caixa de Defesa [20]"
+    ],
+    [
+     40,
+     "[Evento] Poção Menor de Mana"
+    ],
+    [
+     1,
+     "[Conquista] Cx. Asa de Mosca (7 dias)"
+    ],
+    [
+     1,
+     "[Evento] Caixa de Rédea (30 dias)"
+    ],
+    [
+     20,
+     "[Evento] Elixir Rubro"
+    ],
+    [
+     3,
+     "Manual de Reforço"
+    ],
+    [
+     1,
+     "[Evento] Passe do Episódio 16"
+    ],
+    [
+     1,
+     "Tiara de Rideword"
+    ],
+    [
+     1,
+     "Ticket de Armas de Apoio"
+    ],
+    [
+     1,
+     "Caixa de Armaduras do Booster"
+    ],
+    [
+     1,
+     "Refinador de Apoio +13"
+    ],
+    [
+     40,
+     "Moeda de Apoio"
+    ],
+    [
+     1,
+     "Caixa Evolutiva (Nv.110)"
+    ],
+    [
+     20,
+     "Passaporte"
+    ]
+   ]
+  ],
+  [
+   110,
+   108842,
+   [
+    [
+     5,
+     "[Evento] Bolinho Divino"
+    ],
+    [
+     5,
+     "[Evento] Poção Ilimitada"
+    ],
+    [
+     10,
+     "[Evento] Kit de Poção Azul"
+    ],
+    [
+     5,
+     "[Evento] Poção Infinita"
+    ],
+    [
+     3,
+     "Manual de Reforço"
+    ],
+    [
+     46,
+     "Moeda de Apoio"
+    ],
+    [
+     20,
+     "Passaporte"
+    ],
+    [
+     1,
+     "Caixa Evolutiva (Nv.120)"
+    ]
+   ]
+  ],
+  [
+   120,
+   108843,
+   [
+    [
+     2,
+     "[Evento] Poções de Vida [20]"
+    ],
+    [
+     2,
+     "[Evento] Caixa de Defesa [20]"
+    ],
+    [
+     40,
+     "[Evento] Poção Menor de Mana"
+    ],
+    [
+     40,
+     "[Evento] Elixir Rubro"
+    ],
+    [
+     3,
+     "[Evento] Expansor de Inventário"
+    ],
+    [
+     3,
+     "Manual de Reforço"
+    ],
+    [
+     52,
+     "Moeda de Apoio"
+    ],
+    [
+     20,
+     "Passaporte"
+    ],
+    [
+     1,
+     "Caixa Evolutiva (Nv.130)"
+    ]
+   ]
+  ],
+  [
+   130,
+   108844,
+   [
+    [
+     5,
+     "[Evento] Bolinho Divino"
+    ],
+    [
+     5,
+     "[Evento] Poção Ilimitada"
+    ],
+    [
+     5,
+     "[Evento] Poção Infinita"
+    ],
+    [
+     3,
+     "Manual de Reforço"
+    ],
+    [
+     58,
+     "Moeda de Apoio"
+    ],
+    [
+     20,
+     "Passaporte"
+    ],
+    [
+     1,
+     "Caixa Evolutiva (Nv.140)"
+    ]
+   ]
+  ],
+  [
+   140,
+   108845,
+   [
+    [
+     2,
+     "[Evento] Poções de Vida [20]"
+    ],
+    [
+     2,
+     "[Evento] Caixa de Defesa [20]"
+    ],
+    [
+     40,
+     "[Evento] Poção Menor de Mana"
+    ],
+    [
+     40,
+     "[Evento] Elixir Rubro"
+    ],
+    [
+     3,
+     "[Evento] Expansor de Inventário"
+    ],
+    [
+     64,
+     "Moeda de Apoio"
+    ],
+    [
+     20,
+     "Passaporte"
+    ],
+    [
+     1,
+     "Caixa Evolutiva (Nv.150)"
+    ],
+    [
+     3,
+     "Manual de Reforço"
+    ]
+   ]
+  ],
+  [
+   150,
+   108846,
+   [
+    [
+     5,
+     "[Evento] Bolinho Divino"
+    ],
+    [
+     5,
+     "[Evento] Poção Ilimitada"
+    ],
+    [
+     5,
+     "[Evento] Poção Infinita"
+    ],
+    [
+     3,
+     "Manual de Reforço"
+    ],
+    [
+     5,
+     "Saltador de Níveis (150~169)"
+    ],
+    [
+     70,
+     "Moeda de Apoio"
+    ],
+    [
+     20,
+     "Passaporte"
+    ],
+    [
+     1,
+     "Caixa Evolutiva (Nv.160)"
+    ]
+   ]
+  ],
+  [
+   160,
+   108847,
+   [
+    [
+     3,
+     "[Evento] Poções de Vida [20]"
+    ],
+    [
+     3,
+     "[Evento] Caixa de Defesa [20]"
+    ],
+    [
+     60,
+     "[Evento] Poção Menor de Mana"
+    ],
+    [
+     60,
+     "[Evento] Elixir Rubro"
+    ],
+    [
+     3,
+     "[Evento] Expansor de Inventário"
+    ],
+    [
+     3,
+     "Manual do Booster II"
+    ],
+    [
+     76,
+     "Moeda de Apoio"
+    ],
+    [
+     20,
+     "Passaporte"
+    ],
+    [
+     1,
+     "Caixa Evolutiva (Nv.170)"
+    ]
+   ]
+  ],
+  [
+   170,
+   108848,
+   [
+    [
+     5,
+     "[Evento] Bolinho Divino"
+    ],
+    [
+     5,
+     "[Evento] Poção Ilimitada"
+    ],
+    [
+     5,
+     "[Evento] Poção Infinita"
+    ],
+    [
+     3,
+     "Manual do Booster II"
+    ],
+    [
+     5,
+     "Saltador de Níveis (170~189)"
+    ],
+    [
+     82,
+     "Moeda de Apoio"
+    ],
+    [
+     20,
+     "Passaporte"
+    ],
+    [
+     1,
+     "Caixa Evolutiva (Nv.180)"
+    ]
+   ]
+  ],
+  [
+   180,
+   108849,
+   [
+    [
+     3,
+     "[Evento] Poções de Vida [20]"
+    ],
+    [
+     3,
+     "[Evento] Caixa de Defesa [20]"
+    ],
+    [
+     60,
+     "[Evento] Poção Menor de Mana"
+    ],
+    [
+     60,
+     "[Evento] Elixir Rubro"
+    ],
+    [
+     88,
+     "Moeda de Apoio"
+    ],
+    [
+     20,
+     "Passaporte"
+    ],
+    [
+     1,
+     "Caixa Evolutiva (Nv.190)"
+    ]
+   ]
+  ],
+  [
+   190,
+   108850,
+   [
+    [
+     5,
+     "[Evento] Bolinho Divino"
+    ],
+    [
+     5,
+     "[Evento] Poção Ilimitada"
+    ],
+    [
+     5,
+     "[Evento] Poção Infinita"
+    ],
+    [
+     3,
+     "Manual do Booster II"
+    ],
+    [
+     94,
+     "Moeda de Apoio"
+    ],
+    [
+     20,
+     "Passaporte"
+    ],
+    [
+     1,
+     "Caixa Evolutiva (Nv.200)"
+    ]
+   ]
+  ],
+  [
+   200,
+   108851,
+   [
+    [
+     3,
+     "[Evento] Poções de Vida [20]"
+    ],
+    [
+     3,
+     "[Evento] Caixa de Defesa [20]"
+    ],
+    [
+     40,
+     "[Evento] Poção Menor de Mana"
+    ],
+    [
+     1,
+     "[Conquista] Cx. Asa de Mosca (7 dias)"
+    ],
+    [
+     1,
+     "[Evento] Caixa de Rédea (30 dias)"
+    ],
+    [
+     20,
+     "[Evento] Elixir Rubro"
+    ],
+    [
+     3,
+     "Manual do Booster II"
+    ],
+    [
+     100,
+     "Moeda de Apoio"
+    ],
+    [
+     30,
+     "Passaporte"
+    ],
+    [
+     1,
+     "Caixa Evolutiva (Nv.210)"
+    ]
+   ]
+  ],
+  [
+   210,
+   108852,
+   [
+    [
+     3,
+     "[Evento] Poções de Vida [20]"
+    ],
+    [
+     3,
+     "[Evento] Caixa de Defesa [20]"
+    ],
+    [
+     40,
+     "[Evento] Poção Menor de Mana"
+    ],
+    [
+     1,
+     "[Conquista] Cx. Asa de Mosca (7 dias)"
+    ],
+    [
+     1,
+     "[Evento] Caixa de Rédea (30 dias)"
+    ],
+    [
+     20,
+     "[Evento] Elixir Rubro"
+    ],
+    [
+     3,
+     "Manual do Booster II"
+    ],
+    [
+     110,
+     "Moeda de Apoio"
+    ],
+    [
+     30,
+     "Passaporte"
+    ],
+    [
+     1,
+     "Caixa Evolutiva (Nv.220)"
+    ]
+   ]
+  ],
+  [
+   220,
+   108853,
+   [
+    [
+     3,
+     "[Evento] Poções de Vida [20]"
+    ],
+    [
+     3,
+     "[Evento] Caixa de Defesa [20]"
+    ],
+    [
+     40,
+     "[Evento] Poção Menor de Mana"
+    ],
+    [
+     20,
+     "[Evento] Elixir Rubro"
+    ],
+    [
+     120,
+     "Moeda de Apoio"
+    ],
+    [
+     30,
+     "Passaporte"
+    ],
+    [
+     1,
+     "Caixa Evolutiva (Nv.230)"
+    ]
+   ]
+  ],
+  [
+   230,
+   108854,
+   [
+    [
+     5,
+     "[Evento] Bolinho Divino"
+    ],
+    [
+     5,
+     "[Evento] Poção Ilimitada"
+    ],
+    [
+     5,
+     "[Evento] Poção Infinita"
+    ],
+    [
+     3,
+     "Manual do Booster II"
+    ],
+    [
+     3,
+     "Saltador de Níveis (230~239)"
+    ],
+    [
+     130,
+     "Moeda de Apoio"
+    ],
+    [
+     30,
+     "Passaporte"
+    ],
+    [
+     1,
+     "Caixa Evolutiva (Nv.240)"
+    ]
+   ]
+  ],
+  [
+   240,
+   108855,
+   [
+    [
+     3,
+     "[Evento] Poções de Vida [20]"
+    ],
+    [
+     3,
+     "[Evento] Caixa de Defesa [20]"
+    ],
+    [
+     40,
+     "[Evento] Poção Menor de Mana"
+    ],
+    [
+     20,
+     "[Evento] Elixir Rubro"
+    ],
+    [
+     5,
+     "[Evento] Bolinho Divino"
+    ],
+    [
+     5,
+     "[Evento] Poção Ilimitada"
+    ],
+    [
+     5,
+     "[Evento] Poção Infinita"
+    ],
+    [
+     5,
+     "Manual do Booster II"
+    ],
+    [
+     140,
+     "Moeda de Apoio"
+    ],
+    [
+     30,
+     "Passaporte"
+    ],
+    [
+     1,
+     "Caixa Evolutiva (Nv.250)"
+    ]
+   ]
+  ],
+  [
+   250,
+   108856,
+   [
+    [
+     3,
+     "Ticket de Missão do Booster"
+    ]
+   ]
+  ]
+ ]
+};
+
+const boosterTabs=['Agora','Missões','Caixas','Trocas'];
+const boosterSections=[['center','Centro de Apoio'],['shop','Lojas da Lenore'],['class','Armas por classe'],['sets','Ilusión e Automatron'],['enhance','Encantos e refino'],['premium','Sino Premium']];
+const boosterMissionSections=[['level','No meu nível'],['hunt','Todas as caçadas'],['challenge','Todos os desafios'],['marks','Todos os marcos']];
+const BOOSTER_DEC_WIKI='https://browiki.org/wiki/Evento_de_Evolu%C3%A7%C3%A3o';
+const BOOSTER_DEC_GN='https://ro.gnjoyamericas.com/pt/news/notice/463';
+const BOOSTER_DEC_SIGNUP='https://ro.gnjoyamericas.com/pt/event/dec26megabooster';
+const boosterLevelKey='ragguia-megabooster-dec26-base';
+let boosterLevel=1,boosterSection='center',boosterMission='level',boosterBox=0;
+try{boosterLevel=clamp(Number(storage?.getItem(boosterLevelKey))||1,1,250)}catch{}
+const boosterBase=()=>boosterLevel;
+function setBoosterLevel(level){
+ if(!Number.isFinite(Number(level))||String(level).trim()==='')return;
+ boosterLevel=clamp(level,1,250);boosterBox=0;
+ try{storage?.setItem(boosterLevelKey,String(boosterLevel))}catch{}
+}
+const bFmt=n=>n.toLocaleString('pt-BR');
+const bNote=(title,body,cls='')=>prose(clean(title),clean(body),cls);
+const bRows=(list,unit)=>list.map(([n,name])=>row(clean(name),n+' '+unit));
+const bJump=(view,label)=>card('', '<button type="button" data-view="'+view+'">'+clean(label)+'</button>');
 function boosterShop(){
- const pick=card('', '<div class="controls"><label style="grid-column:1/-1"><span class="label">Categoria</span><select id="booster-category">'+boosterSections.map(([id,label])=>'<option value="'+id+'" '+(id===boosterSection?'selected':'')+'>'+label+'</option>').join('')+'</select></label></div>');
+ const pick=rinaPicker('booster-category','Assunto',boosterSections,boosterSection);
  let result=[];
- if(boosterSection==='coins')result=[
-  prose('Moedas de Apoio','Consulte as trocas na Lenore ou fale com Zento: <code>/navi prontera 166/300</code>. Os tickets da caixa 100 não precisam ser comprados.','priority'),
-  ...BOOSTER.coins.map(([price,item])=>row(item,price+(price===1?' moeda':' moedas')))
+ if(boosterSection==='center')result=[
+  bNote('1 · Chegue ao Centro de Apoio','Abra o Sino → Preciso de Ajuda para teleportar, ou entre no prédio: /navi prontera 136/186.'),
+  bNote('2 · Mudança rápida de classe','Agente de Classe: /navi prt_in 34/95. Atende classes 1, 2 e 3 quando os requisitos forem cumpridos. Aprendiz humano começa comum; a classe 4 conserva a quest própria.'),
+  bNote('3 · Renascimento (classes que renascem)','Use o Livro de Ymir normalmente. Depois do renascimento, volte à guilda para virar classe 1-T. Confira a ordem em Agora.'),
+  bNote('4 · Reset com ticket','Serviço de Reset: /navi prt_in 37/95. Um Ticket de Reset (Atributos) ou (Habilidades) por serviço correspondente. Não conte com o primeiro reset grátis do evento anterior.'),
+  bNote('5 · Resgate equipamentos','Comerciante: /navi prt_in 40/95. Arma: 1 ticket; Sombrio: 15 Moedas de Apoio por peça; Ilusión/Automatron: 1 ticket da respectiva série por peça.'),
+  srcLink(BOOSTER_DEC_WIKI+'#Centro_de_Apoio','Centro de Apoio na bROWiki')
  ];
- if(boosterSection==='zento')result=[
-  prose('Loja de Zento','Leve tickets e moedas para <code>/navi prontera 166/300</code>.','priority'),
-  prose('Armas iniciais','Cada opção custa um Ticket de Arma Metálica.'),
-  ...BOOSTER.metallic.map(type=>row(type+' Metálico','1 ticket')),
-  prose('Armaduras de Apoio','Cada caixa custa um Ticket de Armadura de Apoio.'),
-  ...BOOSTER.armor.map(type=>row('Caixa '+type+' de Apoio','1 ticket')),
-  ...BOOSTER.shadows.map(item=>row(item,'15 moedas'))
+ if(boosterSection==='shop')result=[
+  bNote('Moedas de Apoio','Abra a loja pelo Sino e confira a aba de moedas. Preços abaixo em Moedas de Apoio.'),
+  ...bRows(BOOSTER_DEC.coins,'moedas'),
+  bNote('Certificados de Missão','Use os certificados que você ganha nos Desafios. As recompensas e quantidades são diferentes das da loja de moedas.'),
+  ...bRows(BOOSTER_DEC.certs,'cert.'),
+  bNote('Serviço de Troca · só após Issgard','Recursos Selecionáveis: 50 moedas OU 1 Cupom de Nível de uma das faixas abaixo. Não gaste o cupom no salto se pretendia trocá-lo.'),
+  ...BOOSTER_DEC.coupons.map(l=>row('Recursos Selecionáveis','Cupom '+l)),srcLink(BOOSTER_DEC_WIKI+'#Loja','Tabela da Lenore na bROWiki')
  ];
  if(boosterSection==='class')result=[
-  prose('Armas de classe','Troque um Ticket de Armas de Apoio com Zento. A lista mostra as armas e a manopla de cada classe.','priority'),
-  ...BOOSTER.gear.map(([name,weapons,glove])=>bCard(name,[...weapons,'Manopla Sombria de Apoio '+glove])),
-  prose('Bônus da arma','A loja também oferecia aprimoramentos físicos ou mágicos com bônus aleatórios para armas de apoio.')
+  bNote('Armas e manoplas','Veja a sua classe e troque no Comerciante /navi prt_in 40/95. Uma arma custa 1 Ticket de Armas de Apoio; a manopla custa 15 Moedas de Apoio.'),
+  ...BOOSTER_DEC.gear.map(([name,weapons,glove])=>prose(clean(name),[...weapons,glove].map(clean).join('<br>'))),
+  srcLink(BOOSTER_DEC_WIKI+'#Equipamentos_de_Apoio','Equipamentos de Apoio na bROWiki')
  ];
- if(boosterSection==='illusion')result=[
-  prose('Equipamento Ilusión','Com Zento, em Prontera, cada peça custa 10 moedas; o refinador Ilusión +10 custa 20.','priority'),
-  ...BOOSTER.illusion.map(([slot,a,b])=>bCard(slot,['(Apoio) '+a,'(Apoio) '+b])),
-  prose('Encantamento · RS26-1','Use <code>/navi sp_cor 98/136</code>. Os itens de apoio não aceitam módulos L.'),
-  ...BOOSTER.modules.map(([name,cost])=>row(name,cost+' moedas'))
+ if(boosterSection==='sets')result=[
+  bNote('Ilusión · base 130','Conclua 17.1, invoque Lenore para receber os tickets e troque com o Comerciante. Confira em Missões → Marcos.'),
+  bNote('Automatron · base 160','Os tickets do evento são do Sino Premium, com o episódio 17.2 concluído. Não confunda com a obtenção normal fora do Booster.'),
+  ...BOOSTER.illusion.flatMap(([slot,a,b])=>[bNote('Ilusión · '+slot,a+' / '+b),bNote('Automatron · '+slot,a.replace('Ilusión','Automatron')+' / '+b.replace('Ilusión','Automatron'))]),
+  bNote('Refinadores do conjunto','Use o refinador da família correspondente: Ilusión +10 ou Automatron +11. Não use essas caixas em arma.'),
+  srcLink(BOOSTER_DEC_WIKI+'#Encantamento','Tabela de peças e cubos na bROWiki')
  ];
- if(boosterSection==='cosmetic')result=[
-  prose('Visuais · Aives San Laurein','Escolha as pedras visuais e leve suas moedas a <code>/navi malangdo 152/133</code>.','priority'),
-  ...BOOSTER.visuals.map(([slot,cost])=>row(slot,cost+' moedas')),
-  prose('Reset · Rezy Tah Dorah','Para o personagem do evento, o NPC reseta atributos e habilidades. No guia anterior, os usos podiam ser repetidos: <code>/navi prontera 168/300</code>.'),
-  ...BOOSTER.resets.map((cost,i)=>row(i===8?'9º uso em diante':(i+1)+'º uso',cost?cost.toLocaleString('pt-BR')+' z':'Grátis'))
+ if(boosterSection==='enhance')result=[
+  bNote('Visuais · base 100','Chame Lenore → Encantamento. Apenas os visuais iniciais elegíveis (mochila/toucas). Use 1 Encantador de Visual para escolher o encanto de classe.'),
+  bNote('Opções Premium','Encantador de Visual Premium dá opções adicionais. Escolha pelo bônus, não pela cor do visual.'),
+  bNote('Ilusión de Apoio','Encantador: /navi sp_cor 98/136. Cada encanto: 15 Chips Misteriosos + 5 Núcleos COR. Confira os módulos Ilusión compatíveis.'),
+  bNote('Automatron de Apoio','Encantador: /navi ba_maison 136/103. Cada encanto custa 25 Vales Varmida. Veja os módulos Automatron compatíveis.'),
+  bNote('Arma · slot 3 · 80 moedas','Na Lenore: Pedra do Guerreiro 5, Mira Apurada 5 ou Pedra do Mágico 5.'),
+  bNote('Arma · slot 4 · 180 moedas','Na Lenore: Pedra de Crítico 5, Pedra da Precisão 5, Anti-Atraso 5 ou Pedra da Variação 5.'),
+  bNote('Antes de negociar a mochila','Consulte o comunicado oficial sobre a mochila vermelha encantada. Evite transferir ou guardar enquanto a falha estiver em aberto.'),
+  srcLink('https://ro.gnjoyamericas.com/pt/news/notice/467','Comunicado da GNJoy sobre a mochila'),
+  srcLink(BOOSTER_DEC_WIKI+'#Encantamento','Encantos na bROWiki')
+ ];
+ if(boosterSection==='premium')result=[
+  bNote('Gratuito é o padrão','O Sino Comum já chama Lenore para missões, compras, cupons, teleporte e, na base 100, encantamento. Não é necessário comprar Premium para seguir o guia.'),
+  bNote('Sino Premium · 150 MiauMiau','Na Lenore, escolha Aprimorar Sino. Os bônus são adicionais aos do Sino Comum e exigem os marcos correspondentes.'),
+  ...BOOSTER_DEC.milestones.map(([l,name,,reward])=>bNote('Premium · base '+l,name+': '+reward+'.')),
+  bNote('Pacote Mega Evolução é separado','A bROWiki lista Sino, Caixa Evolutiva inicial e 10 tickets de cada reset no pacote. Não presuma que o upgrade do Sino inclua esses tickets.'),
+  srcLink(BOOSTER_DEC_WIKI+'#Sino_de_Apoio','Sino e pacote na bROWiki')
  ];
  return [pick,...result];
 }
-function boosterContent(v){
- const base=boosterBase(v);
- if(view==='character'){
-  return [card('', '<div class="controls">'+stepsInput('boosterBase',base,250,'Base da consulta')+'</div>'),
-   prose('Consulta separada','Este nível só filtra o Booster. Ele não muda o personagem salvo na rota normal.'),
-   card('', '<button type="button" data-act="booster-follow">Usar nível do personagem</button>')];
- }
- if(view==='route')return boosterShop();
- if(view==='skills'){
-  const unlocked=boosterUnlocked(BOOSTER.boxes,base),next=boosterNext(BOOSTER.boxes,base);
-  return [prose('Na base '+base,'Última caixa liberada: '+unlocked[0]+'. '+(next?'A próxima abre na base '+next[0]+'.':'O catálogo termina na base 200.'),'priority'),
-   ...[unlocked,...BOOSTER.boxes.filter(row=>row!==unlocked)].map(([level,items])=>bCard('Caixa evolutiva · base '+level,
-    items.length?items:['O guia lista este nível, sem destacar item adicional.'],level===unlocked[0]?'priority':''))
-  ];
- }
- if(view==='stats'){
-  const current=boosterUnlocked(BOOSTER.hunts,base),next=boosterNext(BOOSTER.hunts,base);
-  return [
-   prose('Diárias da Lenore', (base>190?'A lista termina na base 190. ':('Faixa de referência agora: base '+current[0]+'. '))+(next?'A próxima começa na base '+next[0]+'. ':'' )+'A tabela registra 1 moeda por linha; o Sino também dava elixires de EXP. O guia registra reinício às 4h.','priority'),
-   ...[current,...BOOSTER.hunts.filter(row=>row!==current)].map(([level,place,targets,max])=>bCard('Caçada · base '+level,
-    [...(place?[place]:[]),...targets.map(([count,name])=>count+'× '+name),...(max?['Faixa indicada para os alvos: '+level+' a '+max+'.']:[])],level===current[0]?'priority':''))
-  ];
- }
+function boosterMissions(base){
+ const pick=rinaPicker('booster-missions','Mostrar',boosterMissionSections,boosterMission);
+ const hunt=([level,exp,job,targets])=>bNote('Base '+level+' · Caçada',targets+'. EXP: '+bFmt(exp)+' base / '+bFmt(job)+' Job.');
+ const challenge=([level,name,cert,items])=>bNote('Base '+level+' · '+name,cert+' '+(cert===1?'Certificado':'Certificados')+' de Missão'+(items?' + '+(typeof items==='number'?items+' Pedras Ilusionais':items):'')+'.');
+ const milestone=([level,name,common,prem])=>[bNote('Base '+level+' · '+name,'Sino Comum: '+common+'.'),bNote('Mesmo marco · opcional','Sino Premium: '+prem+'.')];
+ if(boosterMission==='hunt')return [pick,bNote('Trilha de caça','Confira os alvos na Lenore. São missões únicas da base 1 à 80.'),...BOOSTER_DEC.hunts.map(hunt)];
+ if(boosterMission==='challenge')return [pick,...BOOSTER_DEC.challenges.map(challenge)];
+ if(boosterMission==='marks')return [pick,bNote('Como resgatar','Cumpra o requisito na base indicada e fale com a Lenore. Os extras Premium não substituem o prêmio comum.'),...BOOSTER_DEC.milestones.flatMap(milestone)];
+ const nowH=boosterUnlocked(BOOSTER_DEC.hunts,base),nowC=boosterUnlocked(BOOSTER_DEC.challenges,base),nowM=boosterUnlocked(BOOSTER_DEC.milestones,base);
+ const next=boosterNext([...BOOSTER_DEC.hunts,...BOOSTER_DEC.challenges,...BOOSTER_DEC.milestones].sort((a,b)=>a[0]-b[0]),base);
  return [
-  prose('Booster · edição anterior','Referência do Nidhogg: '+BOOSTER.period+'. Não é inscrição aberta nem garantia das próximas regras.','priority'),
-  prose('1 · Prepare a conta','Na edição anterior, era um personagem evolutivo por conta. Era preciso já ter um personagem e deixar um slot livre; o evento não criava slots extras.'),
-  prose('2 · Solicite no site','Confira a conta e o servidor antes de escolher raça e gênero. A escolha era definitiva. O personagem podia levar até cinco minutos para aparecer.'),
-  prose('3 · Abra a primeira caixa','O Humano já começava como Aprendiz T. Abra a Caixa Evolutiva da base 1, guarde o Sino e confira o Baú Vanguardista e o ticket da arma.'),
-  prose('4 · Use o Sino de Apoio','Chame a Lenore para aceitar as caçadas e pedir a troca de classe sem a missão normal, respeitando o nível e Job da classe.'),
-  prose('5 · Reabra as caixas conforme subir','Na base 100, a caixa incluía os tickets de arma e armadura de apoio, além do passe dos episódios 16.1 e 16.2. Antes de gastar moedas, confira o que já veio.'),
-  prose('6 · Troque as moedas','Com Zento em <code>/navi prontera 166/300</code>, consulte armas, sombrios e Ilusión. Em Trocas também estão os custos de visual e reset.'),
-  prose('Mais regras da edição','Os itens eram vinculados. Se o novo personagem não aparecesse, o guia oficial orientava reconectar. O nome aleatório podia ser trocado uma vez.'),
-  srcLink(BOOSTER.official,'Guia oficial da GNJoy'),
-  srcLink(BOOSTER.notice,'Regras e período da edição do Nidhogg'),
-  srcLink(BOOSTER.archive,'Tabela de caixas, missões e trocas'),
-  srcLink(BOOSTER.request,'Página arquivada da promoção')
+  bNote('Base '+base,'Sino → Missões de Apoio. Cada missão do evento só pode ser feita uma vez por personagem; renascer não libera outra entrega.'+(next?' Próximo desbloqueio: base '+next[0]+'.':''),'priority'),
+  pick,
+  ...(nowH&&base<=80?[hunt(nowH)]:[]),
+  ...BOOSTER_DEC.challenges.filter(x=>nowC&&x[0]===nowC[0]).map(challenge),
+  ...(nowM?milestone(nowM):[]),
+  srcLink(BOOSTER_DEC_WIKI+'#Miss%C3%B5es','Missões e recompensas na bROWiki')
+ ];
+}
+function boosterBoxes(base){
+ const current=boosterUnlocked(BOOSTER_DEC.boxes,base),next=boosterNext(BOOSTER_DEC.boxes,base);
+ const [level,id,list]=BOOSTER_DEC.boxes.find(b=>b[0]===boosterBox)||current;
+ return [
+  bNote('Base '+base,'Última caixa liberada: '+current[0]+'. '+(next?'Próxima: '+next[0]+'.':'Chegou à última caixa.')+' Abra a caixa de cada etapa para receber a seguinte.','priority'),
+  rinaPicker('booster-box','Caixa para consultar',[[0,'Do meu nível'],...BOOSTER_DEC.boxes.map(b=>[b[0],'Base '+b[0]])],boosterBox),
+  bNote('Caixa da base '+level,level>base?'Ainda não liberada no nível informado.':'Liberada pelo nível. Confira se já abriu as anteriores.'),
+  ...list.map(([qty,name])=>row(clean(name),qty+'×')),
+  srcLink('https://ragnaplace.com/pt/ro/latam/item/'+id+'/caixa-evolutiva-nv'+level,'Descrição da Caixa '+level+' no cliente LATAM')
+ ];
+}
+function boosterContent(v){
+ const base=boosterBase();
+ if(view==='character')return [
+  card('', '<div class="controls">'+stepsInput('boosterBase',base,250,'Nível base do Booster')+'</div>'),
+  bNote('Nível independente','A consulta do Booster fica salva neste aparelho e não altera seus personagens. Job importa nas trocas de classe, não na abertura das caixas.'),
+  card('', '<button type="button" data-act="booster-follow">Usar base do meu Cientista</button>')
+ ];
+ if(view==='route')return boosterShop();
+ if(view==='skills')return boosterBoxes(base);
+ if(view==='stats')return boosterMissions(base);
+ const unlocked=boosterUnlocked(BOOSTER_DEC.boxes,base),next=boosterNext(BOOSTER_DEC.boxes,base);
+ const challenge=boosterNext(BOOSTER_DEC.challenges,base),mark=boosterNext(BOOSTER_DEC.milestones,base);
+ const action=base<15?'Abra a caixa inicial, equipe o que for útil e use o Sino para começar as missões.'
+  :base<80?'Abra a caixa liberada e faça as caçadas da Lenore. Use o Agente para trocar de classe quando atingir os requisitos.'
+  :base<100?'Confira as caçadas e desafios. Para classes que renascem, faça a transcendência normalmente ao chegar a 99/50.'
+  :base<130?'Troque o ticket pela arma certa para sua classe. Use o passe do Episódio 16 quando precisar abrir a sequência de história.'
+  :base<200?'Faça os Desafios e a história conforme libera. Fale com Lenore para receber os marcos; a classe 4 exige a quest normal.'
+  :base<250?'Continue com os Desafios, capítulos de história, cupons e caixas conforme libera. Resgate os marcos na Lenore.'
+  :'Fale com a Lenore para resgatar o marco 250 e confira a última caixa e os certificados.';
+ return [
+  bNote('Seu próximo passo · base '+base,action,'priority'),
+  bNote('Próximos desbloqueios',[next?'Caixa '+next[0]:'Última caixa: '+unlocked[0],challenge?'Desafio '+challenge[0]:null,mark?'Marco '+mark[0]:null].filter(Boolean).join(' · ')),
+  bJump('stats','Ver missões deste nível'),
+  bJump('skills','Ver caixa deste nível'),
+  bNote('1 · Prepare a conta','Já tenha um personagem criado e um espaço livre. Feche as sessões das outras contas antes de registrar. O evento não aumenta o limite de slots.'),
+  bNote('2 · Registre no site','10/12/2026 a 04/01/2027, até 21h59 (Brasília). Escolha Freya ou Nidhogg, Aprendiz comum ou Doram e gênero. Só 1 registro grátis por conta; o segundo é compra opcional.'),
+  srcLink(BOOSTER_DEC_SIGNUP,'Solicitar personagem na GNJoy'),
+  bNote('3 · Receba e ajuste o nome','A GNJoy orienta esperar até 5 minutos e reconectar. Renomeie uma vez com botão direito na seleção de personagens. O cabelo é alterado no jogo.'),
+  bNote('4 · Use o Sino','Abra a primeira caixa, use o Sino e aceite as missões. Cupons só funcionam na faixa indicada; a Lenore também teleporta pro Centro de Apoio.'),
+  bNote('5 · Mude de classe','Agente: /navi prt_in 34/95, respeitando requisitos. Humano não nasce transclasse. Classes expandidas e Doram não seguem o roteiro de renascimento das classes comuns.'),
+  bNote('6 · Renascimento normal','Ao chegar a 99/50 com uma classe que renasce, vá a Juno: /navi yuno_in02 88/164. Renasça antes de ir à guilda da classe 1-T.'),
+  bNote('Guildas · classe 1-T','Espadachim: /navi izlude_in 74/172 · Mago: /navi geffen_in 164/124'),
+  bNote('Guildas · classe 1-T','Arqueiro: /navi payon_in02 64/71 · Mercador: /navi alberta_in 56/43'),
+  bNote('Guildas · classe 1-T','Noviço: /navi prt_church 184/41 · Gatuno: /navi moc_prydb1 45/131'),
+  bNote('7 · Atalhos do transclasse','Como classe 1-T, volte ao Agente para Base 65 e Job 50. Vire classe 2-T pelo Livro de Ymir em /navi yuno_in02 93/205.'),
+  bNote('8 · Terceira classe','Como classe 2-T, volte ao Agente: fale para obter Base 99, depois Job 70 e depois a troca para a terceira classe.'),
+  bNote('9 · Chegue à classe 4','Faça a quest normal da sua classe. Missões, caixas e marcos seguem disponíveis conforme seu nível e os pré-requisitos.'),
+  bNote('Cuidados com consumíveis','Alguns itens são removidos no fim do evento. Abra a caixa de Asa de Mosca quando for usar os 7 dias e confira a duração na descrição.'),
+  srcLink(BOOSTER_DEC_WIKI,'Guia completo · bROWiki'),
+  srcLink(BOOSTER_DEC_GN,'Regulamento oficial · GNJoy')
  ];
 }
 
@@ -1163,10 +2591,10 @@ function content(){
  const boost=onBooster(),cardinal=onCardinal(),scientist=onScientist(),active=currentGuide()||boost||cardinal||scientist;
  const player=!!(currentGuide()||cardinal||scientist);
  const v=playerSnapshot(); let label='',tag='',body=[],extra='';
- document.body.toggleAttribute('data-player',player);
+ document.body.toggleAttribute('data-player',player||boost);
  document.body.dataset.section=active?view:'library';
  for(const [id,max,value] of [['quick-base',v.max,v.b],['quick-job',v.job,v.j]]){
-  $(id).hidden=!player;$(id).disabled=!player||value>=max;
+  $(id).hidden=!(player||(boost&&id==='quick-base'));$(id).disabled=boost?id==='quick-base'&&boosterBase()>=250:!player||value>=max;
  }
  $('tools').hidden=!active;$('navigation').hidden=!active;
  const libraryOpen=!active&&view!=='backup';
@@ -1197,8 +2625,8 @@ function content(){
   label=view==='character'?'Seu personagem':view==='route'&&cardinalOptional?'Mega Booster':CARDINAL[v.stage].label;tag='F2P';body=cardinalContent(v);
   if(view==='route')extra='<button type="button" data-act="cardinal-options">'+(cardinalOptional?'Voltar F2P':'Mega Booster')+'</button>';
  }else if(boost){
-  label=({now:'Guia do Booster',stats:'Caçadas diárias',skills:'Caixas e recompensas',route:'Loja e serviços',character:'Nível da consulta'})[view];
-  tag=view==='now'?'Edição 2026':'Base '+boosterBase(v);body=boosterContent(v);
+  label=({now:'Mega Booster',stats:'Missões do Booster',skills:'Caixas Evolutivas',route:'Trocas e serviços',character:'Nível do Booster'})[view];
+  tag=view==='now'?'Dez 2026':'Base '+boosterBase(v);body=boosterContent(v);
  }else if(view==='character'){
   label='Seu personagem';tag='Nidhogg';const s=stageRanges(v.p);
   body=[card('',`<div class="controls"><label><span class="label">Classe</span><select id="phase">${CNAME.map((n,i)=>`<option value="${i}" ${v.p===i?'selected':''}>${n}</option>`).join('')}</select></label><label><span class="label">Início</span><select id="journey"><option value="normal" ${!state.booster?'selected':''}>Normal</option><option value="booster" ${state.booster?'selected':''}>Booster</option></select></label></div>`),
@@ -1223,7 +2651,7 @@ function content(){
   label='Seu próximo passo';tag=CNAME[v.p];body=rinaProgress(v);
  }
  if(view==='character'&&active)extra='<button type="button" data-act="done-levels">Concluir</button>';
- $('screen-head').innerHTML=`<div class="screen-heading">${active&&!boost&&!cardinal&&!scientist&&!detailOrigin&&view==='now'?portrait(v.p):''}<div class="heading-copy"><h2 id="screen-title" tabindex="-1">${label}</h2>${active&&!detailOrigin&&view==='now'?'<p class="guide-meta">'+(scientist?'Nidhogg · Rota F2P · bROWiki':cardinal?'Nidhogg · Guia de Tezone Joga':boost?'Nidhogg · Referência offline':'Nidhogg · Guia do RinaQuests')+'</p>':''}</div></div>${extra||`<span class="badge">${tag}</span>`}`;
+ $('screen-head').innerHTML=`<div class="screen-heading">${active&&!boost&&!cardinal&&!scientist&&!detailOrigin&&view==='now'?portrait(v.p):''}<div class="heading-copy"><h2 id="screen-title" tabindex="-1">${label}</h2>${active&&!detailOrigin&&view==='now'?'<p class="guide-meta">'+(scientist?'Nidhogg · Rota F2P · bROWiki':cardinal?'Nidhogg · Guia de Tezone Joga':boost?'LATAM · Dezembro de 2026':'Nidhogg · Guia do RinaQuests')+'</p>':''}</div></div>${extra||`<span class="badge">${tag}</span>`}`;
  return body;
 }
 // Fit semantic cards into the actual viewport; fixed controls don't consume the reading area.
@@ -1280,6 +2708,7 @@ document.addEventListener('click',e=>{
  if(b.id==='library-home'){location.hash='biblioteca';return}
  if(b.id==='open-levels'){changeView('character');return}
  if(b.id==='quick-base'||b.id==='quick-job'){
+  if(onBooster()){if(b.id==='quick-base'){setBoosterLevel(boosterBase()+1);render(true)}return}
   const v=playerSnapshot(),base=b.id==='quick-base';
   step(base?'base':'job',(base?v.b:v.j)+1);
   detailOrigin=null;scientistOptions='';cardinalOptional=false;resetRinaOptions();render(true);return;
@@ -1287,7 +2716,7 @@ document.addEventListener('click',e=>{
  if(b.dataset.view){changeView(b.dataset.view);return}
  if(b.dataset.step){
   const [id,d]=b.dataset.step.split(':'),v=playerSnapshot();
-  if(id==='boosterBase')boosterLevel=clamp(boosterBase(v)+Number(d),1,250);
+  if(id==='boosterBase')setBoosterLevel(boosterBase()+Number(d));
   else step(id,(id==='base'?v.b:v.j)+Number(d));
   render();return;
  }
@@ -1305,7 +2734,7 @@ document.addEventListener('click',e=>{
   render(true);return;
  }
  if(b.dataset.act==='done-levels'){changeView(previousView);return}
- if(b.dataset.act==='booster-follow'){boosterLevel=null;render(true);return}
+ if(b.dataset.act==='booster-follow'){setBoosterLevel(classSnapshot(scientistProgress).b);render(true);return}
  if(b.dataset.act==='backup'){backupMessage='';changeView('backup')}
  if(b.dataset.act==='back-library'){backupMessage='';changeView('now')}
  if(b.dataset.act==='legacy-update'){backupMessage='Nesta versão, feche e reabra o app com internet. O novo APK permite baixar pelo botão.';render();page=pages.length-1;showPage()}
@@ -1329,18 +2758,21 @@ document.addEventListener('change',e=>{
  if(n.dataset.scientistCheck){scientistProgress.checks[n.dataset.scientistCheck]=n.checked;saveClassProgress(scientistProgress);return}
  if(n.dataset.cardinalCheck){cardinalProgress.checks[n.dataset.cardinalCheck]=n.checked;saveClassProgress(cardinalProgress);return}
  if(n.id==='booster-category'){boosterSection=n.value;render(true);return}
+ if(n.id==='booster-missions'){boosterMission=n.value;render(true);return}
+ if(n.id==='booster-box'){boosterBox=Number(n.value);render(true);return}
  if(n.id==='rina-monk'){rinaMonk=n.value;render(true);return}
  if(n.id==='rina-novice'){rinaNovice=n.value;render(true);return}
  if(n.id==='rina-shura-stat'){rinaShuraStat=n.value;render(true);return}
  if(n.id==='rina-optional-set'){rinaOptionalSet=n.value;rinaOptionalPosition='';render(true);return}
  if(n.id==='rina-optional-position'){rinaOptionalPosition=n.value;render(true);return}
  if(n.dataset.number==='boosterBase'){
-  if(n.value)boosterLevel=clamp(n.value,1,250);
+  setBoosterLevel(n.value);
   n.value=boosterBase(snapshot());
   const group=n.closest('.steps');
   group.querySelector('[data-step$=":-1"]').disabled=Number(n.value)<=1;
   group.querySelector('[data-step$=":1"]').disabled=Number(n.value)>=250;
   $('level-pill').textContent=n.value;
+  $('quick-base').disabled=boosterBase()>=250;
   return;
  }
  if(n.dataset.number){commitLevel(n);return}
